@@ -124,6 +124,12 @@ export const componentItems: readonly DocsNavItem[] = [
       "Composable bordered surface — header, action, content, and footer.",
   },
   {
+    title: "Carousel",
+    href: "/docs/components/carousel",
+    description:
+      "Sliding items with previous and next — one slide, a row, a stack, a loop, a count, or dots.",
+  },
+  {
     title: "Checkbox",
     href: "/docs/components/checkbox",
     description: "Accessible checkbox with indeterminate support — pair with Field.",
