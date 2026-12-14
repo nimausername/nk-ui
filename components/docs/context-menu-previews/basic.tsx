@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   ContextMenu,
@@ -17,8 +18,8 @@ import {
 const ContextMenuBasicPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Basic</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Basic</h2>
+      <p className={docsType.body}>
         Right click (or long press) the surface. Groups, labels, separators, and
         a destructive action.
       </p>

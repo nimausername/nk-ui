@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -57,8 +58,8 @@ const catalog: readonly CatalogEntry[] = [
 const NavigationMenuCatalogPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Catalog panel</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Catalog panel</h2>
+      <p className={docsType.body}>
         Wider content with a titled link grid — typical marketing / docs header
         mega-panel.
       </p>

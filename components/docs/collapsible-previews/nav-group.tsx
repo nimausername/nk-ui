@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import {
   Bell,
@@ -174,8 +175,8 @@ const CollapsibleNavGroupDemo = ({
 const CollapsibleNavGroupPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nav group</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nav group</h2>
+      <p className={docsType.body}>
         Workspace chrome, nested projects, and an inbox count. For a full app
         column that collapses to icons, use Rail Sidebar instead.
       </p>

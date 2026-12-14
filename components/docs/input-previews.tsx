@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,9 +18,9 @@ import { Input } from "@/components/ui/input"
  */
 const InputPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Input } from "@/components/ui/input"
@@ -39,7 +40,7 @@ export function InputBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -73,14 +74,14 @@ export function InputWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">nk</code>. Enter anything else, press
+          <code className={docsType.inlineCode}>nk</code>. Enter anything else, press
           Check — destructive ring +{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>.{" "}
-          <code className="rounded bg-muted px-1 text-xs">nk</code> shows{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldSuccess</code>.
+          <code className={docsType.inlineCode}>FieldError</code>.{" "}
+          <code className={docsType.inlineCode}>nk</code> shows{" "}
+          <code className={docsType.inlineCode}>FieldSuccess</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -165,7 +166,7 @@ export function InputValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldLabel } from "@/components/ui/field"
@@ -190,7 +191,7 @@ export function InputDisabled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">File</h2>
+        <h2 className={docsType.section}>File</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldLabel } from "@/components/ui/field"

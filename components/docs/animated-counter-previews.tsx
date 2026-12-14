@@ -1,9 +1,11 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { AnimatedCounter } from "@/components/ui/animated-counter"
 import { Button } from "@/components/ui/button"
 
@@ -12,17 +14,16 @@ import { Button } from "@/components/ui/button"
  */
 const AnimatedCounterPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">
-              AnimatedCounter
-            </strong>
-            : display-only digit wheel with soft top/bottom fades
-          </li>
-          <li>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "AnimatedCounter",
+            role: "Display-only digit wheel with soft top/bottom fades.",
+          },
+        ]}
+        note={
+          <>
             Editable stepped values belong on{" "}
             <Link
               href="/docs/components/number-field"
@@ -30,10 +31,10 @@ const AnimatedCounterPreviews = () => {
             >
               Number Field
             </Link>
-            , which embeds this wheel
-          </li>
-        </ul>
-      </section>
+            , which embeds this wheel.
+          </>
+        }
+      />
 
       <BasicPreview />
       <DecimalsAffixPreview />
@@ -58,10 +59,10 @@ const BasicPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Basic</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Basic</h2>
+      <p className={docsType.body}>
         Change{" "}
-        <code className="rounded bg-muted px-1 text-xs">value</code> and each
+        <code className={docsType.inlineCode}>value</code> and each
         place rolls on the wheel.
       </p>
       <ComponentPreview
@@ -155,12 +156,12 @@ const DecimalsAffixPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Decimals and affix</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Decimals and affix</h2>
+      <p className={docsType.body}>
         Use{" "}
-        <code className="rounded bg-muted px-1 text-xs">decimals</code>,{" "}
-        <code className="rounded bg-muted px-1 text-xs">prefix</code>, and{" "}
-        <code className="rounded bg-muted px-1 text-xs">suffix</code> for money
+        <code className={docsType.inlineCode}>decimals</code>,{" "}
+        <code className={docsType.inlineCode}>prefix</code>, and{" "}
+        <code className={docsType.inlineCode}>suffix</code> for money
         and units.
       </p>
       <ComponentPreview
@@ -264,9 +265,9 @@ const GroupingPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Grouping</h2>
-      <p className="text-sm text-muted-foreground">
-        <code className="rounded bg-muted px-1 text-xs">grouping</code>{" "}
+      <h2 className={docsType.section}>Grouping</h2>
+      <p className={docsType.body}>
+        <code className={docsType.inlineCode}>grouping</code>{" "}
         switches between western thousands and Indian lakhs / crores separators.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { CardBrandMistField } from "@/components/docs/card-previews/mist"
@@ -20,8 +21,8 @@ import {
 const NavigationMenuFeaturedPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Featured</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Featured</h2>
+      <p className={docsType.body}>
         Brand mist + nk mark beside described links — same atmosphere as Card
         media covers.
       </p>

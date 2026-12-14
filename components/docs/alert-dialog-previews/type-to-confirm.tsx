@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -34,8 +35,8 @@ const AlertDialogTypeToConfirmPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Type to confirm</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Type to confirm</h2>
+      <p className={docsType.body}>
         Disable the destructive action until the typed phrase matches.
       </p>
       <ComponentPreview

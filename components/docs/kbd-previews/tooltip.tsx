@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
@@ -16,8 +17,8 @@ import {
 const KbdTooltipPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Tooltip</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Tooltip</h2>
+      <p className={docsType.body}>
         On an inverted tooltip the keycap lightens automatically.
       </p>
       <ComponentPreview

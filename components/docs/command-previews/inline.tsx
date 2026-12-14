@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Moon, Sun } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -20,8 +21,8 @@ import {
 const CommandInlinePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Inline</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Inline</h2>
+      <p className={docsType.body}>
         Embed the list without a dialog — useful in sidebars or dense tools.
       </p>
       <ComponentPreview

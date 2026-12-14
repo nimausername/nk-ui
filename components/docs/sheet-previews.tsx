@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -25,9 +26,9 @@ import {
  */
 const SheetPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">End (default)</h2>
+        <h2 className={docsType.section}>End (default)</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -96,18 +97,18 @@ export function SheetEnd() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sides</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">start</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">end</code> are{" "}
+        <h2 className={docsType.section}>Sides</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>start</code> /{" "}
+          <code className={docsType.inlineCode}>end</code> are{" "}
           <strong className="font-medium text-foreground">logical</strong> — they
           swap when you toggle LTR/RTL.{" "}
-          <code className="rounded bg-muted px-1 text-xs">left</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">right</code> are{" "}
+          <code className={docsType.inlineCode}>left</code> /{" "}
+          <code className={docsType.inlineCode}>right</code> are{" "}
           <strong className="font-medium text-foreground">physical</strong> — they
           stay on that screen edge in every locale.{" "}
-          <code className="rounded bg-muted px-1 text-xs">top</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">bottom</code> are fixed
+          <code className={docsType.inlineCode}>top</code> /{" "}
+          <code className={docsType.inlineCode}>bottom</code> are fixed
           horizontal drawers.
         </p>
         <ComponentPreview
@@ -212,16 +213,16 @@ export function SheetSides() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Size</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">size</code> sets max
+        <h2 className={docsType.section}>Size</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>size</code> sets max
           width on side sheets (
-          <code className="rounded bg-muted px-1 text-xs">sm</code> default →{" "}
-          <code className="rounded bg-muted px-1 text-xs">full</code>). On{" "}
-          <code className="rounded bg-muted px-1 text-xs">top</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">bottom</code> it sets
+          <code className={docsType.inlineCode}>sm</code> default →{" "}
+          <code className={docsType.inlineCode}>full</code>). On{" "}
+          <code className={docsType.inlineCode}>top</code> /{" "}
+          <code className={docsType.inlineCode}>bottom</code> it sets
           a fixed height (content scrolls in{" "}
-          <code className="rounded bg-muted px-1 text-xs">SheetBody</code>).
+          <code className={docsType.inlineCode}>SheetBody</code>).
         </p>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
@@ -313,10 +314,10 @@ export function SheetSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With form body</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With form body</h2>
+        <p className={docsType.body}>
           Put scrollable fields in{" "}
-          <code className="rounded bg-muted px-1 text-xs">SheetBody</code> so the
+          <code className={docsType.inlineCode}>SheetBody</code> so the
           footer stays pinned.
         </p>
         <ComponentPreview
@@ -412,10 +413,10 @@ export function SheetForm() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">No close button</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>No close button</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">
+          <code className={docsType.inlineCode}>
             showCloseButton=&#123;false&#125;
           </code>{" "}
           when footer actions (or Esc / overlay) are enough.
@@ -488,11 +489,11 @@ export function SheetNoClose() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Controlled</h2>
+        <p className={docsType.body}>
           Drive open state with{" "}
-          <code className="rounded bg-muted px-1 text-xs">open</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">onOpenChange</code>.
+          <code className={docsType.inlineCode}>open</code> /{" "}
+          <code className={docsType.inlineCode}>onOpenChange</code>.
         </p>
         <ComponentPreview
           code={`import { useState } from "react"

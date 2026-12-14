@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/radio-group
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`RadioGroup\` — root (\`value\` / \`defaultValue\`, \`name\`, \`onValueChange\`, …)
 - \`Radio\` — one option (\`value\` required)

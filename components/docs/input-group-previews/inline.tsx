@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Search } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -18,8 +19,8 @@ import {
 const InputGroupInlinePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Inside the field</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Inside the field</h2>
+      <p className={docsType.body}>
         Text, an icon, a button, or a shortcut sits inside the same border.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import type { ReactNode, RefCallback } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -244,30 +245,30 @@ const ScrollAreaWithFadePreview = ({
  */
 const ScrollFadePreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Effect vs component</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Effect vs component</h2>
+        <ul className="divide-y divide-border border-y border-border list-none space-y-0 ps-0 text-sm text-muted-foreground [&>li]:py-3">
           <li>
             <strong className="font-medium text-foreground">Scroll Fade</strong>{" "}
             is a CSS utility (effect). Add{" "}
-            <code className="rounded bg-muted px-1 text-xs">scroll-fade</code> to
+            <code className={docsType.inlineCode}>scroll-fade</code> to
             any element that already scrolls (
-            <code className="rounded bg-muted px-1 text-xs">overflow-*-auto</code>
+            <code className={docsType.inlineCode}>overflow-*-auto</code>
             ).
           </li>
           <li>
             <strong className="font-medium text-foreground">Scroll Area</strong>{" "}
             (
-            <code className="rounded bg-muted px-1 text-xs">@nk/scroll-area</code>
+            <code className={docsType.inlineCode}>@nk/scroll-area</code>
             ) is the component for custom scrollbars. Put the fade class on its{" "}
-            <code className="rounded bg-muted px-1 text-xs">Viewport</code>.
+            <code className={docsType.inlineCode}>Viewport</code>.
           </li>
           <li>
             Optional{" "}
-            <code className="rounded bg-muted px-1 text-xs">scroll-fade-smart</code>{" "}
+            <code className={docsType.inlineCode}>scroll-fade-smart</code>{" "}
             +{" "}
-            <code className="rounded bg-muted px-1 text-xs">
+            <code className={docsType.inlineCode}>
               useScrollFadeDirection
             </code>{" "}
             fades the exit edge while scrolling; idle returns to position mode.
@@ -276,8 +277,8 @@ const ScrollFadePreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Default</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Default</h2>
+        <p className={docsType.body}>
           Position-aware vertical fade on a plain overflow container. Scroll the
           list to see edges soften and sharpen.
         </p>
@@ -300,8 +301,8 @@ const ScrollFadePreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">No overflow</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>No overflow</h2>
+        <p className={docsType.body}>
           When content fits, no fade is shown — safe to apply on any list.
         </p>
         <ComponentPreview
@@ -321,10 +322,10 @@ const ScrollFadePreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Horizontal</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Horizontal</h2>
+        <p className={docsType.body}>
           Use{" "}
-          <code className="rounded bg-muted px-1 text-xs">scroll-fade-x</code>.
+          <code className={docsType.inlineCode}>scroll-fade-x</code>.
           Start/end follow reading direction — try RTL.
         </p>
         <ComponentPreview
@@ -342,8 +343,8 @@ const ScrollFadePreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Edge fades</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Edge fades</h2>
+        <p className={docsType.body}>
           Single-edge utilities track one side only.
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -397,10 +398,10 @@ const ScrollFadePreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Fade size</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Fade size</h2>
+        <p className={docsType.body}>
           Spacing-scale sizes (same idea as{" "}
-          <code className="rounded bg-muted px-1 text-xs">scroll-mt-*</code>).
+          <code className={docsType.inlineCode}>scroll-mt-*</code>).
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
           <ComponentPreview
@@ -429,8 +430,8 @@ const ScrollFadePreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Smart direction</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Smart direction</h2>
+        <p className={docsType.body}>
           While scrolling down, the top fades; while scrolling up, the bottom
           fades. After idle, position-aware fades return.
         </p>
@@ -461,9 +462,9 @@ export function ScrollFadeSmart() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disable</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">scroll-fade-none</code>{" "}
+        <h2 className={docsType.section}>Disable</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>scroll-fade-none</code>{" "}
           removes the mask (useful with responsive prefixes).
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -493,8 +494,8 @@ export function ScrollFadeSmart() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Scroll Area</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With Scroll Area</h2>
+        <p className={docsType.body}>
           Scroll Area is the component; scroll-fade stays a class on the
           viewport. See{" "}
           <a

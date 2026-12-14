@@ -1,10 +1,8 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
+import { docsType } from "@/lib/docs-typography"
 import { GlyphFluxPreviews } from "@/components/docs/glyph-flux-previews"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
 import { siteConfig } from "@/config/site"
 import {
   glyphFluxDocsCredit,
@@ -19,38 +17,28 @@ import {
  */
 export default function GlyphFluxDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {glyphFluxDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={glyphFluxDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={glyphFluxDocsTitle}
+        description={glyphFluxDocsDescription}
+        updatedAt={glyphFluxDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={glyphFluxDocsMarkdown}
               url={`${siteConfig.url}/docs/components/glyph-flux`}
               markdownUrl="/docs/components/glyph-flux.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">
-          {glyphFluxDocsDescription}
-        </p>
-        <DocsLastUpdated date={glyphFluxDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="glyph-flux" />
 
       <GlyphFluxPreviews />
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Performance</h2>
+        <h2 className={docsType.section}>Performance</h2>
         <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
           <li>
             WebGL effect — use <strong className="font-medium text-foreground">one
@@ -62,9 +50,9 @@ export default function GlyphFluxDocsPage() {
           </li>
           <li>
             Lighter on mobile:{" "}
-            <code className="rounded bg-muted px-1 text-xs">glow={"{0}"}</code>,
+            <code className={docsType.inlineCode}>glow={"{0}"}</code>,
             larger{" "}
-            <code className="rounded bg-muted px-1 text-xs">cellSize</code>{" "}
+            <code className={docsType.inlineCode}>cellSize</code>{" "}
             (20–24), lower grain/speed.
           </li>
           <li>
@@ -75,8 +63,8 @@ export default function GlyphFluxDocsPage() {
       </section>
 
       <section className="space-y-2 border-t border-border pt-8">
-        <h2 className="text-lg font-semibold">Credits</h2>
-        <p className="text-sm text-muted-foreground text-pretty">
+        <h2 className={docsType.section}>Credits</h2>
+        <p className={docsType.body}>
           Idea inspired by{" "}
           <a
             href={glyphFluxDocsCredit.href}

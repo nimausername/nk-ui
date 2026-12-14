@@ -24,7 +24,7 @@ pnpm dlx shadcn@latest add @nk/phone-input
 
 Also installs the \`phonefield\` npm dependency (peer: \`@base-ui/react\`).
 
-## Composition model
+## Composition
 
 - \`PhoneInput\` — root (\`defaultCountry\`, \`value\` / \`onValueChange\`, \`name\`, \`required\`, …)
 - \`PhoneInputLabel\` / \`PhoneInputDescription\` / \`PhoneInputError\`

@@ -1,3 +1,4 @@
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { DocsStep, DocsSteps } from "@/components/docs/docs-steps"
@@ -53,7 +54,7 @@ export default function ManualInstallationPage() {
       <section id="prerequisites" className="scroll-mt-24 space-y-6">
         <div className="space-y-2">
           <h2 className="text-xl font-semibold tracking-tight">Prerequisites</h2>
-          <p className="text-sm text-muted-foreground text-pretty">
+          <p className={docsType.body}>
             Use this when you are not on the{" "}
             <Link
               href="/docs/installation/next"
@@ -75,15 +76,15 @@ export default function ManualInstallationPage() {
             <li>Tailwind CSS with CSS variables</li>
             <li>
               Path aliases that match{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+              <code className={docsType.inlineCode}>
                 components.json
               </code>{" "}
               (
-              <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+              <code className={docsType.inlineCode}>
                 @/components
               </code>
               ,{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+              <code className={docsType.inlineCode}>
                 @/lib/utils
               </code>
               )
@@ -96,11 +97,11 @@ export default function ManualInstallationPage() {
           <DocsStep step={1} title="Initialize shadcn if needed">
             <p>
               Keep{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+              <code className={docsType.inlineCode}>
                 cssVariables
               </code>{" "}
               enabled — nk themes with CSS variables. Skip this step if you already have a working{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+              <code className={docsType.inlineCode}>
                 components.json
               </code>
               .
@@ -116,23 +117,23 @@ export default function ManualInstallationPage() {
       <section id="add-registry" className="scroll-mt-24 space-y-6">
         <div className="space-y-2">
           <h2 className="text-xl font-semibold tracking-tight">Add the @nk registry</h2>
-          <p className="text-sm text-muted-foreground text-pretty">
+          <p className={docsType.body}>
             Merge into{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+            <code className={docsType.inlineCode}>
               components.json
             </code>
             . Do this once per project.
           </p>
         </div>
         <NkRegistrySnippet />
-        <p className="text-sm text-muted-foreground">Local docs / dogfooding:</p>
+        <p className={docsType.body}>Local docs / dogfooding:</p>
         <NkRegistrySnippet variant="local" />
       </section>
 
       <section id="install" className="scroll-mt-24 space-y-6">
         <div className="space-y-2">
           <h2 className="text-xl font-semibold tracking-tight">Install components</h2>
-          <p className="text-sm text-muted-foreground text-pretty">
+          <p className={docsType.body}>
             Same CLI pattern as every other framework guide. Browse{" "}
             <Link
               href="/docs/components"
@@ -155,9 +156,9 @@ export default function ManualInstallationPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold tracking-tight">Use it</h2>
-        <p className="text-sm text-muted-foreground text-pretty">
+        <p className={docsType.body}>
           Imports follow whatever aliases{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+          <code className={docsType.inlineCode}>
             shadcn init
           </code>{" "}
           configured.
@@ -169,7 +170,7 @@ export default function ManualInstallationPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold tracking-tight">RTL in your app</h2>
-        <p className="text-sm text-muted-foreground text-pretty">
+        <p className={docsType.body}>
           Set direction on the document root or a layout wrapper. Prefer logical CSS properties so
           layouts flip without rewriting styles.
         </p>
@@ -182,7 +183,7 @@ export default function ManualInstallationPage() {
         <p className="text-pretty">
           <span className="font-medium text-foreground">Note:</span> nk components depend on Base UI
           (
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+          <code className={docsType.inlineCode}>
             @base-ui/react
           </code>
           ). The shadcn CLI installs declared dependencies when you add a component.

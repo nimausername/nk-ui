@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   CreditCard,
   Keyboard,
@@ -47,10 +48,10 @@ const DropdownMenuPreviews = () => {
   const [theme, setTheme] = useState("system")
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Groups, labels, separators, and a destructive action.
         </p>
         <ComponentPreview
@@ -126,8 +127,8 @@ export function DropdownMenuBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Icons</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Icons</h2>
+        <p className={docsType.body}>
           Leading icons mute by default and brighten on focus.
         </p>
         <ComponentPreview
@@ -212,7 +213,7 @@ export function DropdownMenuIcons() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Shortcuts</h2>
+        <h2 className={docsType.section}>Shortcuts</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -292,7 +293,7 @@ export function DropdownMenuShortcuts() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Destructive</h2>
+        <h2 className={docsType.section}>Destructive</h2>
         <ComponentPreview
           code={`import { LogOut, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -363,7 +364,7 @@ export function DropdownMenuDestructive() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Checkboxes</h2>
+        <h2 className={docsType.section}>Checkboxes</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -461,7 +462,7 @@ export function DropdownMenuCheckboxes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Radio group</h2>
+        <h2 className={docsType.section}>Radio group</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -530,10 +531,10 @@ export function DropdownMenuRadios() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Submenu</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Submenu</h2>
+        <p className={docsType.body}>
           Nest secondary actions with{" "}
-          <code className="rounded bg-muted px-1 text-xs">DropdownMenuSub</code>
+          <code className={docsType.inlineCode}>DropdownMenuSub</code>
           . Opens on the logical end side.
         </p>
         <ComponentPreview
@@ -656,11 +657,11 @@ export function DropdownMenuSubmenu() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Links & inset</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">DropdownMenuLinkItem</code>{" "}
+        <h2 className={docsType.section}>Links & inset</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>DropdownMenuLinkItem</code>{" "}
           renders an anchor.{" "}
-          <code className="rounded bg-muted px-1 text-xs">inset</code> aligns
+          <code className={docsType.inlineCode}>inset</code> aligns
           rows under a label without a leading icon.
         </p>
         <ComponentPreview
@@ -729,11 +730,11 @@ export function DropdownMenuLinks() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Align</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Align</h2>
+        <p className={docsType.body}>
           Control placement with{" "}
-          <code className="rounded bg-muted px-1 text-xs">align</code> on{" "}
-          <code className="rounded bg-muted px-1 text-xs">DropdownMenuContent</code>.
+          <code className={docsType.inlineCode}>align</code> on{" "}
+          <code className={docsType.inlineCode}>DropdownMenuContent</code>.
         </p>
         <ComponentPreview
           code={`import { MoreHorizontal } from "lucide-react"
@@ -829,8 +830,8 @@ export function DropdownMenuAlign() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Complex</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Complex</h2>
+        <p className={docsType.body}>
           Icons, shortcuts, radios, and a nested submenu in one composition.
         </p>
         <ComponentPreview

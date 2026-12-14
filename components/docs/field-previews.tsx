@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,9 +18,9 @@ import { Input } from "@/components/ui/input"
  */
 const FieldPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Labeled control</h2>
+        <h2 className={docsType.section}>Labeled control</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -50,14 +51,14 @@ export function FieldLabeled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">Acme</code>. Enter anything else
+          <code className={docsType.inlineCode}>Acme</code>. Enter anything else
           (or leave empty), press Check — destructive ring +{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>. Uses Base UI{" "}
-          <code className="rounded bg-muted px-1 text-xs">Form</code> so{" "}
-          <code className="rounded bg-muted px-1 text-xs">validationMode=&quot;onSubmit&quot;</code>{" "}
+          <code className={docsType.inlineCode}>FieldError</code>. Uses Base UI{" "}
+          <code className={docsType.inlineCode}>Form</code> so{" "}
+          <code className={docsType.inlineCode}>validationMode=&quot;onSubmit&quot;</code>{" "}
           runs.
         </p>
         <ComponentPreview
@@ -137,11 +138,11 @@ export function FieldFailed() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Approved</h2>
+        <p className={docsType.body}>
           Type at least 3 characters, then leave the field (blur). The control gets a success
           ring and{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldSuccess</code> appears.
+          <code className={docsType.inlineCode}>FieldSuccess</code> appears.
         </p>
         <ComponentPreview
           className="w-full"

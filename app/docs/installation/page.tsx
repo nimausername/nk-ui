@@ -1,10 +1,10 @@
 import Link from "next/link"
 import type { ComponentType, SVGProps } from "react"
 
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
 import { NextjsIcon, ReactIcon, ViteIcon } from "@/components/docs/framework-icons"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { docsType } from "@/lib/docs-typography"
 import { installationFrameworkItems } from "@/config/docs"
 import { siteConfig } from "@/config/site"
 import {
@@ -29,35 +29,32 @@ const frameworkIcons: Record<string, ComponentType<IconProps>> = {
 export default function InstallationPage() {
   return (
     <article className="space-y-12">
-      <header className="space-y-4">
-        <DocsPageHeader
-          title={installationTitle}
-          actions={
-            <DocsCopyPage
+      <DocsArticleHeader
+        title={installationTitle}
+        description={installationDescription}
+        updatedAt={installationUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={installationMarkdown}
               url={`${siteConfig.url}/docs/installation`}
               markdownUrl="/docs/installation.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{installationDescription}</p>
-        <DocsLastUpdated date={installationUpdatedAt} />
-      </header>
+        }
+      />
 
       <aside className="rounded-md border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
         <p className="text-pretty">
           <span className="font-medium text-foreground">Note:</span> nk installs through the shadcn
           CLI. Each framework guide starts from that stack, then adds the{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">@nk</code>{" "}
-          registry once.
+          <code className={docsType.inlineCode}>@nk</code> registry once.
         </p>
       </aside>
 
       <section className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold tracking-tight">Choose your framework</h2>
-          <p className="text-sm text-muted-foreground text-pretty">
+          <h2 className={docsType.section}>Choose your framework</h2>
+          <p className={docsType.body}>
             Open the guide that matches your app. Steps differ by scaffold; the registry command is
             the same.
           </p>

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { HoverCardBasicPreview } from "@/components/docs/hover-card-previews/basic"
 import { HoverCardControlledPreview } from "@/components/docs/hover-card-previews/controlled"
 import { HoverCardIconPreview } from "@/components/docs/hover-card-previews/icon"
@@ -10,7 +11,8 @@ import { HoverCardPositionsPreview } from "@/components/docs/hover-card-previews
 import { HoverCardProfilePreview } from "@/components/docs/hover-card-previews/profile"
 import { HoverCardReleaseNotesPreview } from "@/components/docs/hover-card-previews/release-notes"
 import { HoverCardTimestampPreview } from "@/components/docs/hover-card-previews/timestamp"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Hover Card docs examples — one category at a time so the page stays scannable.
@@ -19,17 +21,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const HoverCardPreviews = () => {
   return (
     <Tabs defaultValue="preview">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="placement">Placement</TabsTrigger>
-          <TabsTrigger value="advanced">Advanced</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="preview">Preview</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="profile">Profile</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="placement">Placement</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="advanced">Advanced</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="preview" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Destination previews — link cards, media captions, and compact icon
           help.
         </p>
@@ -39,21 +39,21 @@ const HoverCardPreviews = () => {
       </TabsContent>
 
       <TabsContent value="profile" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           People surfaces — avatar, bio, and meta.
         </p>
         <HoverCardProfilePreview />
       </TabsContent>
 
       <TabsContent value="placement" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Positioning — top, right, bottom, and left.
         </p>
         <HoverCardPositionsPreview />
       </TabsContent>
 
       <TabsContent value="advanced" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Controlled open, live timestamps, release notes, multi-trigger
           payloads, and nesting in Dialog.
         </p>

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { TriangleAlert } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -22,7 +23,7 @@ import { Button } from "@/components/ui/button"
 const AlertDialogWithIconPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">With icon</h2>
+      <h2 className={docsType.section}>With icon</h2>
       <ComponentPreview
         code={`import { TriangleAlert } from "lucide-react"
 

@@ -1,10 +1,8 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
+import { docsType } from "@/lib/docs-typography"
 import { ShaderBackgroundPreviews } from "@/components/docs/shader-background-previews"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
 import { siteConfig } from "@/config/site"
 import {
   shaderBackgroundDocsDescription,
@@ -20,38 +18,28 @@ import {
  */
 export default function ShaderBackgroundDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {shaderBackgroundDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={shaderBackgroundDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={shaderBackgroundDocsTitle}
+        description={shaderBackgroundDocsDescription}
+        updatedAt={shaderBackgroundDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={shaderBackgroundDocsMarkdown}
               url={`${siteConfig.url}/docs/components/shader-background`}
               markdownUrl="/docs/components/shader-background.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">
-          {shaderBackgroundDocsDescription}
-        </p>
-        <DocsLastUpdated date={shaderBackgroundDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="shader-background" />
 
       <ShaderBackgroundPreviews />
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Performance</h2>
+        <h2 className={docsType.section}>Performance</h2>
         <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
           <li>
             WebGL effect — use{" "}
@@ -64,18 +52,18 @@ export default function ShaderBackgroundDocsPage() {
           </li>
           <li>
             Pauses off-screen, in a hidden tab, under{" "}
-            <code className="rounded bg-muted px-1 text-xs">
+            <code className={docsType.inlineCode}>
               prefers-reduced-motion
             </code>
             , or when you set{" "}
-            <code className="rounded bg-muted px-1 text-xs">paused</code>.
+            <code className={docsType.inlineCode}>paused</code>.
           </li>
         </ul>
       </section>
 
       <section className="space-y-2 border-t border-border pt-8">
-        <h2 className="text-lg font-semibold">Credits</h2>
-        <p className="text-sm text-muted-foreground text-pretty">
+        <h2 className={docsType.section}>Credits</h2>
+        <p className={docsType.body}>
           Idea inspired by{" "}
           <a
             href={shaderBackgroundDocsInspiration.href}
@@ -97,7 +85,7 @@ export default function ShaderBackgroundDocsPage() {
           ). Shader Background is an original nk catalog — its own atmosphere
           names, palettes, and controls — not a port of beUI’s effect list.
         </p>
-        <p className="text-sm text-muted-foreground text-pretty">
+        <p className={docsType.body}>
           Rendering engines from{" "}
           <a
             href={shaderBackgroundDocsEngine.href}

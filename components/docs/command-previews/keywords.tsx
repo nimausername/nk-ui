@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { TriggeredPalette } from "@/components/docs/command-previews/shared"
@@ -20,12 +21,12 @@ const CommandKeywordsPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Keywords</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Keywords</h2>
+      <p className={docsType.body}>
         Extra filter terms via{" "}
-        <code className="rounded bg-muted px-1 text-xs">keywords</code> — try
+        <code className={docsType.inlineCode}>keywords</code> — try
         typing{" "}
-        <code className="rounded bg-muted px-1 text-xs">preferences</code>.
+        <code className={docsType.inlineCode}>preferences</code>.
       </p>
       <ComponentPreview
         code={`"use client"

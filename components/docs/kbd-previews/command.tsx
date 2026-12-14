@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -19,10 +20,10 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 const KbdCommandPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Command</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Command</h2>
+      <p className={docsType.body}>
         Put the chord in{" "}
-        <code className="rounded bg-muted px-1 text-xs">CommandShortcut</code>{" "}
+        <code className={docsType.inlineCode}>CommandShortcut</code>{" "}
         so it stays at the logical end. See{" "}
         <Link
           href="/docs/components/command"

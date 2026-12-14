@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { MoreHorizontal } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -32,10 +33,10 @@ import {
 const TableRowActionsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Row actions</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Row actions</h2>
+      <p className={docsType.body}>
         A trailing icon column opens{" "}
-        <code className="rounded bg-muted px-1 text-xs">DropdownMenu</code> —
+        <code className={docsType.inlineCode}>DropdownMenu</code> —
         Table stays presentational.
       </p>
       <ComponentPreview

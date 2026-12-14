@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -23,18 +24,18 @@ import { Button } from "@/components/ui/button"
 const AlertDialogViewportShellPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Custom viewport shell</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Custom viewport shell</h2>
+      <p className={docsType.body}>
         Compose{" "}
-        <code className="rounded bg-muted px-1 text-xs">AlertDialogPortal</code>{" "}
+        <code className={docsType.inlineCode}>AlertDialogPortal</code>{" "}
         /{" "}
-        <code className="rounded bg-muted px-1 text-xs">AlertDialogOverlay</code>{" "}
+        <code className={docsType.inlineCode}>AlertDialogOverlay</code>{" "}
         /{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           AlertDialogViewport
         </code>{" "}
         /{" "}
-        <code className="rounded bg-muted px-1 text-xs">AlertDialogPopup</code>{" "}
+        <code className={docsType.inlineCode}>AlertDialogPopup</code>{" "}
         for scrollable or edge-aligned shells.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   ResizableHandle,
@@ -13,8 +14,8 @@ import {
 const ResizableHorizontalPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Side by side</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Side by side</h2>
+      <p className={docsType.body}>
         Drag the grip to give one panel more room. The first panel stays at the start.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,8 +18,8 @@ import {
 const HoverCardImageTextPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Image &amp; text</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Image &amp; text</h2>
+      <p className={docsType.body}>
         Full-bleed 16:9 media across the top of the card, then a title and one
         line of support.
       </p>

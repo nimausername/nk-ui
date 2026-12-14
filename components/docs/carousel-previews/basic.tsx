@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Carousel,
@@ -18,8 +19,8 @@ const slidesRtl = ["یک", "دو", "سه", "چهار", "پنج"] as const
 const CarouselBasicPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">One at a time</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>One at a time</h2>
+      <p className={docsType.body}>
         Previous sits at the start. Next sits at the end.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   CreditCard,
   Mail,
@@ -30,15 +31,15 @@ import {
 const ContextMenuSubmenuPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Submenu</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Submenu</h2>
+      <p className={docsType.body}>
         Compose{" "}
-        <code className="rounded bg-muted px-1 text-xs">ContextMenuSub</code>,{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>ContextMenuSub</code>,{" "}
+        <code className={docsType.inlineCode}>
           ContextMenuSubTrigger
         </code>
         , and{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           ContextMenuSubContent
         </code>
         . Chevron flips in RTL.

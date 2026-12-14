@@ -1,6 +1,8 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Switch, SwitchThumb } from "@/components/ui/switch"
 
@@ -9,10 +11,29 @@ import { Switch, SwitchThumb } from "@/components/ui/switch"
  */
 const SwitchPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Switch",
+            role: (
+              <>
+                Root —{" "}
+                <code className={docsType.inlineCode}>checked</code> /{" "}
+                <code className={docsType.inlineCode}>defaultChecked</code>.
+              </>
+            ),
+          },
+          {
+            part: "SwitchThumb",
+            role: "Sliding thumb with mid-travel stretch morph (RTL-aware).",
+          },
+        ]}
+      />
+
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Toggle to see the thumb morph — it stretches mid-travel, then settles.
         </p>
         <ComponentPreview
@@ -42,7 +63,7 @@ export function SwitchBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -89,7 +110,7 @@ export function SwitchWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Switch, SwitchThumb } from "@/components/ui/switch"

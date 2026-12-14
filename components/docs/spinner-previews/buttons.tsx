@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -13,8 +14,8 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerButtonsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Buttons</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Buttons</h2>
+      <p className={docsType.body}>
         Lead a label, fill an icon button, or use{" "}
         <Link
           href="/docs/components/button"
@@ -22,7 +23,7 @@ const SpinnerButtonsPreview = () => {
         >
           Button
         </Link>{" "}
-        <code className="rounded bg-muted px-1 text-xs">loading</code>, which
+        <code className={docsType.inlineCode}>loading</code>, which
         keeps its own icon.
       </p>
       <ComponentPreview

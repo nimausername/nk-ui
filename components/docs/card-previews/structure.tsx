@@ -3,6 +3,7 @@
 import { MoreHorizontal } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -15,42 +16,50 @@ import {
 } from "@/components/ui/card"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { docsType } from "@/lib/docs-typography"
 
 /**
- * Core Card structure previews — anatomy, basic, action, bordered, form.
+ * Core Card structure previews — composition map, then everyday layouts.
  */
 const CardStructurePreviews = () => {
   return (
     <>
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Card</strong>: bordered
-            surface root
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">CardHeader</strong> /{" "}
-            <strong className="font-medium text-foreground">CardTitle</strong> /{" "}
-            <strong className="font-medium text-foreground">CardDescription</strong> /{" "}
-            <strong className="font-medium text-foreground">CardAction</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">CardContent</strong> /{" "}
-            <strong className="font-medium text-foreground">CardFooter</strong>
-          </li>
-        </ul>
-      </section>
+      <DocsComposition
+        items={[
+          {
+            part: "Card",
+            role: "Bordered surface root. Owns the gap between sections.",
+          },
+          {
+            part: "CardHeader",
+            role: "Title row — pairs with CardTitle, CardDescription, CardAction.",
+          },
+          {
+            part: "CardContent",
+            role: "Body section below the header.",
+          },
+          {
+            part: "CardFooter",
+            role: "Action row. Includes a default gap for paired buttons.",
+          },
+        ]}
+        note={
+          <>
+            <code className={docsType.inlineCode}>CardDescription</code> stays
+            in the header.{" "}
+            <code className={docsType.inlineCode}>CardAction</code> sits in the
+            end column of that same header row.
+          </>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
-          Title and description share{" "}
-          <code className="rounded bg-muted px-1 text-xs">CardHeader</code>. The
-          next sentence is{" "}
-          <code className="rounded bg-muted px-1 text-xs">CardContent</code>, so
-          the card’s section gap separates them.
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Basic</h2>
+          <p className={docsType.body}>
+            Header, content, footer — the default stack.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -75,7 +84,7 @@ export function CardBasic() {
       <CardContent className="text-sm">
         Review alerts, mentions, and deployment updates in one place.
       </CardContent>
-      <CardFooter className="justify-end gap-2">
+      <CardFooter className="justify-end">
         <Button type="button" variant="outline">
           Dismiss
         </Button>
@@ -116,13 +125,13 @@ export function CardBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With action</h2>
-        <p className="text-sm text-muted-foreground">
-          The member line is{" "}
-          <code className="rounded bg-muted px-1 text-xs">CardDescription</code>.
-          The sentence under it is{" "}
-          <code className="rounded bg-muted px-1 text-xs">CardContent</code>.
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>With action</h2>
+          <p className={docsType.body}>
+            Trailing controls go in{" "}
+            <code className={docsType.inlineCode}>CardAction</code>.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import { MoreHorizontal } from "lucide-react"
@@ -186,7 +195,14 @@ export function CardWithAction() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Bordered sections</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Bordered sections</h2>
+          <p className={docsType.body}>
+            Use{" "}
+            <code className={docsType.inlineCode}>gap-0 py-0</code> with header /
+            footer borders for settings layouts.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -250,7 +266,13 @@ export function CardBorderedSections() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Form</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Form</h2>
+          <p className={docsType.body}>
+            Same bordered pattern with{" "}
+            <code className={docsType.inlineCode}>Field</code> in content.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import {

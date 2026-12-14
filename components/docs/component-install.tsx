@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { docsType } from "@/lib/docs-typography"
 import { CodeCommand } from "@/components/shared/code-command"
 import { shadcnCommands } from "@/lib/shadcn-commands"
 
@@ -13,9 +14,9 @@ type ComponentInstallProps = {
  */
 const ComponentInstall = ({ name }: ComponentInstallProps) => {
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-semibold">Install</h2>
-      <p className="text-sm text-muted-foreground">
+    <section className={docsType.sectionStack}>
+      <h2 className={docsType.section}>Install</h2>
+      <p className={docsType.body}>
         Requires the general{" "}
         <Link href="/docs/installation" className="underline underline-offset-4">
           @nk registry setup

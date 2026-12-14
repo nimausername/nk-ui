@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   BookOpen,
   Boxes,
@@ -26,10 +27,10 @@ import {
 const MenubarIconsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">With icons</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>With icons</h2>
+      <p className={docsType.body}>
         Compose Lucide icons as children. Destructive rows use{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           {"variant=\"destructive\""}
         </code>
         .

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Menubar,
@@ -13,13 +14,13 @@ import {
 } from "@/components/ui/menubar"
 
 /**
- * Minimal anatomy — one menu with groups, shortcuts, and a separator.
+ * Basic example — one menu with groups, shortcuts, and a separator.
  */
 const MenubarAnatomyPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Anatomy</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Basic</h2>
+      <p className={docsType.body}>
         Smallest useful bar — one trigger, grouped items, shortcuts, and a
         separator.
       </p>

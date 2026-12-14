@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Carousel,
@@ -18,8 +19,8 @@ const slidesRtl = ["یک", "دو", "سه", "چهار", "پنج", "شش"] as cons
 const CarouselPairPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">A pair at a time</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>A pair at a time</h2>
+      <p className={docsType.body}>
         Two slides stay in view. Next moves to the next pair.
       </p>
       <ComponentPreview

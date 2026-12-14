@@ -2,10 +2,14 @@
 
 import { Tabs } from "@base-ui/react/tabs"
 import { Check, Clipboard } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import {
+  highlightDocsCode,
+  type HighlightedLine,
+} from "@/lib/docs-code-highlight"
 import { PACKAGE_MANAGERS, type PackageManager } from "@/lib/shadcn-commands"
 import { cn } from "@/lib/utils"
 
@@ -22,7 +26,7 @@ const isPackageManager = (value: unknown): value is PackageManager =>
   value === "pnpm" || value === "npm" || value === "yarn" || value === "bun"
 
 /**
- * Package-manager tabs + copy command block (shadcn-style).
+ * Package-manager tabs + copy command block.
  * Shared site UI — not part of the @nk registry.
  */
 const CodeCommand = ({
@@ -34,6 +38,29 @@ const CodeCommand = ({
   const [manager, setManager] = useState<PackageManager>(defaultManager)
   const { copyToClipboard, isCopied } = useCopyToClipboard()
   const command = commands[manager]
+  const [highlightedLines, setHighlightedLines] = useState<
+    readonly HighlightedLine[] | null
+  >(null)
+
+  useEffect(() => {
+    let cancelled = false
+
+    void highlightDocsCode(command, "bash")
+      .then((lines) => {
+        if (!cancelled) {
+          setHighlightedLines(lines)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setHighlightedLines(null)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [command])
 
   const handleCopy = () => {
     void copyToClipboard(command)
@@ -41,7 +68,11 @@ const CodeCommand = ({
 
   return (
     <div
-      className={cn("overflow-hidden rounded-md border border-border bg-card", className)}
+      className={cn(
+        "overflow-hidden rounded-lg border border-border bg-background",
+        className
+      )}
+      data-nk-code=""
     >
       <Tabs.Root
         value={manager}
@@ -51,10 +82,10 @@ const CodeCommand = ({
           }
         }}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-border bg-muted/40 px-2">
+        <div className="flex items-center justify-between gap-2 border-b border-border px-2 sm:px-3">
           <Tabs.List
             aria-label={`${label} package manager`}
-            className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto py-1.5"
+            className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto py-1.5 no-scrollbar"
           >
             {PACKAGE_MANAGERS.map((id) => (
               <Tabs.Tab
@@ -63,7 +94,7 @@ const CodeCommand = ({
                 className={cn(
                   "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
                   "text-muted-foreground hover:text-foreground",
-                  "data-selected:bg-background data-selected:text-foreground data-selected:shadow-sm"
+                  "data-selected:bg-muted data-selected:text-foreground"
                 )}
               >
                 {id}
@@ -82,8 +113,25 @@ const CodeCommand = ({
           </Button>
         </div>
       </Tabs.Root>
-      <pre className="min-w-0 overflow-x-auto p-3 text-xs leading-relaxed sm:p-4 sm:text-sm">
-        <code className="whitespace-pre">{command}</code>
+      <pre className="min-w-0 overflow-x-auto px-3 py-3 font-mono text-xs leading-relaxed sm:px-4 sm:py-3.5 sm:text-[0.8125rem]">
+        <code>
+          {highlightedLines ? (
+            highlightedLines.map((line, index) => (
+              <span key={`cmd-${index}`} className="block whitespace-pre">
+                {line.tokens.map((token, tokenIndex) => (
+                  <span
+                    key={`${index}-${tokenIndex}-${token.offset}`}
+                    style={{ color: token.color }}
+                  >
+                    {token.content}
+                  </span>
+                ))}
+              </span>
+            ))
+          ) : (
+            <span className="whitespace-pre text-muted-foreground">{command}</span>
+          )}
+        </code>
       </pre>
     </div>
   )

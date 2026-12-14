@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   formatDocsMoney,
@@ -28,8 +29,8 @@ import {
 const TableWithPaginationPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">With Pagination</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>With Pagination</h2>
+      <p className={docsType.body}>
         Compose Pagination below the table for list footers — Table does not own
         paging.
       </p>
@@ -98,7 +99,7 @@ export function TableWithPagination() {
                 </TableBody>
               </Table>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-muted-foreground">
+                <p className={docsType.body}>
                   {isRtl
                     ? `صفحه ${formatDocsNumber(1, direction)} از ${formatDocsNumber(4, direction)}`
                     : "Page 1 of 4"}

@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Compact / list-row media — small square thumbnail beside dense title + meta.
@@ -18,12 +19,13 @@ import {
 const CardMediaCompactPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Compact media</h2>
-      <p className="text-sm text-muted-foreground">
-        Small square thumbnail beside title and meta — feed / search result
-        density. Trailing action via{" "}
-        <code className="rounded bg-muted px-1 text-xs">CardAction</code>.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Compact</h2>
+        <p className={docsType.body}>
+          Thumbnail beside title and meta; trailing{" "}
+          <code className={docsType.inlineCode}>CardAction</code>.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

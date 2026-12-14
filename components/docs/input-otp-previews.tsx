@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useId, useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -33,9 +34,9 @@ const InputOtpPreviews = () => {
   const [completed, setCompleted] = useState<string | null>(null)
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">6-digit code</h2>
+        <h2 className={docsType.section}>6-digit code</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useId } from "react"
@@ -75,10 +76,10 @@ export function InputOtpBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Masked</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Masked</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">mask</code> to hide characters while
+          <code className={docsType.inlineCode}>mask</code> to hide characters while
           typing.
         </p>
         <ComponentPreview
@@ -114,7 +115,7 @@ export function InputOtpMasked() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Grouped (3 + 3)</h2>
+        <h2 className={docsType.section}>Grouped (3 + 3)</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useId } from "react"
@@ -173,14 +174,14 @@ export function InputOtpGrouped() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
           <code className="rounded bg-muted px-1 text-xs tabular-nums">424242</code>. Enter
           anything else (or leave incomplete), press Check — destructive rings +{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>. The accepted code
+          <code className={docsType.inlineCode}>FieldError</code>. The accepted code
           shows{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldSuccess</code>.
+          <code className={docsType.inlineCode}>FieldSuccess</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -274,12 +275,12 @@ export function InputOtpValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">On complete</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>On complete</h2>
+        <p className={docsType.body}>
           Use{" "}
-          <code className="rounded bg-muted px-1 text-xs">onValueComplete</code> when every slot
+          <code className={docsType.inlineCode}>onValueComplete</code> when every slot
           is filled (or{" "}
-          <code className="rounded bg-muted px-1 text-xs">autoSubmit</code> on a form).
+          <code className={docsType.inlineCode}>autoSubmit</code> on a form).
         </p>
         <ComponentPreview
           className="w-full"
@@ -331,7 +332,7 @@ export function InputOtpComplete() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useId } from "react"

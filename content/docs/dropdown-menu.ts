@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/dropdown-menu
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`DropdownMenu\` — root
 - \`DropdownMenuTrigger\` — compose with Button via \`render={<Button />}\`

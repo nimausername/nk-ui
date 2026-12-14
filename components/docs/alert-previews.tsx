@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { CheckCircle2, CircleAlert, Info, TriangleAlert } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -16,31 +18,21 @@ import { Button } from "@/components/ui/button"
  */
 const AlertPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Alert</strong>: root +{" "}
-            <code className="rounded bg-muted px-1 text-xs">variant</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AlertTitle</strong> /{" "}
-            <strong className="font-medium text-foreground">AlertDescription</strong>:
-            heading and body
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AlertAction</strong>: optional
-            button / link row
-          </li>
-          <li>Leading icon: first-child SVG (auto layout via{" "}
-            <code className="rounded bg-muted px-1 text-xs">has-[&#62;svg]</code>)
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          { part: "Alert", role: "Root surface with variant." },
+          {
+            part: "AlertTitle",
+            role: "With AlertDescription — heading and body.",
+          },
+          { part: "AlertAction", role: "Optional button or link row." },
+        ]}
+        note="Leading icon is the first-child SVG (auto layout)."
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Variants</h2>
+        <h2 className={docsType.section}>Variants</h2>
         <ComponentPreview
           className="w-full"
           code={`import { CheckCircle2, CircleAlert, Info, TriangleAlert } from "lucide-react"
@@ -111,7 +103,7 @@ export function AlertVariants() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Title only</h2>
+        <h2 className={docsType.section}>Title only</h2>
         <ComponentPreview
           className="w-full"
           code={`import { TriangleAlert } from "lucide-react"
@@ -140,7 +132,7 @@ export function AlertTitleOnly() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With action</h2>
+        <h2 className={docsType.section}>With action</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Info } from "lucide-react"
@@ -190,7 +182,7 @@ export function AlertWithAction() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Long description</h2>
+        <h2 className={docsType.section}>Long description</h2>
         <ComponentPreview
           className="w-full"
           code={`import { CircleAlert } from "lucide-react"

@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/popover
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`Popover\` — root (\`open\` / \`onOpenChange\` for controlled use)
 - \`PopoverTrigger\` — opens; compose with Button via \`render={<Button />}\`

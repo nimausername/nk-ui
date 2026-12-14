@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/context-menu
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`ContextMenu\` — root
 - \`ContextMenuTrigger\` — surface that opens on right click / long press

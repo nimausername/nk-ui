@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import { ChevronRight, File, Folder } from "lucide-react"
 
@@ -210,8 +211,8 @@ const CollapsibleFileTreeDemo = ({
 const CollapsibleFileTreePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">File tree</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>File tree</h2>
+      <p className={docsType.body}>
         Sub-items keep the Rail Sidebar dashed rail, with a corner hook into
         each row. Prefer a dedicated tree for arrow-key navigation.
       </p>

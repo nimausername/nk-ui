@@ -7,7 +7,8 @@ import { CarouselLoopPreview } from "@/components/docs/carousel-previews/loop"
 import { CarouselPairPreview } from "@/components/docs/carousel-previews/pair"
 import { CarouselSizesPreview } from "@/components/docs/carousel-previews/sizes"
 import { CarouselVerticalPreview } from "@/components/docs/carousel-previews/vertical"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Carousel docs examples, grouped by what changes: the frame, the motion, or the controls.
@@ -15,13 +16,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const CarouselPreviews = () => {
   return (
     <Tabs defaultValue="layout">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="layout">Layout</TabsTrigger>
-          <TabsTrigger value="motion">Motion</TabsTrigger>
-          <TabsTrigger value="controls">Controls</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="layout">Layout</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="motion">Motion</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="controls">Controls</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="layout" className="space-y-10">
         <CarouselBasicPreview />

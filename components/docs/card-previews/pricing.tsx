@@ -13,19 +13,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Pricing card — plan name, one price, three lines, one action.
  */
 const CardPricingPreview = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Pricing</h2>
-        <p className="text-sm text-muted-foreground">
-        Plan name, one price, three short lines, and a single button. Badge and
-        icon versions sit below — same card, one accent each.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Pricing</h2>
+        <p className={docsType.body}>
+          Plan, price, three lines, one button. Badge and icon variants below.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {
@@ -99,11 +101,12 @@ export function CardPricing() {
     </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Pricing with badge</h2>
-        <p className="text-sm text-muted-foreground">
-          Badge sits on the top border, centered — half inside the card, half
-          out.
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Pricing with badge</h2>
+          <p className={docsType.body}>
+            Outline badge on the top border — half in, half out.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -190,11 +193,12 @@ export function CardPricingBadge() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Pricing with icons</h2>
-        <p className="text-sm text-muted-foreground">
-          A check on each line. Keep the list start-aligned so the icons form a
-          column.
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Pricing with icons</h2>
+          <p className={docsType.body}>
+            Check on each line; keep the list start-aligned.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import { Check } from "lucide-react"

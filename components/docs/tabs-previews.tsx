@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { Folder, Settings, User } from "lucide-react"
 import { useState } from "react"
 
@@ -18,30 +20,26 @@ import {
  */
 const TabsPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Tabs</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">value</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">defaultValue</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">orientation</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">TabsList</strong> /{" "}
-            <strong className="font-medium text-foreground">TabsTrigger</strong> /{" "}
-            <strong className="font-medium text-foreground">TabsContent</strong>
-          </li>
-          <li>
-            Optional <strong className="font-medium text-foreground">TabsIndicator</strong>{" "}
-            for a sliding active pill
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          {
+            part: "Tabs",
+            role: "value / defaultValue and orientation.",
+          },
+          {
+            part: "TabsList",
+            role: "With TabsTrigger and TabsContent.",
+          },
+          {
+            part: "TabsIndicator",
+            role: "Optional sliding active pill.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -95,7 +93,7 @@ export function TabsBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With icons</h2>
+        <h2 className={docsType.section}>With icons</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Folder, Settings, User } from "lucide-react"
@@ -162,7 +160,7 @@ export function TabsWithIcons() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled tab</h2>
+        <h2 className={docsType.section}>Disabled tab</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -218,7 +216,7 @@ export function TabsDisabled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
+        <h2 className={docsType.section}>Controlled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useState } from "react"
@@ -256,7 +254,7 @@ export function TabsControlled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With indicator</h2>
+        <h2 className={docsType.section}>With indicator</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -318,7 +316,7 @@ export function TabsWithIndicator() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Vertical</h2>
+        <h2 className={docsType.section}>Vertical</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"

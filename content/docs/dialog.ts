@@ -5,10 +5,10 @@
 export const dialogDocsTitle = "Dialog"
 
 export const dialogDocsDescription =
-  "Composable modal dialog on Base UI. Build confirmations, forms, and focused tasks from Trigger, Content, Header, Footer, and Close — not a single mega-component."
+  "Composable modal — trigger, content, header, and footer. Confirmations and forms, not a mega-component."
 
 /** Editorial last-updated date for the docs header (`YYYY-MM-DD`). */
-export const dialogDocsUpdatedAt = "2026-11-01"
+export const dialogDocsUpdatedAt = "2026-12-14"
 
 export const dialogDocsMarkdown = `# Dialog
 
@@ -24,7 +24,7 @@ pnpm dlx shadcn@latest add @nk/dialog
 
 Pulls \`@nk/button\` (and utils) as a registry dependency.
 
-## Composition model
+## Composition
 
 - \`Dialog\` — root (open state / \`modal\` / handlers)
 - \`DialogTrigger\` — opens; compose with Button via \`render={<Button />}\`

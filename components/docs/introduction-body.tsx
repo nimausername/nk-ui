@@ -1,3 +1,5 @@
+import { docsType } from "@/lib/docs-typography"
+import { cn } from "@/lib/utils"
 import Link from "next/link"
 
 /**
@@ -5,7 +7,7 @@ import Link from "next/link"
  */
 const IntroductionBody = () => {
   return (
-    <div className="space-y-10 text-sm leading-relaxed text-muted-foreground">
+    <div className={cn("space-y-12", docsType.body)}>
       <div className="space-y-4">
         <p className="text-base text-foreground text-pretty">
           This is not an opaque component package. It is how you build your own kit.
@@ -49,10 +51,10 @@ const IntroductionBody = () => {
       </div>
 
       <section id="open-code" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">Open Code</h2>
+        <h2 className={docsType.section}>Open Code</h2>
         <p className="text-pretty">
           nk hands you the actual component code via{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+          <code className={docsType.inlineCode}>
             npx shadcn@latest add @nk/...
           </code>
           . You own the files after install.
@@ -74,14 +76,14 @@ const IntroductionBody = () => {
         <p className="text-pretty">
           In a typical library, changing button behavior means overrides and wrappers. With nk, you
           edit the button in{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+          <code className={docsType.inlineCode}>
             components/ui
           </code>
           .
         </p>
         <p className="text-pretty">
           Behavior and accessibility stay on Base UI. When{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+          <code className={docsType.inlineCode}>
             @base-ui/react
           </code>{" "}
           ships fixes, you get them by updating that dependency. The styled top layer stays yours.
@@ -89,18 +91,18 @@ const IntroductionBody = () => {
       </section>
 
       <section id="composition" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">Composition</h2>
+        <h2 className={docsType.section}>Composition</h2>
         <p className="text-pretty">
           Every nk component aims for a shared, composable interface — small parts you assemble
           instead of one mega-component with dozens of layout flags.
         </p>
         <p className="text-pretty">
           Breadcrumb is the model:{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">List</code>,{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">Item</code>,{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">Link</code>,{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">Page</code>,{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">Separator</code>.
+          <code className={docsType.inlineCode}>List</code>,{" "}
+          <code className={docsType.inlineCode}>Item</code>,{" "}
+          <code className={docsType.inlineCode}>Link</code>,{" "}
+          <code className={docsType.inlineCode}>Page</code>,{" "}
+          <code className={docsType.inlineCode}>Separator</code>.
           Icons, chevrons, and ellipsis come from composition in your app, not a new API for every
           layout.
         </p>
@@ -111,7 +113,7 @@ const IntroductionBody = () => {
       </section>
 
       <section id="distribution" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">Distribution</h2>
+        <h2 className={docsType.section}>Distribution</h2>
         <p className="text-pretty">
           nk is also a code distribution system. It uses the shadcn registry schema and CLI:
         </p>
@@ -122,7 +124,7 @@ const IntroductionBody = () => {
           </li>
           <li>
             <span className="font-medium text-foreground">CLI</span> —{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+            <code className={docsType.inlineCode}>
               npx shadcn@latest add @nk/&lt;name&gt;
             </code>{" "}
             copies source into your project.
@@ -130,9 +132,9 @@ const IntroductionBody = () => {
         </ul>
         <p className="text-pretty">
           Add the{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">@nk</code> registry
+          <code className={docsType.inlineCode}>@nk</code> registry
           once in{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+          <code className={docsType.inlineCode}>
             components.json
           </code>
           . Every component afterward uses the same install path. See{" "}
@@ -144,7 +146,7 @@ const IntroductionBody = () => {
       </section>
 
       <section id="calm-defaults" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">Calm Defaults</h2>
+        <h2 className={docsType.section}>Calm Defaults</h2>
         <p className="text-pretty">
           nk ships black/white semantic CSS variables and product-oriented defaults:
         </p>
@@ -165,26 +167,26 @@ const IntroductionBody = () => {
       </section>
 
       <section id="rtl-first-class" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">RTL First-class</h2>
+        <h2 className={docsType.section}>RTL First-class</h2>
         <p className="text-pretty">Direction is a first-class concern, not a docs-only demo.</p>
         <ul className="list-disc space-y-2 ps-5">
           <li>
             Prefer logical properties and Tailwind logical utilities (
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">ms</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">me</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">ps</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">pe</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">start</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">end</code>) over
+            <code className={docsType.inlineCode}>ms</code> /{" "}
+            <code className={docsType.inlineCode}>me</code> /{" "}
+            <code className={docsType.inlineCode}>ps</code> /{" "}
+            <code className={docsType.inlineCode}>pe</code> /{" "}
+            <code className={docsType.inlineCode}>start</code> /{" "}
+            <code className={docsType.inlineCode}>end</code>) over
             physical{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">left</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">right</code>.
+            <code className={docsType.inlineCode}>left</code> /{" "}
+            <code className={docsType.inlineCode}>right</code>.
           </li>
           <li>
             Use{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">gap</code> for
+            <code className={docsType.inlineCode}>gap</code> for
             icon and control spacing so rows mirror correctly under{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">dir=&quot;rtl&quot;</code>
+            <code className={docsType.inlineCode}>dir=&quot;rtl&quot;</code>
             .
           </li>
           <li>Docs include an LTR/RTL toggle so you can verify compositions live.</li>
@@ -195,7 +197,7 @@ const IntroductionBody = () => {
       </section>
 
       <section id="ai-ready" className="scroll-mt-24 space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">AI-Ready</h2>
+        <h2 className={docsType.section}>AI-Ready</h2>
         <p className="text-pretty">
           Open code, a consistent composition model, and markdown docs make nk workable with AI
           tools.
@@ -213,7 +215,7 @@ const IntroductionBody = () => {
           </li>
           <li>
             Installed source under{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">
+            <code className={docsType.inlineCode}>
               components/ui
             </code>{" "}
             is what models should edit — the same files you ship.

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Menubar,
@@ -20,13 +21,13 @@ import {
 const MenubarSubmenusPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Submenus</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Submenus</h2>
+      <p className={docsType.body}>
         Compose{" "}
-        <code className="rounded bg-muted px-1 text-xs">MenubarSub</code>,{" "}
-        <code className="rounded bg-muted px-1 text-xs">MenubarSubTrigger</code>
+        <code className={docsType.inlineCode}>MenubarSub</code>,{" "}
+        <code className={docsType.inlineCode}>MenubarSubTrigger</code>
         , and{" "}
-        <code className="rounded bg-muted px-1 text-xs">MenubarSubContent</code>{" "}
+        <code className={docsType.inlineCode}>MenubarSubContent</code>{" "}
         for nested actions. Flyouts open on the logical end.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   Building2,
   GraduationCap,
@@ -87,8 +88,8 @@ const industries: readonly Industry[] = [
 const NavigationMenuCtaGridPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">CTA grid</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>CTA grid</h2>
+      <p className={docsType.body}>
         Icon segments in a fixed grid, with a full-width action under the links.
       </p>
       <ComponentPreview

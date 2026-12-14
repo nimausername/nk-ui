@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Download } from "lucide-react"
 import { useEffect, useState } from "react"
 
@@ -108,15 +109,15 @@ const ProgressButtonPreview = () => {
  */
 const ProgressButtonPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Preview</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Preview</h2>
+        <p className={docsType.body}>
           Controlled by{" "}
-          <code className="rounded bg-muted px-1 text-xs">progress</code> (0–100).
+          <code className={docsType.inlineCode}>progress</code> (0–100).
           Both labels stay mounted so width stays stable when the copy swaps —
           including custom and RTL strings. Idle / start is composed with{" "}
-          <code className="rounded bg-muted px-1 text-xs">Button</code> in your app
+          <code className={docsType.inlineCode}>Button</code> in your app
           (shown here for the demo only).
         </p>
         <ProgressButtonPreview />

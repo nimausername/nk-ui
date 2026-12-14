@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import {
@@ -23,10 +24,10 @@ const CommandScrollablePreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Scrollable</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Scrollable</h2>
+      <p className={docsType.body}>
         Long lists scroll inside{" "}
-        <code className="rounded bg-muted px-1 text-xs">CommandList</code> while
+        <code className={docsType.inlineCode}>CommandList</code> while
         the input stays pinned.
       </p>
       <ComponentPreview

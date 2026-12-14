@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { FilePlus, FolderOpen, Mail } from "lucide-react"
 import { useState } from "react"
 
@@ -21,8 +22,8 @@ const CommandDescriptionsPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">With descriptions</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>With descriptions</h2>
+      <p className={docsType.body}>
         Secondary muted text under the label for richer rows.
       </p>
       <ComponentPreview

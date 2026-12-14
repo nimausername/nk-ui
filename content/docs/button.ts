@@ -5,10 +5,10 @@
 export const buttonDocsTitle = "Button"
 
 export const buttonDocsDescription =
-  "Base UI behavior with nk black/white styles. Core Button covers variants, sizes, and loading. Related: Progress Button for download progress."
+  "Actions with nk black/white styles — variants, sizes, and loading. Progress lives on Progress Button."
 
 /** Editorial last-updated date for the docs header (`YYYY-MM-DD`). */
-export const buttonDocsUpdatedAt = "2026-11-01"
+export const buttonDocsUpdatedAt = "2026-12-14"
 
 export const buttonDocsMarkdown = `# Button
 

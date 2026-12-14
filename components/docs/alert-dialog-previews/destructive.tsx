@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -20,10 +21,10 @@ import { Button } from "@/components/ui/button"
 const AlertDialogDestructivePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Destructive</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Destructive</h2>
+      <p className={docsType.body}>
         Override the action with{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           {'render={<Button variant="destructive" />}'}
         </code>
         .

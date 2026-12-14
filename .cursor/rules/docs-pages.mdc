@@ -1,0 +1,35 @@
+---
+description: Production docs page recipe for nk component and composite docs
+globs: app/docs/**/*.tsx,components/docs/**/*.tsx,content/docs/**/*.ts
+alwaysApply: false
+---
+
+# Docs page recipe
+
+## Template (component / composite detail)
+
+1. `DocsArticleHeader` (crumb, title, description, updatedAt, Copy Page)
+2. `ComponentInstall`
+3. `DocsComposition` — **only if the API is compound** (multi-part)
+4. Examples by intent (job names, not prop dumps) via shared `ComponentPreview`
+5. Purpose-built notes only when needed (a11y, API checklists, perf)
+
+## When to use `DocsComposition`
+
+- Use for compound APIs (Dialog, Field, Scroll Area, Menubar, …).
+- One map per page — never also ship an “Anatomy” composition section.
+- Prefer page-level **or** preview-level map, not both (Dialog keeps map in previews).
+- Leaf controls (Switch, Checkbox, Badge, Skeleton, …) may use a one-row map if useful; do **not** invent fake multi-part anatomy.
+- Toast API checklists, shader/glyph notes, and guide narrative are **not** composition maps — keep purpose-built lists/sections.
+
+## Chrome contracts
+
+- Typography: `docsType` only (`lib/docs-typography.ts`).
+- Headers: `DocsArticleHeader` — no ad-hoc title stacks.
+- Previews: shared `ComponentPreview` (live + code, light/dark, LTR/RTL when claimed).
+- Copy Page markdown in `content/docs/*` must match live Composition heading/content (`## Composition`, not “Composition model”).
+
+## Nav Menu / Menubar
+
+- Page-level `DocsComposition` owns the part → role map.
+- First live example is titled **Basic**, not Anatomy.

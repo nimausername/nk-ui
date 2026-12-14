@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -21,11 +22,11 @@ const CommandControlledPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Controlled selection</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Controlled selection</h2>
+      <p className={docsType.body}>
         Drive the highlighted row with{" "}
-        <code className="rounded bg-muted px-1 text-xs">value</code> /{" "}
-        <code className="rounded bg-muted px-1 text-xs">onValueChange</code>.
+        <code className={docsType.inlineCode}>value</code> /{" "}
+        <code className={docsType.inlineCode}>onValueChange</code>.
       </p>
       <ComponentPreview
         code={`"use client"

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   formatDocsMoney,
@@ -25,8 +26,8 @@ import {
 const TableBadgesPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Status badges</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Status badges</h2>
+      <p className={docsType.body}>
         Compose Badge (and Avatar) inside cells — Table stays presentational.
       </p>
       <ComponentPreview

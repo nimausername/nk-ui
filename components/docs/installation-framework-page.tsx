@@ -1,8 +1,9 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { docsType } from "@/lib/docs-typography"
 import { buttonVariants } from "@/components/ui/button-variants"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -39,30 +40,24 @@ const InstallationFrameworkPage = ({
   children,
 }: InstallationFrameworkPageProps) => {
   return (
-    <article className="space-y-12">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/installation" className="underline-offset-4 hover:underline">
-            Installation
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {title}
-        </p>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+    <article className={docsType.article}>
+      <DocsArticleHeader
+        breadcrumb={{ label: "Installation", href: "/docs/installation" }}
+        title={title}
+        description={description}
+        updatedAt={updatedAt}
+        actions={
           <DocsCopyPage
             page={markdown}
             url={`${siteConfig.url}${path}`}
             markdownUrl={markdownUrl}
             className="shrink-0"
           />
-        </div>
-        <p className="text-muted-foreground text-pretty">{description}</p>
-        <DocsLastUpdated date={updatedAt} />
-      </header>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold tracking-tight">Choose a path</h2>
+        <h2 className={docsType.section}>Choose a path</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {pathCards.map((card) => (
             <a
@@ -71,7 +66,7 @@ const InstallationFrameworkPage = ({
               className="rounded-md border border-border bg-card p-4 transition-colors hover:bg-muted/40"
             >
               <p className="font-medium text-foreground">{card.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground text-pretty">{card.description}</p>
+              <p className={cn("mt-1", docsType.body)}>{card.description}</p>
             </a>
           ))}
         </div>

@@ -1,8 +1,10 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Check, X } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Badge } from "@/components/ui/badge"
 
 /**
@@ -10,25 +12,30 @@ import { Badge } from "@/components/ui/badge"
  */
 const BadgePreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Badge</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">variant</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">size</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">asChild</code>
-          </li>
-          <li>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Badge",
+            role: (
+              <>
+                <code className={docsType.inlineCode}>variant</code>,{" "}
+                <code className={docsType.inlineCode}>size</code>,{" "}
+                <code className={docsType.inlineCode}>asChild</code>.
+              </>
+            ),
+          },
+        ]}
+        note={
+          <>
             Icons / pill / counts: compose with children or{" "}
-            <code className="rounded bg-muted px-1 text-xs">className</code>
-          </li>
-        </ul>
-      </section>
+            <code className={docsType.inlineCode}>className</code>.
+          </>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Variants</h2>
+        <h2 className={docsType.section}>Variants</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Badge } from "@/components/ui/badge"
@@ -68,7 +75,7 @@ export function BadgeVariants() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sizes</h2>
+        <h2 className={docsType.section}>Sizes</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Badge } from "@/components/ui/badge"
@@ -94,7 +101,7 @@ export function BadgeSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With icon</h2>
+        <h2 className={docsType.section}>With icon</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Check, X } from "lucide-react"
@@ -131,7 +138,7 @@ export function BadgeWithIcon() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Counts &amp; pill</h2>
+        <h2 className={docsType.section}>Counts &amp; pill</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Badge } from "@/components/ui/badge"
@@ -171,7 +178,7 @@ export function BadgeCounts() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">As child link</h2>
+        <h2 className={docsType.section}>As child link</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Badge } from "@/components/ui/badge"

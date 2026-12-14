@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Combobox,
@@ -115,51 +117,28 @@ const languagesRtl: readonly Fruit[] = [
  */
 const ComboboxPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Combobox</strong>:
-            root — pass{" "}
-            <code className="rounded bg-muted px-1 text-xs">items</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">
-              ComboboxInputGroup
-            </strong>{" "}
-            / <strong className="font-medium text-foreground">Input</strong> /{" "}
-            <strong className="font-medium text-foreground">Clear</strong> /{" "}
-            <strong className="font-medium text-foreground">Trigger</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">
-              ComboboxContent
-            </strong>{" "}
-            / <strong className="font-medium text-foreground">List</strong> /{" "}
-            <strong className="font-medium text-foreground">Item</strong> /{" "}
-            <strong className="font-medium text-foreground">Empty</strong>
-          </li>
-          <li>
-            Multiple:{" "}
-            <code className="rounded bg-muted px-1 text-xs">multiple</code> +{" "}
-            <strong className="font-medium text-foreground">Chips</strong>
-          </li>
-          <li>
-            Fixed options without search →{" "}
-            <a
-              href="/docs/components/select"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              Select
-            </a>
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          { part: "Combobox", role: "Root — pass items." },
+          {
+            part: "ComboboxInputGroup",
+            role: "Input, Clear, and Trigger.",
+          },
+          {
+            part: "ComboboxContent",
+            role: "List, Item, and Empty.",
+          },
+          {
+            part: "ComboboxChips",
+            role: "Multiple selection chips.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Type to filter. Selecting an item fills the input with its label.
         </p>
         <ComponentPreview
@@ -238,9 +217,9 @@ export function ComboboxBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Clear</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">ComboboxClear</code>{" "}
+        <h2 className={docsType.section}>Clear</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>ComboboxClear</code>{" "}
           appears when a value is selected.
         </p>
         <ComponentPreview
@@ -314,11 +293,11 @@ export function ComboboxWithClear() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Groups</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Groups</h2>
+        <p className={docsType.body}>
           Nested{" "}
-          <code className="rounded bg-muted px-1 text-xs">items</code> with{" "}
-          <code className="rounded bg-muted px-1 text-xs">ComboboxGroup</code>.
+          <code className={docsType.inlineCode}>items</code> with{" "}
+          <code className={docsType.inlineCode}>ComboboxGroup</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -407,8 +386,8 @@ export function ComboboxGrouped() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With Field</h2>
+        <p className={docsType.body}>
           Label the input with Field — submit validation wires invalid rings.
         </p>
         <ComponentPreview
@@ -537,10 +516,10 @@ export function ComboboxWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Multiple</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Multiple</h2>
+        <p className={docsType.body}>
           Set{" "}
-          <code className="rounded bg-muted px-1 text-xs">multiple</code> and
+          <code className={docsType.inlineCode}>multiple</code> and
           compose chips around the input.
         </p>
         <ComponentPreview

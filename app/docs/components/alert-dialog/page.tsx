@@ -1,10 +1,9 @@
-import Link from "next/link"
-
 import { AlertDialogPreviews } from "@/components/docs/alert-dialog-previews"
 import { ComponentInstall } from "@/components/docs/component-install"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
+import { docsType } from "@/lib/docs-typography"
 import { siteConfig } from "@/config/site"
 import {
   alertDialogDocsDescription,
@@ -18,102 +17,74 @@ import {
  */
 export default function AlertDialogDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {alertDialogDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={alertDialogDocsTitle}
-          actions={
-            <DocsCopyPage
-              page={alertDialogDocsMarkdown}
-              url={`${siteConfig.url}/docs/components/alert-dialog`}
-              markdownUrl="/docs/components/alert-dialog.md"
-              className="shrink-0"
-            />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">
-          {alertDialogDocsDescription}
-        </p>
-        <DocsLastUpdated date={alertDialogDocsUpdatedAt} />
-      </header>
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={alertDialogDocsTitle}
+        description={alertDialogDocsDescription}
+        updatedAt={alertDialogDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
+            page={alertDialogDocsMarkdown}
+            url={`${siteConfig.url}/docs/components/alert-dialog`}
+            markdownUrl="/docs/components/alert-dialog.md"
+            className="shrink-0"
+          />
+        }
+      />
 
       <ComponentInstall name="alert-dialog" />
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Composition model</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">AlertDialog</code>{" "}
-            — root (always modal; no outside-click dismiss)
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogTrigger
-            </code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogClose
-            </code>{" "}
-            — compose with{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              {'render={<Button />}'}
-            </code>
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogContent
-            </code>{" "}
-            — portal + overlay + popup (no corner close)
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogHeader
-            </code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogTitle
-            </code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogDescription
-            </code>
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogFooter
-            </code>{" "}
-            with{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogCancel
-            </code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogAction
-            </code>
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              createAlertDialogHandle
-            </code>{" "}
-            for detached / multi triggers;{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogViewport
-            </code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-              AlertDialogPopup
-            </code>{" "}
-            for custom shells
-          </li>
-        </ul>
-      </section>
+      <DocsComposition
+        items={[
+          {
+            part: "AlertDialog",
+            role: "Root — always modal; no outside-click dismiss.",
+          },
+          {
+            part: "AlertDialogTrigger",
+            role: (
+              <>
+                Opens the dialog — compose with{" "}
+                <code className={docsType.inlineCode}>
+                  {'render={<Button />}'}
+                </code>
+                .
+              </>
+            ),
+          },
+          {
+            part: "AlertDialogContent",
+            role: "Portal + overlay + popup (no corner close).",
+          },
+          {
+            part: "AlertDialogHeader",
+            role: "Title and description block.",
+          },
+          {
+            part: "AlertDialogFooter",
+            role: (
+              <>
+                Actions —{" "}
+                <code className={docsType.inlineCode}>AlertDialogCancel</code> /{" "}
+                <code className={docsType.inlineCode}>AlertDialogAction</code>.
+              </>
+            ),
+          },
+          {
+            part: "createAlertDialogHandle",
+            role: (
+              <>
+                Detached / multi triggers; pair with{" "}
+                <code className={docsType.inlineCode}>AlertDialogViewport</code>{" "}
+                /{" "}
+                <code className={docsType.inlineCode}>AlertDialogPopup</code> for
+                custom shells.
+              </>
+            ),
+          },
+        ]}
+      />
 
       <AlertDialogPreviews />
     </article>

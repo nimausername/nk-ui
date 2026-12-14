@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { MoreHorizontal } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -35,8 +36,8 @@ import {
 const TableInCardPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">In a Card</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>In a Card</h2>
+      <p className={docsType.body}>
         Common admin pattern — Card header, bordered table, footer actions.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+import { docsType } from "@/lib/docs-typography"
 import { cn } from "@/lib/utils"
 
 type DocsStepsProps = {
@@ -38,10 +39,10 @@ const DocsStep = ({ step, title, children, className }: DocsStepProps) => {
         />
       </div>
       <div className="min-w-0 flex-1 space-y-3 pb-10 group-last/step:pb-0">
-        <h3 className="pt-0.5 text-base font-semibold tracking-tight text-foreground">
+        <h3 className={cn("pt-0.5 text-base font-semibold tracking-tight text-foreground")}>
           {title}
         </h3>
-        <div className="space-y-3 text-sm text-muted-foreground">{children}</div>
+        <div className={cn("space-y-3", docsType.body)}>{children}</div>
       </div>
     </li>
   )

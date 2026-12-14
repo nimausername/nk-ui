@@ -1,10 +1,8 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
+import { docsType } from "@/lib/docs-typography"
 import { RailSidebarPreviews } from "@/components/docs/rail-sidebar-previews"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
 import { siteConfig } from "@/config/site"
 import {
   railSidebarDocsDescription,
@@ -18,37 +16,29 @@ import {
  */
 export default function RailSidebarDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/composites" className="underline-offset-4 hover:underline">
-            Composites
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {railSidebarDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={railSidebarDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Composites", href: "/docs/composites" }}
+        title={railSidebarDocsTitle}
+        description={railSidebarDocsDescription}
+        updatedAt={railSidebarDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={railSidebarDocsMarkdown}
               url={`${siteConfig.url}/docs/composites/rail-sidebar`}
               markdownUrl="/docs/composites/rail-sidebar.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{railSidebarDocsDescription}</p>
-        <DocsLastUpdated date={railSidebarDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="rail-sidebar" />
 
       <RailSidebarPreviews />
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Credits</h2>
-        <p className="text-sm text-muted-foreground text-pretty">
+        <h2 className={docsType.section}>Credits</h2>
+        <p className={docsType.body}>
           Interaction and visual concept adapted from{" "}
           <a
             href="https://www.rareui.com/components/hooksidebar"
@@ -77,8 +67,8 @@ export default function RailSidebarDocsPage() {
             rare-ui
           </a>
           ). nk ships this as{" "}
-          <code className="rounded bg-muted px-1 text-xs">Rail Sidebar</code> (
-          <code className="rounded bg-muted px-1 text-xs">@nk/rail-sidebar</code>
+          <code className={docsType.inlineCode}>Rail Sidebar</code> (
+          <code className={docsType.inlineCode}>@nk/rail-sidebar</code>
           ) to keep a distinct identity.
         </p>
       </section>

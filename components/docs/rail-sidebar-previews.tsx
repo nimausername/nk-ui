@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { NextjsIcon, ReactIcon, ViteIcon } from "@/components/docs/framework-icons"
 import { RailSidebar } from "@/components/ui/rail-sidebar"
@@ -66,10 +67,10 @@ export function RailSidebarWithIconsExample() {
  */
 const RailSidebarPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Preview</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Preview</h2>
+        <p className={docsType.body}>
           Active rail follows the current route. Nested links use a second rail
           from the parent to the leaf. Toggle RTL to verify the rail and corner
           mirror to inline-start.
@@ -116,12 +117,12 @@ const RailSidebarPreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With icons</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With icons</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">icon</code> on any item
+          <code className={docsType.inlineCode}>icon</code> on any item
           for brand marks or leading glyphs — same nested{" "}
-          <code className="rounded bg-muted px-1 text-xs">items</code> API.
+          <code className={docsType.inlineCode}>items</code> API.
         </p>
         <ComponentPreview code={RAIL_SIDEBAR_ICONS_EXAMPLE_CODE} className="w-full">
           {(direction) => (

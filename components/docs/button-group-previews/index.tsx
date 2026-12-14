@@ -3,7 +3,8 @@
 import { ButtonGroupBasicPreview } from "@/components/docs/button-group-previews/basic"
 import { ButtonGroupComposePreview } from "@/components/docs/button-group-previews/compose"
 import { ButtonGroupStackPreview } from "@/components/docs/button-group-previews/stack"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Button Group docs examples — a joined row first, then stacks and compositions.
@@ -11,13 +12,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const ButtonGroupPreviews = () => {
   return (
     <Tabs defaultValue="row">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="row">Row</TabsTrigger>
-          <TabsTrigger value="stack">Stack</TabsTrigger>
-          <TabsTrigger value="compose">Compose</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="row">Row</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="stack">Stack</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="compose">Compose</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="row" className="space-y-10">
         <ButtonGroupBasicPreview />

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
@@ -19,10 +20,10 @@ const LOADING_ROWS = [0, 1, 2, 3] as const
 const TableLoadingPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Loading</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Loading</h2>
+      <p className={docsType.body}>
         Keep column labels visible. Fill body cells with{" "}
-        <code className="rounded bg-muted px-1 text-xs">Skeleton</code> so layout
+        <code className={docsType.inlineCode}>Skeleton</code> so layout
         does not jump when data arrives.
       </p>
       <ComponentPreview

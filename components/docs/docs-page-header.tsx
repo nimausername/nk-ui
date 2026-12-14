@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+import { docsType } from "@/lib/docs-typography"
 import { cn } from "@/lib/utils"
 
 type DocsPageHeaderProps = {
@@ -21,9 +22,7 @@ const DocsPageHeader = ({ title, actions, className }: DocsPageHeaderProps) => {
         className
       )}
     >
-      <h1 className="min-w-0 text-2xl font-semibold tracking-tight sm:text-3xl">
-        {title}
-      </h1>
+      <h1 className={docsType.title}>{title}</h1>
       {actions ? <div className="shrink-0 sm:ms-auto">{actions}</div> : null}
     </div>
   )

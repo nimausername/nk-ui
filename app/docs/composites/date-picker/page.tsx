@@ -1,10 +1,7 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DatePickerPreviews } from "@/components/docs/date-picker-previews"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { siteConfig } from "@/config/site"
 import {
   datePickerDocsDescription,
@@ -18,31 +15,21 @@ import {
  */
 export default function DatePickerDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/composites" className="underline-offset-4 hover:underline">
-            Composites
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {datePickerDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={datePickerDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Composites", href: "/docs/composites" }}
+        title={datePickerDocsTitle}
+        description={datePickerDocsDescription}
+        updatedAt={datePickerDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={datePickerDocsMarkdown}
               url={`${siteConfig.url}/docs/composites/date-picker`}
               markdownUrl="/docs/composites/date-picker.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">
-          {datePickerDocsDescription}
-        </p>
-        <DocsLastUpdated date={datePickerDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="date-picker" />
 

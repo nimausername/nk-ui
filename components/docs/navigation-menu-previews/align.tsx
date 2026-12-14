@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 import { useState } from "react"
 
@@ -24,11 +25,11 @@ const NavigationMenuAlignPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Align</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Align</h2>
+      <p className={docsType.body}>
         Pass{" "}
-        <code className="rounded bg-muted px-1 text-xs">align</code> on{" "}
-        <code className="rounded bg-muted px-1 text-xs">NavigationMenu</code> to
+        <code className={docsType.inlineCode}>align</code> on{" "}
+        <code className={docsType.inlineCode}>NavigationMenu</code> to
         position the shared popup.
       </p>
       <ComponentPreview

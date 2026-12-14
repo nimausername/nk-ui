@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useDeferredValue, useMemo, useState, type ChangeEvent } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -74,10 +75,10 @@ const BrandIconsPreviews = () => {
       : `${(pageStart + 1).toLocaleString()}–${Math.min(pageStart + PAGE_SIZE, filtered.length).toLocaleString()} of ${filtered.length.toLocaleString()}`
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Marks</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Marks</h2>
+        <p className={docsType.body}>
           Browse all {brandIconsCatalog.length.toLocaleString()} marks from{" "}
           <a
             href="https://simpleicons.org"
@@ -88,9 +89,9 @@ const BrandIconsPreviews = () => {
             Simple Icons
           </a>{" "}
           plus curated overrides — all{" "}
-          <code className="rounded bg-muted px-1 text-xs">currentColor</code>. Import a named
+          <code className={docsType.inlineCode}>currentColor</code>. Import a named
           export or use{" "}
-          <code className="rounded bg-muted px-1 text-xs">{`<BrandIcon slug="…" />`}</code>.
+          <code className={docsType.inlineCode}>{`<BrandIcon slug="…" />`}</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -150,7 +151,7 @@ export function BrandIconsGrid() {
               </div>
 
               {visible.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className={docsType.body}>
                   No brands match
                   {deferredQuery.trim() ? ` “${deferredQuery.trim()}”` : ""}
                   {letter !== "All" ? ` under ${letter}` : ""}.

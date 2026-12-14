@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import {
   AlignCenter,
   AlignLeft,
@@ -18,28 +20,22 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
  */
 const ToggleGroupPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">ToggleGroup</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">value</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">multiple</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">variant</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">size</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">disabled</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">ToggleGroupItem</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">value</code> (inherits
-            group variant/size)
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          {
+            part: "ToggleGroup",
+            role: "value, multiple, variant, size, disabled.",
+          },
+          {
+            part: "ToggleGroupItem",
+            role: "value — inherits group variant and size.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Single</h2>
+        <h2 className={docsType.section}>Single</h2>
         <ComponentPreview
           className="w-full"
           code={`import { AlignCenter, AlignLeft, AlignRight } from "lucide-react"
@@ -76,7 +72,7 @@ export function ToggleGroupSingle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Multiple</h2>
+        <h2 className={docsType.section}>Multiple</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Bold, Italic, Underline } from "lucide-react"
@@ -113,7 +109,7 @@ export function ToggleGroupMultiple() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sizes</h2>
+        <h2 className={docsType.section}>Sizes</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Bold, Italic } from "lucide-react"
@@ -174,7 +170,7 @@ export function ToggleGroupSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { AlignLeft, AlignRight } from "lucide-react"
@@ -234,7 +230,7 @@ export function ToggleGroupDisabled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
+        <h2 className={docsType.section}>Controlled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useState } from "react"
@@ -272,7 +268,7 @@ export function ToggleGroupControlled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With text</h2>
+        <h2 className={docsType.section}>With text</h2>
         <ComponentPreview
           className="w-full"
           code={`import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -321,7 +317,7 @@ const ToggleGroupControlledPreview = ({
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted-foreground">
+      <p className={docsType.body}>
         {direction === "rtl" ? "انتخاب‌شده: " : "Selected: "}
         {value.join(", ") || (direction === "rtl" ? "هیچ" : "none")}
       </p>

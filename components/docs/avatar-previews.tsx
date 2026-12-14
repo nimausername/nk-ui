@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { User } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -15,27 +17,17 @@ import {
  */
 const AvatarPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Avatar</strong>: root +{" "}
-            <code className="rounded bg-muted px-1 text-xs">size</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AvatarImage</strong> /{" "}
-            <strong className="font-medium text-foreground">AvatarFallback</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AvatarGroup</strong>:
-            overlapping row helper
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          { part: "Avatar", role: "Root with size." },
+          { part: "AvatarImage", role: "Photo when available." },
+          { part: "AvatarFallback", role: "Initials or placeholder." },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sizes</h2>
+        <h2 className={docsType.section}>Sizes</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -71,7 +63,7 @@ export function AvatarSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With image</h2>
+        <h2 className={docsType.section}>With image</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -93,7 +85,7 @@ export function AvatarWithImage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Fallback initials</h2>
+        <h2 className={docsType.section}>Fallback initials</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -115,7 +107,7 @@ export function AvatarFallbackDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Fallback icon</h2>
+        <h2 className={docsType.section}>Fallback icon</h2>
         <ComponentPreview
           className="w-full"
           code={`import { User } from "lucide-react"
@@ -142,8 +134,8 @@ export function AvatarFallbackIcon() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Broken image</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Broken image</h2>
+        <p className={docsType.body}>
           When the image fails, Base UI shows the fallback automatically.
         </p>
         <ComponentPreview
@@ -169,7 +161,7 @@ export function AvatarBrokenImage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Group</h2>
+        <h2 className={docsType.section}>Group</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar"

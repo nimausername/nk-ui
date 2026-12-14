@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { CalendarDays } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -20,8 +21,8 @@ import {
 const HoverCardProfilePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Profile</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Profile</h2>
+      <p className={docsType.body}>
         Compose Avatar, header copy, and a Button inside the card body.
       </p>
       <ComponentPreview

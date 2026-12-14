@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -110,15 +111,15 @@ const ToastPlacementDemo = ({ direction }: ToastPlacementDemoProps) => {
  */
 const ToastPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           The docs site mounts{" "}
-          <code className="rounded bg-muted px-1 text-xs">Toaster</code> in{" "}
-          <code className="rounded bg-muted px-1 text-xs">AppProviders</code>.
+          <code className={docsType.inlineCode}>Toaster</code> in{" "}
+          <code className={docsType.inlineCode}>AppProviders</code>.
           Call{" "}
-          <code className="rounded bg-muted px-1 text-xs">toast.add(...)</code>{" "}
+          <code className={docsType.inlineCode}>toast.add(...)</code>{" "}
           from anywhere.
         </p>
         <ComponentPreview
@@ -163,16 +164,16 @@ export function ToastBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Types</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Types</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">type</code> for a
+          <code className={docsType.inlineCode}>type</code> for a
           status icon:{" "}
-          <code className="rounded bg-muted px-1 text-xs">success</code>,{" "}
-          <code className="rounded bg-muted px-1 text-xs">info</code>,{" "}
-          <code className="rounded bg-muted px-1 text-xs">warning</code>,{" "}
-          <code className="rounded bg-muted px-1 text-xs">error</code>,{" "}
-          <code className="rounded bg-muted px-1 text-xs">loading</code>.
+          <code className={docsType.inlineCode}>success</code>,{" "}
+          <code className={docsType.inlineCode}>info</code>,{" "}
+          <code className={docsType.inlineCode}>warning</code>,{" "}
+          <code className={docsType.inlineCode}>error</code>,{" "}
+          <code className={docsType.inlineCode}>loading</code>.
         </p>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
@@ -303,7 +304,7 @@ export function ToastTypes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Title only</h2>
+        <h2 className={docsType.section}>Title only</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
@@ -340,12 +341,12 @@ export function ToastTitleOnly() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With action</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With action</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">actionProps</code> for
+          <code className={docsType.inlineCode}>actionProps</code> for
           an undo / retry control. Use the returned id with{" "}
-          <code className="rounded bg-muted px-1 text-xs">toast.close</code>.
+          <code className={docsType.inlineCode}>toast.close</code>.
         </p>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
@@ -405,9 +406,9 @@ export function ToastActionExample() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Promise</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">toast.promise</code>{" "}
+        <h2 className={docsType.section}>Promise</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>toast.promise</code>{" "}
           updates one toast through loading → success / error.
         </p>
         <ComponentPreview
@@ -506,7 +507,7 @@ export function ToastPromiseExample() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Update & close</h2>
+        <h2 className={docsType.section}>Update & close</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
@@ -578,8 +579,8 @@ export function ToastUpdateExample() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Stacking</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Stacking</h2>
+        <p className={docsType.body}>
           Hover the stack to expand. Default limit is 3 visible toasts.
         </p>
         <ComponentPreview
@@ -636,19 +637,19 @@ export function ToastStacking() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Placement</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Placement</h2>
+        <p className={docsType.body}>
           Set{" "}
-          <code className="rounded bg-muted px-1 text-xs">
+          <code className={docsType.inlineCode}>
             placement
           </code>{" "}
           on{" "}
-          <code className="rounded bg-muted px-1 text-xs">Toaster</code>
+          <code className={docsType.inlineCode}>Toaster</code>
           — physical corners and edges (
-          <code className="rounded bg-muted px-1 text-xs">top-left</code>,{" "}
-          <code className="rounded bg-muted px-1 text-xs">bottom-right</code>,
+          <code className={docsType.inlineCode}>top-left</code>,{" "}
+          <code className={docsType.inlineCode}>bottom-right</code>,
           …). Default is{" "}
-          <code className="rounded bg-muted px-1 text-xs">bottom-right</code>.
+          <code className={docsType.inlineCode}>bottom-right</code>.
         </p>
         <ComponentPreview
           code={`import { useState } from "react"
@@ -681,9 +682,9 @@ export function ToastPlacementDemo() {
         >
           {(direction) => <ToastPlacementDemo direction={direction} />}
         </ComponentPreview>
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           In your app, set placement once on the root{" "}
-          <code className="rounded bg-muted px-1 text-xs">Toaster</code>:
+          <code className={docsType.inlineCode}>Toaster</code>:
         </p>
         <pre className="overflow-x-auto rounded-md border border-border bg-muted/40 p-3 text-xs text-foreground">
           {`<Toaster placement="top-right">{children}</Toaster>`}
@@ -691,9 +692,9 @@ export function ToastPlacementDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">High priority</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">
+        <h2 className={docsType.section}>High priority</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>
             priority=&quot;high&quot;
           </code>{" "}
           announces urgently to assistive tech.

@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -18,29 +20,20 @@ const CollapsibleBehaviorPreviews = () => {
 
   return (
     <>
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Collapsible</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">open</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">defaultOpen</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">disabled</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">CollapsibleTrigger</strong>:
-            expand control (optional chevron)
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">CollapsiblePanel</strong>:
-            animated body
-          </li>
-        </ul>
-      </section>
+            <DocsComposition
+        items={[
+          {
+            part: "Collapsible",
+            role: "open / defaultOpen and disabled.",
+          },
+          { part: "CollapsibleTrigger", role: "Expands and collapses." },
+          { part: "CollapsiblePanel", role: "Animated content region." },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Closed by default. One trigger, one panel.
         </p>
         <ComponentPreview
@@ -78,7 +71,7 @@ export function CollapsibleBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Default open</h2>
+        <h2 className={docsType.section}>Default open</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -114,10 +107,10 @@ export function CollapsibleDefaultOpen() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Controlled</h2>
+        <p className={docsType.body}>
           Same trigger as Basic — but{" "}
-          <code className="rounded bg-muted px-1 text-xs">open</code> lives in
+          <code className={docsType.inlineCode}>open</code> lives in
           your React state. Use this when a parent needs to read or set open
           (persist it, sync a URL, close it after submit).
         </p>
@@ -171,7 +164,7 @@ export function CollapsibleControlled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -205,8 +198,8 @@ export function CollapsibleDisabled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Custom trigger</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Custom trigger</h2>
+        <p className={docsType.body}>
           Hide the default chevron and style the trigger like a button.
         </p>
         <ComponentPreview

@@ -1,10 +1,7 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { ProgressPreviews } from "@/components/docs/progress-previews"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
 import { siteConfig } from "@/config/site"
 import {
   progressDocsDescription,
@@ -18,29 +15,21 @@ import {
  */
 export default function ProgressDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {progressDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={progressDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={progressDocsTitle}
+        description={progressDocsDescription}
+        updatedAt={progressDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={progressDocsMarkdown}
               url={`${siteConfig.url}/docs/components/progress`}
               markdownUrl="/docs/components/progress.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{progressDocsDescription}</p>
-        <DocsLastUpdated date={progressDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="progress" />
 

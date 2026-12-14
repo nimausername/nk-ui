@@ -24,7 +24,7 @@ pnpm dlx shadcn@latest add @nk/command
 
 Pulls \`cmdk\`, Lucide, and registry deps \`@nk/dialog\` (and its Button chain). Popover demos also need \`@nk/popover\`.
 
-## Composition model
+## Composition
 
 - \`Command\` — cmdk root (\`value\` / \`onValueChange\` / \`shouldFilter\` / \`filter\` / \`loop\`)
 - \`CommandDialog\` — Dialog palette shell (\`open\` / \`onOpenChange\`, sr-only title)

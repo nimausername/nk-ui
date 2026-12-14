@@ -1,6 +1,7 @@
 "use client"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -12,15 +13,41 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Dialog docs examples — basic, destructive confirm, custom close, RTL copy.
  */
 const DialogPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          { part: "Dialog", role: "Root — owns open state." },
+          { part: "DialogTrigger", role: "Opens the dialog (usually a Button)." },
+          {
+            part: "DialogContent",
+            role: "Surface shell — optional corner close.",
+          },
+          {
+            part: "DialogHeader",
+            role: "Title and description block.",
+          },
+          {
+            part: "DialogFooter",
+            role: "Actions — outline + primary, or a close control.",
+          },
+        ]}
+        note="Compose confirmations and forms from parts — Dialog stays a shell."
+      />
+
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Basic</h2>
+          <p className={docsType.body}>
+            Trigger, content, header, footer — the default modal.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -87,13 +114,14 @@ export function DialogBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Destructive confirm</h2>
-        <p className="text-sm text-muted-foreground">
-          Keep the danger action on{" "}
-          <code className="rounded bg-muted px-1 text-xs">Button</code>{" "}
-          <code className="rounded bg-muted px-1 text-xs">variant=&quot;destructive&quot;</code>
-          — Dialog stays a shell.
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Destructive confirm</h2>
+          <p className={docsType.body}>
+            Danger lives on{" "}
+            <code className={docsType.inlineCode}>Button variant=&quot;destructive&quot;</code>
+            — not on Dialog.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -162,14 +190,13 @@ export function DialogDestructive() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Without corner close</h2>
-        <p className="text-sm text-muted-foreground">
-          Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">showCloseButton={"{false}"}</code> on{" "}
-          <code className="rounded bg-muted px-1 text-xs">DialogContent</code> when footer actions
-          are enough (or use{" "}
-          <code className="rounded bg-muted px-1 text-xs">DialogFooter showCloseButton</code>).
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Without corner close</h2>
+          <p className={docsType.body}>
+            <code className={docsType.inlineCode}>showCloseButton={"{false}"}</code> on
+            content when the footer is enough.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {

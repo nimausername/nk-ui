@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { TriggeredPalette } from "@/components/docs/command-previews/shared"
@@ -20,11 +21,11 @@ const CommandDisabledPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Disabled items</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Disabled items</h2>
+      <p className={docsType.body}>
         Pass{" "}
-        <code className="rounded bg-muted px-1 text-xs">disabled</code> on{" "}
-        <code className="rounded bg-muted px-1 text-xs">CommandItem</code> — rows
+        <code className={docsType.inlineCode}>disabled</code> on{" "}
+        <code className={docsType.inlineCode}>CommandItem</code> — rows
         stay visible but cannot be selected.
       </p>
       <ComponentPreview

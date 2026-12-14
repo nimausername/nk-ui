@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { useState } from "react"
 
@@ -86,8 +87,8 @@ const HoverCardReleaseNotesPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Release notes</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Release notes</h2>
+      <p className={docsType.body}>
         A dashed &quot;What&apos;s new&quot; link opens paginated entries with
         dots and previous / next controls.
       </p>

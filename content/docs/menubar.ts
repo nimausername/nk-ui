@@ -24,30 +24,16 @@ pnpm dlx shadcn@latest add @nk/menubar
 
 Pulls in \`@nk/dropdown-menu\` automatically.
 
-## Composition model
+## Composition
 
-Use the following composition to build a \`Menubar\` (aligned with shadcn / Base UI):
+- \`Menubar\` — root bar
+- \`MenubarMenu\` — one top-level menu (trigger + content)
+- \`MenubarTrigger\` — opens the menu content
+- \`MenubarContent\` — popup (groups, items, checkboxes, radios, and subs)
+- \`MenubarItem\` — action row (also Label, LinkItem, CheckboxItem, RadioGroup)
+- \`MenubarSub\` — nested submenu (SubTrigger / SubContent)
 
-\`\`\`text
-Menubar
-├── MenubarMenu
-│   ├── MenubarTrigger
-│   └── MenubarContent
-│       ├── MenubarGroup
-│       │   ├── MenubarLabel
-│       │   ├── MenubarItem
-│       │   └── MenubarLinkItem
-│       ├── MenubarSeparator
-│       ├── MenubarCheckboxItem
-│       ├── MenubarRadioGroup
-│       │   └── MenubarRadioItem
-│       └── MenubarSub
-│           ├── MenubarSubTrigger
-│           └── MenubarSubContent
-└── MenubarMenu
-    ├── MenubarTrigger
-    └── MenubarContent
-\`\`\`
+Same tree as shadcn Menubar. Popup chrome comes from [Dropdown Menu](/docs/components/dropdown-menu).
 
 ## Usage
 

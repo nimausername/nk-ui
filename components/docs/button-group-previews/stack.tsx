@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
@@ -10,8 +11,8 @@ import { ButtonGroup } from "@/components/ui/button-group"
 const ButtonGroupStackPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Stack</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Stack</h2>
+      <p className={docsType.body}>
         Same joined buttons, set in a column. Use this for a short list of related actions.
       </p>
       <ComponentPreview

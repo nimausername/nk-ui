@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/hover-card
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`HoverCard\` — root (\`open\` / \`handle\` / handlers)
 - \`HoverCardTrigger\` — hover / focus target (\`href\`, \`render\`, \`delay\`, \`closeDelay\`, \`payload\`)

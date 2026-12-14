@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -23,10 +24,10 @@ const discardHandle = createAlertDialogHandle()
 const AlertDialogDetachedPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Detached trigger</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Detached trigger</h2>
+      <p className={docsType.body}>
         Link a trigger outside the root with{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           createAlertDialogHandle()
         </code>
         .

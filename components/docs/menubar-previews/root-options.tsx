@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -21,13 +22,13 @@ const MenubarRootOptionsPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Root options</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Root options</h2>
+      <p className={docsType.body}>
         Base UI root props —{" "}
-        <code className="rounded bg-muted px-1 text-xs">modal</code> (default{" "}
-        <code className="rounded bg-muted px-1 text-xs">true</code>) and{" "}
-        <code className="rounded bg-muted px-1 text-xs">loopFocus</code> (default{" "}
-        <code className="rounded bg-muted px-1 text-xs">true</code>). Toggle below,
+        <code className={docsType.inlineCode}>modal</code> (default{" "}
+        <code className={docsType.inlineCode}>true</code>) and{" "}
+        <code className={docsType.inlineCode}>loopFocus</code> (default{" "}
+        <code className={docsType.inlineCode}>true</code>). Toggle below,
         then open a menu and try outside click / arrow keys across triggers.
       </p>
       <ComponentPreview

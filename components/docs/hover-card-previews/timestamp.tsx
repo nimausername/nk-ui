@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { format, formatDistanceToNow } from "date-fns"
 import { useEffect, useState } from "react"
 
@@ -39,8 +40,8 @@ const HoverCardTimestampPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Live timestamp</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Live timestamp</h2>
+      <p className={docsType.body}>
         Dashed relative time in a sentence — the card shows the deploy stamp and
         a live local clock.
       </p>

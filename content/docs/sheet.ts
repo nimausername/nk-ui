@@ -25,7 +25,7 @@ pnpm dlx shadcn@latest add @nk/sheet
 
 Pulls \`@nk/button\` as a registry dependency.
 
-## Composition model
+## Composition
 
 - \`Sheet\` — root (\`open\` / \`onOpenChange\` for controlled use)
 - \`SheetTrigger\` / \`SheetClose\` — compose with Button via \`render={<Button />}\`

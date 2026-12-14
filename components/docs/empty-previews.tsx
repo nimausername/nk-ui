@@ -1,9 +1,10 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { DotLottieReact } from "@lottiefiles/dotlottie-react"
 import { FolderOpen } from "lucide-react"
 import { useReducedMotion } from "motion/react"
-import Link from "next/link"
 import type { ComponentProps } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -54,57 +55,23 @@ const EmptyArt = ({ src, className, ...props }: EmptyArtProps) => {
  */
 const EmptyPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Empty</strong>:
-            centered shell — add{" "}
-            <code className="rounded bg-muted px-1 text-xs">border</code> for a
-            dashed outline
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">EmptyMedia</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">variant=&quot;icon&quot;</code>{" "}
-            for a glyph tile, or default for open-source illustrations /
-            animations
-          </li>
-          <li>
-            Artwork is{" "}
-            <a
-              href="https://undraw.co/license"
-              className="underline underline-offset-4 hover:text-foreground"
-              target="_blank"
-              rel="noreferrer"
-            >
-              unDraw
-            </a>{" "}
-            SVGs plus a{" "}
-            <a
-              href="https://lottiefiles.com/page/license/"
-              className="underline underline-offset-4 hover:text-foreground"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Lottie Simple License
-            </a>{" "}
-            animation — see{" "}
-            <code className="rounded bg-muted px-1 text-xs">
-              /illustrations/LICENSE.md
-            </code>
-          </li>
-          <li>
-            Command no-matches stay on{" "}
-            <Link
-              href="/docs/components/command"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              CommandEmpty
-            </Link>
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          {
+            part: "Empty",
+            role: "Centered shell — add border for a dashed outline.",
+          },
+          {
+            part: "EmptyMedia",
+            role: 'variant="icon" for a glyph tile, or default for illustration.',
+          },
+          {
+            part: "EmptyTitle",
+            role: "With EmptyDescription and EmptyContent for actions.",
+          },
+        ]}
+      />
 
       <BasicPreview />
       <OutlinePreview />
@@ -122,8 +89,8 @@ const EmptyPreviews = () => {
 const BasicPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Basic</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Basic</h2>
+      <p className={docsType.body}>
         First-run prompt with unDraw{" "}
         <a
           href="https://undraw.co/illustration/getting-organized_lyqo"
@@ -219,10 +186,10 @@ export function EmptyBasic() {
 const OutlinePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Outline</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Outline</h2>
+      <p className={docsType.body}>
         Add{" "}
-        <code className="rounded bg-muted px-1 text-xs">border</code> for a
+        <code className={docsType.inlineCode}>border</code> for a
         dashed outline. Art is unDraw{" "}
         <a
           href="https://undraw.co/illustration/empty-mailbox_ef0e"
@@ -296,8 +263,8 @@ export function EmptyOutline() {
 const NoResultsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">No results</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>No results</h2>
+      <p className={docsType.body}>
         Filter miss with unDraw{" "}
         <a
           href="https://undraw.co/illustration/the-void_i26b"
@@ -383,8 +350,8 @@ export function EmptyNoResults() {
 const InCardPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">In a Card</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>In a Card</h2>
+      <p className={docsType.body}>
         Section empty with unDraw{" "}
         <a
           href="https://undraw.co/illustration/sharing-knowledge_2jx3"
@@ -501,9 +468,9 @@ export function EmptyInCard() {
 const IconMediaPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Icon media</h2>
-      <p className="text-sm text-muted-foreground">
-        <code className="rounded bg-muted px-1 text-xs">
+      <h2 className={docsType.section}>Icon media</h2>
+      <p className={docsType.body}>
+        <code className={docsType.inlineCode}>
           EmptyMedia variant=&quot;icon&quot;
         </code>{" "}
         for a compact glyph when you do not need a scene illustration. Lucide
@@ -581,10 +548,10 @@ const AnimatedPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Animated</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Animated</h2>
+      <p className={docsType.body}>
         Real animation in{" "}
-        <code className="rounded bg-muted px-1 text-xs">EmptyMedia</code> —{" "}
+        <code className={docsType.inlineCode}>EmptyMedia</code> —{" "}
         <a
           href="https://lottiefiles.com/free-animation/empty-state-EfSeWUwwKs"
           className="underline underline-offset-4 hover:text-foreground"
@@ -603,7 +570,7 @@ const AnimatedPreview = () => {
           Lottie Simple License
         </a>
         , free commercial use). Pauses when{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           prefers-reduced-motion
         </code>{" "}
         is on.

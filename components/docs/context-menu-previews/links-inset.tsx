@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   ContextMenu,
@@ -18,11 +19,11 @@ import {
 const ContextMenuLinksInsetPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Links and inset</h2>
-      <p className="text-sm text-muted-foreground">
-        <code className="rounded bg-muted px-1 text-xs">ContextMenuLinkItem</code>{" "}
+      <h2 className={docsType.section}>Links and inset</h2>
+      <p className={docsType.body}>
+        <code className={docsType.inlineCode}>ContextMenuLinkItem</code>{" "}
         renders an anchor.{" "}
-        <code className="rounded bg-muted px-1 text-xs">inset</code> aligns rows
+        <code className={docsType.inlineCode}>inset</code> aligns rows
         under a label without a leading icon.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { TableEmptyIllustration } from "@/components/docs/table-previews/empty-illustration"
 import { Button } from "@/components/ui/button"
@@ -18,8 +19,8 @@ import {
 const TableEmptyPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Empty</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Empty</h2>
+      <p className={docsType.body}>
         Keep the header for orientation. Illustration is unDraw{" "}
         <a
           href="https://undraw.co/illustrations/no-data_ig65"
@@ -30,7 +31,7 @@ const TableEmptyPreview = () => {
           No data
         </a>{" "}
         (free, no attribution) with fills mapped to theme tokens — or drop in{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           /illustrations/undraw-no-data.svg
         </code>
         .
@@ -107,7 +108,7 @@ export function TableEmpty() {
                         <p className="text-sm font-medium text-foreground">
                           {isRtl ? "هنوز فاکتوری نیست" : "No invoices yet"}
                         </p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className={docsType.body}>
                           {isRtl
                             ? "اولین فاکتور را بسازید تا اینجا دیده شود."
                             : "Create your first invoice to see it here."}

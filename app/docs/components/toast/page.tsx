@@ -1,11 +1,9 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
+import { docsType } from "@/lib/docs-typography"
 import { DocsStep, DocsSteps } from "@/components/docs/docs-steps"
 import { ToastPreviews } from "@/components/docs/toast-previews"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
 import { siteConfig } from "@/config/site"
 import {
   toastDocsDescription,
@@ -19,40 +17,32 @@ import {
  */
 export default function ToastDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {toastDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={toastDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={toastDocsTitle}
+        description={toastDocsDescription}
+        updatedAt={toastDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={toastDocsMarkdown}
               url={`${siteConfig.url}/docs/components/toast`}
               markdownUrl="/docs/components/toast.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{toastDocsDescription}</p>
-        <DocsLastUpdated date={toastDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="toast" />
 
       <section className="space-y-6">
         <div className="space-y-2">
-          <h2 className="text-lg font-semibold">Setup</h2>
-          <p className="text-sm text-muted-foreground text-pretty">
+          <h2 className={docsType.section}>Setup</h2>
+          <p className={docsType.body}>
             Toast is not a drop-in widget — install it, mount{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">Toaster</code>{" "}
+            <code className={docsType.inlineCode}>Toaster</code>{" "}
             once, then fire notifications from anywhere with{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">toast</code>.
+            <code className={docsType.inlineCode}>toast</code>.
           </p>
         </div>
 
@@ -61,7 +51,7 @@ export default function ToastDocsPage() {
             <p>
               Wrap your app (layout, providers, or root shell). One host is enough —
               do not nest multiple default{" "}
-              <code className="rounded bg-muted px-1 text-xs">Toaster</code>s that
+              <code className={docsType.inlineCode}>Toaster</code>s that
               share the same manager.
             </p>
             <pre className="overflow-x-auto rounded-md border border-border bg-card p-4 text-sm text-foreground">
@@ -86,24 +76,24 @@ export default function RootLayout({
             </pre>
             <ul className="list-disc space-y-1 ps-5">
               <li>
-                <code className="rounded bg-muted px-1 text-xs">placement</code> —{" "}
-                <code className="rounded bg-muted px-1 text-xs">bottom-right</code>{" "}
+                <code className={docsType.inlineCode}>placement</code> —{" "}
+                <code className={docsType.inlineCode}>bottom-right</code>{" "}
                 (default),{" "}
-                <code className="rounded bg-muted px-1 text-xs">top-left</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">top-center</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">top-right</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">bottom-left</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">bottom-center</code>
+                <code className={docsType.inlineCode}>top-left</code>,{" "}
+                <code className={docsType.inlineCode}>top-center</code>,{" "}
+                <code className={docsType.inlineCode}>top-right</code>,{" "}
+                <code className={docsType.inlineCode}>bottom-left</code>,{" "}
+                <code className={docsType.inlineCode}>bottom-center</code>
               </li>
               <li>
-                <code className="rounded bg-muted px-1 text-xs">timeout</code> — ms
+                <code className={docsType.inlineCode}>timeout</code> — ms
                 before auto-dismiss (default{" "}
-                <code className="rounded bg-muted px-1 text-xs">5000</code>)
+                <code className={docsType.inlineCode}>5000</code>)
               </li>
               <li>
-                <code className="rounded bg-muted px-1 text-xs">limit</code> — max
+                <code className={docsType.inlineCode}>limit</code> — max
                 visible toasts (default{" "}
-                <code className="rounded bg-muted px-1 text-xs">3</code>)
+                <code className={docsType.inlineCode}>3</code>)
               </li>
             </ul>
           </DocsStep>
@@ -111,9 +101,9 @@ export default function RootLayout({
           <DocsStep step={2} title="Call toast from anywhere">
             <p>
               Import the shared{" "}
-              <code className="rounded bg-muted px-1 text-xs">toast</code> manager —
+              <code className={docsType.inlineCode}>toast</code> manager —
               it matches the default{" "}
-              <code className="rounded bg-muted px-1 text-xs">Toaster</code>. Works in
+              <code className={docsType.inlineCode}>Toaster</code>. Works in
               client components, event handlers, and after mutations.
             </p>
             <pre className="overflow-x-auto rounded-md border border-border bg-card p-4 text-sm text-foreground">
@@ -132,42 +122,42 @@ toast.add({
               <li>
                 <strong className="font-medium text-foreground">Status feedback</strong>{" "}
                 —{" "}
-                <code className="rounded bg-muted px-1 text-xs">
+                <code className={docsType.inlineCode}>
                   toast.add({`{ type, title, description? }`})
                 </code>{" "}
                 with{" "}
-                <code className="rounded bg-muted px-1 text-xs">success</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">info</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">warning</code>, or{" "}
-                <code className="rounded bg-muted px-1 text-xs">error</code>
+                <code className={docsType.inlineCode}>success</code>,{" "}
+                <code className={docsType.inlineCode}>info</code>,{" "}
+                <code className={docsType.inlineCode}>warning</code>, or{" "}
+                <code className={docsType.inlineCode}>error</code>
               </li>
               <li>
                 <strong className="font-medium text-foreground">Async work</strong> —{" "}
-                <code className="rounded bg-muted px-1 text-xs">toast.promise</code>{" "}
+                <code className={docsType.inlineCode}>toast.promise</code>{" "}
                 for loading → success / error (always handle rejections on the
                 promise)
               </li>
               <li>
                 <strong className="font-medium text-foreground">Undo / CTA</strong> —{" "}
                 pass{" "}
-                <code className="rounded bg-muted px-1 text-xs">actionProps</code> and
+                <code className={docsType.inlineCode}>actionProps</code> and
                 keep the returned id for{" "}
-                <code className="rounded bg-muted px-1 text-xs">toast.close(id)</code>
+                <code className={docsType.inlineCode}>toast.close(id)</code>
               </li>
               <li>
                 <strong className="font-medium text-foreground">Sticky loading</strong>{" "}
                 —{" "}
-                <code className="rounded bg-muted px-1 text-xs">
+                <code className={docsType.inlineCode}>
                   type: &quot;loading&quot;
                 </code>
                 ,{" "}
-                <code className="rounded bg-muted px-1 text-xs">timeout: 0</code>, then{" "}
-                <code className="rounded bg-muted px-1 text-xs">toast.update</code> or{" "}
-                <code className="rounded bg-muted px-1 text-xs">toast.close</code>
+                <code className={docsType.inlineCode}>timeout: 0</code>, then{" "}
+                <code className={docsType.inlineCode}>toast.update</code> or{" "}
+                <code className={docsType.inlineCode}>toast.close</code>
               </li>
               <li>
                 <strong className="font-medium text-foreground">Urgent a11y</strong> —{" "}
-                <code className="rounded bg-muted px-1 text-xs">
+                <code className={docsType.inlineCode}>
                   priority: &quot;high&quot;
                 </code>{" "}
                 for critical errors
@@ -198,10 +188,10 @@ const id = toast.add({
           <DocsStep step={4} title="Keep one manager per app">
             <p>
               The exported{" "}
-              <code className="rounded bg-muted px-1 text-xs">toast</code> is wired to
+              <code className={docsType.inlineCode}>toast</code> is wired to
               the default{" "}
-              <code className="rounded bg-muted px-1 text-xs">Toaster</code>. Only use{" "}
-              <code className="rounded bg-muted px-1 text-xs">
+              <code className={docsType.inlineCode}>Toaster</code>. Only use{" "}
+              <code className={docsType.inlineCode}>
                 createToastManager()
               </code>{" "}
               when you need a second, isolated stack (docs demos do this for
@@ -209,7 +199,7 @@ const id = toast.add({
             </p>
             <p>
               Ensure your theme defines{" "}
-              <code className="rounded bg-muted px-1 text-xs">--success</code> if you
+              <code className={docsType.inlineCode}>--success</code> if you
               use success toasts (nk themes include it). Swipe to dismiss; hover the
               stack to expand collapsed items.
             </p>
@@ -218,33 +208,33 @@ const id = toast.add({
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">API checklist</h2>
+        <h2 className={docsType.section}>API checklist</h2>
         <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
           <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">Toaster</code> —{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">placement</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">timeout</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">limit</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">toastManager</code>
+            <code className={docsType.inlineCode}>Toaster</code> —{" "}
+            <code className={docsType.inlineCode}>placement</code>,{" "}
+            <code className={docsType.inlineCode}>timeout</code>,{" "}
+            <code className={docsType.inlineCode}>limit</code>,{" "}
+            <code className={docsType.inlineCode}>toastManager</code>
           </li>
           <li>
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">toast.add</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">update</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">close</code> /{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">promise</code>
+            <code className={docsType.inlineCode}>toast.add</code> /{" "}
+            <code className={docsType.inlineCode}>update</code> /{" "}
+            <code className={docsType.inlineCode}>close</code> /{" "}
+            <code className={docsType.inlineCode}>promise</code>
           </li>
           <li>
             Types:{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">success</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">info</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">warning</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">error</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">loading</code>
+            <code className={docsType.inlineCode}>success</code>,{" "}
+            <code className={docsType.inlineCode}>info</code>,{" "}
+            <code className={docsType.inlineCode}>warning</code>,{" "}
+            <code className={docsType.inlineCode}>error</code>,{" "}
+            <code className={docsType.inlineCode}>loading</code>
           </li>
           <li>
             Optional{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">actionProps</code>,{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
+            <code className={docsType.inlineCode}>actionProps</code>,{" "}
+            <code className={docsType.inlineCode}>
               priority=&quot;high&quot;
             </code>
           </li>

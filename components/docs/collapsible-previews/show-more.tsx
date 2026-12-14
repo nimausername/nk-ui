@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -60,10 +61,10 @@ const CollapsibleShowMoreDemo = ({
 const CollapsibleShowMorePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Show more</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Show more</h2>
+      <p className={docsType.body}>
         Keep a short lead visible. Fold the rest, flip the label with controlled{" "}
-        <code className="rounded bg-muted px-1 text-xs">open</code>, and keep the
+        <code className={docsType.inlineCode}>open</code>, and keep the
         default chevron (down when closed, up when open).
       </p>
       <ComponentPreview

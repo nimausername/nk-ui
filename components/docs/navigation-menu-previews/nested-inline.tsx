@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ChevronRight } from "lucide-react"
 import Link from "next/link"
 
@@ -156,10 +157,10 @@ const NestedPanel = ({
 const NavigationMenuNestedInlinePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nested inline</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nested inline</h2>
+      <p className={docsType.body}>
         Same-panel second level — one split surface: side rail + inline{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           NavigationMenuViewport
         </code>
         .

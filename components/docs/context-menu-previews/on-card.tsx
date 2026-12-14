@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Card,
@@ -21,10 +22,10 @@ import {
 const ContextMenuOnCardPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">On a card</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>On a card</h2>
+      <p className={docsType.body}>
         Wrap a Card (or media block) in{" "}
-        <code className="rounded bg-muted px-1 text-xs">ContextMenuTrigger</code>{" "}
+        <code className={docsType.inlineCode}>ContextMenuTrigger</code>{" "}
         for file-style actions.
       </p>
       <ComponentPreview

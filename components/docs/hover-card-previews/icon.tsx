@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Info } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -19,8 +20,8 @@ import {
 const HoverCardIconPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Icon trigger</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Icon trigger</h2>
+      <p className={docsType.body}>
         Pair an icon Button with richer help content than a Tooltip.
       </p>
       <ComponentPreview

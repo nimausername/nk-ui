@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -23,7 +24,7 @@ const AlertDialogControlledPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Controlled</h2>
+      <h2 className={docsType.section}>Controlled</h2>
       <ComponentPreview
       code={`import { useState } from "react"
 

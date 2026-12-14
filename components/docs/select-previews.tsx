@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Bell, Mail, MessageSquare, User } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -12,6 +13,7 @@ import {
   SlackBrandIcon,
 } from "@/components/ui/brand-icons"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -143,9 +145,52 @@ const brandOptions: readonly SelectOption[] = [
  */
 const SelectPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Select",
+            role: (
+              <>
+                Root —{" "}
+                <code className={docsType.inlineCode}>value</code>,{" "}
+                <code className={docsType.inlineCode}>items</code>,{" "}
+                <code className={docsType.inlineCode}>onValueChange</code>.
+              </>
+            ),
+          },
+          {
+            part: "SelectTrigger",
+            role: (
+              <>
+                Opens the list — pair with{" "}
+                <code className={docsType.inlineCode}>SelectValue</code>.
+              </>
+            ),
+          },
+          {
+            part: "SelectContent",
+            role: "Portal + popup + list.",
+          },
+          {
+            part: "SelectItem",
+            role: "One option row.",
+          },
+          {
+            part: "SelectGroup",
+            role: (
+              <>
+                Sections —{" "}
+                <code className={docsType.inlineCode}>SelectGroupLabel</code> /{" "}
+                <code className={docsType.inlineCode}>SelectSeparator</code>.
+              </>
+            ),
+          },
+        ]}
+      />
+
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -198,11 +243,11 @@ export function SelectBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With icons</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With icons</h2>
+        <p className={docsType.body}>
           Put an icon beside the label inside{" "}
-          <code className="rounded bg-muted px-1 text-xs">SelectItem</code>. Pass matching{" "}
-          <code className="rounded bg-muted px-1 text-xs">items</code> labels so the trigger
+          <code className={docsType.inlineCode}>SelectItem</code>. Pass matching{" "}
+          <code className={docsType.inlineCode}>items</code> labels so the trigger
           shows the icon too.
         </p>
         <ComponentPreview
@@ -293,10 +338,10 @@ export function SelectWithIcons() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With brands</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With brands</h2>
+        <p className={docsType.body}>
           Same composition with brand marks — keep icons as{" "}
-          <code className="rounded bg-muted px-1 text-xs">currentColor</code> SVGs so they
+          <code className={docsType.inlineCode}>currentColor</code> SVGs so they
           follow theme and highlight states.
         </p>
         <ComponentPreview
@@ -370,7 +415,7 @@ export function SelectWithBrands() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldLabel } from "@/components/ui/field"
@@ -435,7 +480,7 @@ export function SelectWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Grouped</h2>
+        <h2 className={docsType.section}>Grouped</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -512,10 +557,10 @@ export function SelectGrouped() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">next</code>. Choose anything else +
+          <code className={docsType.inlineCode}>next</code>. Choose anything else +
           Check for the error state.
         </p>
         <ComponentPreview
@@ -622,7 +667,7 @@ export function SelectFailed() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import {

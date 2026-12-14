@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -30,8 +31,8 @@ import {
 const AlertDialogNestedPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nested in Dialog</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nested in Dialog</h2>
+      <p className={docsType.body}>
         Confirm a destructive step from inside a regular Dialog without losing
         the parent surface.
       </p>

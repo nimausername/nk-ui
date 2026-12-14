@@ -1,6 +1,8 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 
@@ -9,24 +11,25 @@ import { Separator } from "@/components/ui/separator"
  */
 const SeparatorPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Separator</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">orientation</code>{" "}
-            (<code className="rounded bg-muted px-1 text-xs">horizontal</code> |{" "}
-            <code className="rounded bg-muted px-1 text-xs">vertical</code>)
-          </li>
-          <li>
-            Labeled dividers: compose text + two Separators (not a separate API)
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Separator",
+            role: (
+              <>
+                <code className={docsType.inlineCode}>orientation</code> (
+                <code className={docsType.inlineCode}>horizontal</code> |{" "}
+                <code className={docsType.inlineCode}>vertical</code>).
+              </>
+            ),
+          },
+        ]}
+        note="Labeled dividers: compose text + two Separators (not a separate API)."
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Horizontal</h2>
+        <h2 className={docsType.section}>Horizontal</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Separator } from "@/components/ui/separator"
@@ -52,7 +55,7 @@ export function SeparatorHorizontal() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Vertical</h2>
+        <h2 className={docsType.section}>Vertical</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Separator } from "@/components/ui/separator"
@@ -78,7 +81,7 @@ export function SeparatorVertical() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Labeled</h2>
+        <h2 className={docsType.section}>Labeled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Separator } from "@/components/ui/separator"
@@ -106,7 +109,7 @@ export function SeparatorLabeled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">In a toolbar</h2>
+        <h2 className={docsType.section}>In a toolbar</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Button } from "@/components/ui/button"
@@ -147,7 +150,7 @@ export function SeparatorToolbar() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">In a menu list</h2>
+        <h2 className={docsType.section}>In a menu list</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Separator } from "@/components/ui/separator"

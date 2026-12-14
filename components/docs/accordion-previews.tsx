@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { ChevronRight, CircleHelp, Settings } from "lucide-react"
 import { useState } from "react"
 
@@ -18,35 +20,30 @@ import { Button } from "@/components/ui/button"
  */
 const AccordionPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Accordion</strong>: open
-            state, <code className="rounded bg-muted px-1 text-xs">multiple</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">disabled</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">hiddenUntilFound</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AccordionItem</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">value</code>, per-item{" "}
-            <code className="rounded bg-muted px-1 text-xs">disabled</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AccordionHeader</strong> +{" "}
-            <strong className="font-medium text-foreground">AccordionTrigger</strong>:
-            heading + expand control (optional chevron)
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">AccordionPanel</strong>:
-            animated collapsible body
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          {
+            part: "Accordion",
+            role: "Open state, multiple, disabled, hiddenUntilFound.",
+          },
+          {
+            part: "AccordionItem",
+            role: "value and optional per-item disabled.",
+          },
+          {
+            part: "AccordionHeader",
+            role: "With AccordionTrigger — heading + expand control.",
+          },
+          {
+            part: "AccordionPanel",
+            role: "Animated collapsible body.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -108,7 +105,7 @@ export function AccordionBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Multiple</h2>
+        <h2 className={docsType.section}>Multiple</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -172,7 +169,7 @@ export function AccordionMultiple() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
+        <h2 className={docsType.section}>Controlled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useState } from "react"
@@ -221,7 +218,7 @@ export function AccordionControlled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled item</h2>
+        <h2 className={docsType.section}>Disabled item</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -283,7 +280,7 @@ export function AccordionDisabledItem() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled accordion</h2>
+        <h2 className={docsType.section}>Disabled accordion</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -345,7 +342,7 @@ export function AccordionDisabledRoot() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Rich trigger</h2>
+        <h2 className={docsType.section}>Rich trigger</h2>
         <ComponentPreview
           className="w-full"
           code={`import { CircleHelp } from "lucide-react"
@@ -412,7 +409,7 @@ export function AccordionRichTrigger() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Custom chevron</h2>
+        <h2 className={docsType.section}>Custom chevron</h2>
         <ComponentPreview
           className="w-full"
           code={`import { ChevronRight, Settings } from "lucide-react"
@@ -467,10 +464,10 @@ export function AccordionCustomChevron() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Hidden until found</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Hidden until found</h2>
+        <p className={docsType.body}>
           Closed panels stay in the DOM with{" "}
-          <code className="rounded bg-muted px-1 text-xs">hidden=&quot;until-found&quot;</code>.
+          <code className={docsType.inlineCode}>hidden=&quot;until-found&quot;</code>.
           Use browser find (Ctrl/Cmd+F) and search for the word{" "}
           <strong className="font-medium text-foreground">restocking</strong> to reveal the
           matching panel.
@@ -538,7 +535,7 @@ export function AccordionHiddenUntilFound() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Long content</h2>
+        <h2 className={docsType.section}>Long content</h2>
         <ComponentPreview
           className="w-full"
           code={`import {

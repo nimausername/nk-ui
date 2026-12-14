@@ -3,8 +3,8 @@ import Link from "next/link"
 import { BrandIconsPreviews } from "@/components/docs/brand-icons-previews"
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
+import { docsType } from "@/lib/docs-typography"
 import { siteConfig } from "@/config/site"
 import {
   brandIconsDocsDescription,
@@ -18,39 +18,31 @@ import {
  */
 export default function BrandIconsDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {brandIconsDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={brandIconsDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={brandIconsDocsTitle}
+        description={brandIconsDocsDescription}
+        updatedAt={brandIconsDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={brandIconsDocsMarkdown}
               url={`${siteConfig.url}/docs/components/brand-icons`}
               markdownUrl="/docs/components/brand-icons.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{brandIconsDocsDescription}</p>
-        <DocsLastUpdated date={brandIconsDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="brand-icons" />
 
-      <p className="text-sm text-muted-foreground">
+      <p className={docsType.body}>
         Also installed automatically with{" "}
         <Link href="/docs/components/select" className="underline underline-offset-4">
           Select
         </Link>{" "}
         (
-        <code className="rounded bg-muted px-1 text-xs">@nk/select</code>
+        <code className={docsType.inlineCode}>@nk/select</code>
         ).
       </p>
 

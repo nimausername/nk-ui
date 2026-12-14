@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useEffect, useRef, useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -49,14 +50,14 @@ const CommandLoadingPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Loading</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Loading</h2>
+      <p className={docsType.body}>
         Disable built-in filtering with{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           shouldFilter=&#123;false&#125;
         </code>{" "}
         and render{" "}
-        <code className="rounded bg-muted px-1 text-xs">CommandLoading</code>{" "}
+        <code className={docsType.inlineCode}>CommandLoading</code>{" "}
         while you fetch. Type to simulate a request.
       </p>
       <ComponentPreview

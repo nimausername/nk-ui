@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   formatDocsMoney,
@@ -24,43 +26,26 @@ import {
 const TableStructurePreviews = () => {
   return (
     <>
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Table</strong>:
-            scroll wrapper + native{" "}
-            <code className="rounded bg-muted px-1 text-xs">table</code> —
-            <code className="rounded bg-muted px-1 text-xs">className</code> lands
-            on the table, not the wrapper
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">TableHeader</strong>{" "}
-            / <strong className="font-medium text-foreground">TableBody</strong>{" "}
-            / <strong className="font-medium text-foreground">TableFooter</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">TableRow</strong>,{" "}
-            <strong className="font-medium text-foreground">TableHead</strong>,{" "}
-            <strong className="font-medium text-foreground">TableCell</strong>,{" "}
-            <strong className="font-medium text-foreground">TableCaption</strong>
-          </li>
-          <li>
-            Selected rows:{" "}
-            <code className="rounded bg-muted px-1 text-xs">
-              data-state=&quot;selected&quot;
-            </code>
-          </li>
-          <li>
-            For sort / filter / virtualized grids, reach for a data-grid — this
-            primitive is for short composed tables
-          </li>
-        </ul>
-      </section>
+            <DocsComposition
+        items={[
+          {
+            part: "Table",
+            role: "Scroll wrapper + native table — className lands on the table.",
+          },
+          {
+            part: "TableHeader",
+            role: "With TableBody and TableFooter.",
+          },
+          {
+            part: "TableRow",
+            role: "TableHead, TableCell, and TableCaption.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Header + body rows. Cells are nowrap — overflow scrolls sideways.
         </p>
         <ComponentPreview
@@ -128,9 +113,9 @@ export function TableBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Caption</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">TableCaption</code>{" "}
+        <h2 className={docsType.section}>Caption</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>TableCaption</code>{" "}
           sits below the table and names it for assistive tech.
         </p>
         <ComponentPreview
@@ -209,10 +194,10 @@ export function TableWithCaption() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Footer</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Footer</h2>
+        <p className={docsType.body}>
           Totals and summary rows live in{" "}
-          <code className="rounded bg-muted px-1 text-xs">TableFooter</code>.
+          <code className={docsType.inlineCode}>TableFooter</code>.
         </p>
         <ComponentPreview
           className="w-full"

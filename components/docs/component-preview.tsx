@@ -4,6 +4,7 @@ import { Languages } from "lucide-react"
 import { useState, useSyncExternalStore, type ReactNode } from "react"
 
 import { ComponentPreviewLoading } from "@/components/docs/component-preview-loading"
+import { docsType } from "@/lib/docs-typography"
 import { PreviewCodePanel } from "@/components/docs/preview-code-panel"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -56,13 +57,16 @@ const ComponentPreview = ({
   const showToolbar = Boolean(toolbarActions) || showDirectionToggle
 
   return (
-    <div className={cn("rounded-md border border-border", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2 overflow-hidden rounded-t-[inherit] border-b border-border bg-muted/40 px-3 py-2 sm:gap-3">
-        <p className="min-w-0 truncate text-xs font-medium text-muted-foreground">
-          {title}
-        </p>
+    <div
+      className={cn(
+        "overflow-hidden rounded-lg border border-border bg-background",
+        className
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border px-3 py-2 sm:px-4">
+        <p className={cn("min-w-0 truncate", docsType.caption)}>{title}</p>
         {showToolbar ? (
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
             {toolbarActions}
             {showDirectionToggle ? (
               <Button
@@ -92,12 +96,12 @@ const ComponentPreview = ({
         data-nk-preview=""
         dir={direction}
         lang={direction === "rtl" ? "fa" : "en"}
-        className="flex min-h-28 min-w-0 flex-wrap items-center justify-center gap-3 overflow-visible bg-background p-4 sm:p-6"
+        className="flex min-h-40 min-w-0 flex-wrap items-center justify-center gap-3 overflow-visible bg-background p-6 sm:min-h-48 sm:p-8"
       >
         {isClient ? content : <ComponentPreviewLoading />}
       </div>
       {code ? (
-        <div className="overflow-hidden rounded-b-[inherit]">
+        <div className="overflow-hidden border-t border-border">
           <PreviewCodePanel code={code} />
         </div>
       ) : null}

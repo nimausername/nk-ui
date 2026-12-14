@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { useCarouselSelection } from "@/components/docs/carousel-previews/use-carousel-selection"
 import { Button } from "@/components/ui/button"
@@ -67,8 +68,8 @@ const CarouselDotsDemo = ({ labels }: { readonly labels: readonly string[] }) =>
 const CarouselDotsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Dots</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Dots</h2>
+      <p className={docsType.body}>
         Each dot jumps straight to that slide.
       </p>
       <ComponentPreview

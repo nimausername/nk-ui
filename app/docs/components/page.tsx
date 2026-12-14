@@ -1,8 +1,8 @@
 import Link from "next/link"
 
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { DocsIndexList } from "@/components/docs/docs-index-list"
 import { componentItems } from "@/config/docs"
 import { siteConfig } from "@/config/site"
 import {
@@ -17,50 +17,37 @@ import {
  */
 export default function ComponentsIndexPage() {
   return (
-    <article className="space-y-8">
-      <header className="space-y-4">
-        <DocsPageHeader
-          title={componentsDocsTitle}
-          actions={
-            <DocsCopyPage
-              page={componentsDocsMarkdown}
-              url={`${siteConfig.url}/docs/components`}
-              markdownUrl="/docs/components.md"
-              className="shrink-0"
-            />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{componentsDocsDescription}</p>
-        <DocsLastUpdated date={componentsDocsUpdatedAt} />
-      </header>
+    <article className="space-y-12">
+      <DocsArticleHeader
+        title={componentsDocsTitle}
+        description={componentsDocsDescription}
+        updatedAt={componentsDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
+            page={componentsDocsMarkdown}
+            url={`${siteConfig.url}/docs/components`}
+            markdownUrl="/docs/components.md"
+            className="shrink-0"
+          />
+        }
+      />
 
-      <ul className="divide-y divide-border border-y border-border">
-        {componentItems.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="flex flex-col gap-1 py-4 transition-colors hover:bg-muted/40 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <span className="font-medium text-foreground">{item.title}</span>
-              {item.description ? (
-                <span className="text-sm text-muted-foreground sm:text-end">{item.description}</span>
-              ) : null}
+      <DocsIndexList
+        items={componentItems}
+        footer={
+          <p className="text-sm text-muted-foreground text-pretty">
+            Composed pieces live under{" "}
+            <Link href="/docs/composites" className="underline underline-offset-4">
+              Composites
             </Link>
-          </li>
-        ))}
-      </ul>
-
-      <p className="text-sm text-muted-foreground">
-        New primitives are added here as they ship. Composed pieces live under{" "}
-        <Link href="/docs/composites" className="underline underline-offset-4">
-          Composites
-        </Link>
-        . Registry setup stays the same — see{" "}
-        <Link href="/docs/installation" className="underline underline-offset-4">
-          Installation
-        </Link>
-        .
-      </p>
+            . Registry setup:{" "}
+            <Link href="/docs/installation" className="underline underline-offset-4">
+              Installation
+            </Link>
+            .
+          </p>
+        }
+      />
     </article>
   )
 }

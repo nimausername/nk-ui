@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Card,
@@ -19,8 +20,8 @@ import {
 const CollapsibleInCardPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">In a Card</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>In a Card</h2>
+      <p className={docsType.body}>
         Put the trigger in the header so the whole question opens its answer.
         One item only — use Accordion for a list of exclusive sections.
       </p>

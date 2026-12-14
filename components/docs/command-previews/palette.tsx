@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useEffect, useState } from "react"
 
 import { TriggeredPalette } from "@/components/docs/command-previews/shared"
@@ -32,8 +33,8 @@ const CommandPalettePreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Command palette</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Command palette</h2>
+      <p className={docsType.body}>
         Opens on demand. Press{" "}
         <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs">
           ⌘K

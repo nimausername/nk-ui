@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -164,37 +166,24 @@ const PaginationPreviews = () => {
   const tablePageCount = Math.ceil(totalRows / size)
 
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Pagination</strong>:
-            landmark root
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">PaginationContent</strong>{" "}
-            / <strong className="font-medium text-foreground">PaginationItem</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">PaginationLink</strong>,{" "}
-            <strong className="font-medium text-foreground">Previous</strong>,{" "}
-            <strong className="font-medium text-foreground">Next</strong>,{" "}
-            <strong className="font-medium text-foreground">Ellipsis</strong>
-          </li>
-          <li>
-            Use{" "}
-            <code className="rounded bg-muted px-1 text-xs">asChild</code> to
-            render Next.js{" "}
-            <code className="rounded bg-muted px-1 text-xs">Link</code> or a{" "}
-            <code className="rounded bg-muted px-1 text-xs">button</code>
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          { part: "Pagination", role: "Root navigation landmark." },
+          {
+            part: "PaginationContent",
+            role: "With PaginationItem rows.",
+          },
+          {
+            part: "PaginationLink",
+            role: "Previous, Next, and Ellipsis controls.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Labeled previous / next around numbered pages. Current page uses the
           outline button style.
         </p>
@@ -247,10 +236,10 @@ export function PaginationBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Icons only</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Icons only</h2>
+        <p className={docsType.body}>
           Compact chrome for toolbars — keep{" "}
-          <code className="rounded bg-muted px-1 text-xs">aria-label</code> on
+          <code className={docsType.inlineCode}>aria-label</code> on
           previous / next.
         </p>
         <ComponentPreview
@@ -308,10 +297,10 @@ export function PaginationIconsOnly() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With ellipsis</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With ellipsis</h2>
+        <p className={docsType.body}>
           Truncate long ranges. Place{" "}
-          <code className="rounded bg-muted px-1 text-xs">PaginationEllipsis</code>{" "}
+          <code className={docsType.inlineCode}>PaginationEllipsis</code>{" "}
           where pages are skipped.
         </p>
         <ComponentPreview
@@ -401,8 +390,8 @@ export function PaginationWithEllipsis() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Page info</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Page info</h2>
+        <p className={docsType.body}>
           When numbers are too dense, keep prev / next and announce the range in
           plain text.
         </p>
@@ -509,8 +498,8 @@ export function PaginationPageInfo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Table footer</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Table footer</h2>
+        <p className={docsType.body}>
           Production list chrome — rows-per-page, range text, and first/prev/next
           jump controls.
         </p>

@@ -7,10 +7,10 @@ import { compositeItems } from "@/config/docs"
 export const compositesDocsTitle = "Composites"
 
 export const compositesDocsDescription =
-  "Composed pieces built from several primitives — still installable via @nk, listed separately from the core Components catalog."
+  "Multi-part patterns built from primitives — still installable via @nk."
 
 /** Editorial last-updated date for the docs header (`YYYY-MM-DD`). */
-export const compositesDocsUpdatedAt = "2026-11-06"
+export const compositesDocsUpdatedAt = "2026-12-14"
 
 const compositeListMarkdown = compositeItems
   .map((item) => {

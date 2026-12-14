@@ -1,6 +1,8 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
 import { Checkbox, CheckboxIndicator } from "@/components/ui/checkbox"
 import {
@@ -15,10 +17,30 @@ import { Form } from "@/components/ui/form"
  */
 const CheckboxPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Checkbox",
+            role: (
+              <>
+                Root —{" "}
+                <code className={docsType.inlineCode}>checked</code> /{" "}
+                <code className={docsType.inlineCode}>defaultChecked</code>,{" "}
+                <code className={docsType.inlineCode}>indeterminate</code>.
+              </>
+            ),
+          },
+          {
+            part: "CheckboxIndicator",
+            role: "Check / minus mark (stroke morph after the first toggle).",
+          },
+        ]}
+      />
+
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Toggle to see the checkmark morph — it draws with a mid-motion overshoot, then undraws
           on uncheck.
         </p>
@@ -49,7 +71,7 @@ export function CheckboxBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Checkbox, CheckboxIndicator } from "@/components/ui/checkbox"
@@ -82,7 +104,7 @@ export function CheckboxWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Indeterminate</h2>
+        <h2 className={docsType.section}>Indeterminate</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Checkbox, CheckboxIndicator } from "@/components/ui/checkbox"
@@ -110,10 +132,10 @@ export function CheckboxIndeterminate() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed</h2>
+        <p className={docsType.body}>
           Press Check without accepting — destructive ring +{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>.
+          <code className={docsType.inlineCode}>FieldError</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -189,7 +211,7 @@ export function CheckboxFailed() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Checkbox, CheckboxIndicator } from "@/components/ui/checkbox"

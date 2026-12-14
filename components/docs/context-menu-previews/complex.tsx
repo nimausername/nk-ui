@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import {
   CreditCard,
@@ -39,8 +40,8 @@ const ContextMenuComplexPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Complex</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Complex</h2>
+      <p className={docsType.body}>
         Icons, shortcuts, radios, and a nested submenu in one composition.
       </p>
       <ComponentPreview

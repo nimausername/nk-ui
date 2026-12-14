@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -19,11 +20,11 @@ const sides = ["top", "right", "bottom", "left"] as const
 const HoverCardPositionsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Positions</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Positions</h2>
+      <p className={docsType.body}>
         Pass{" "}
-        <code className="rounded bg-muted px-1 text-xs">side</code> on{" "}
-        <code className="rounded bg-muted px-1 text-xs">HoverCardContent</code>.
+        <code className={docsType.inlineCode}>side</code> on{" "}
+        <code className={docsType.inlineCode}>HoverCardContent</code>.
       </p>
       <ComponentPreview
         code={`import { Button } from "@/components/ui/button"
