@@ -619,6 +619,19 @@
   --border: #e5e5e5;
   --input: #e5e5e5;
   --ring: #000000;
+
+  /* Docs code (Shiki css-variables) — quiet monochrome */
+  --nk-code-foreground: #171717;
+  --nk-code-background: transparent;
+  --nk-code-token-constant: #404040;
+  --nk-code-token-string: #525252;
+  --nk-code-token-comment: #a3a3a3;
+  --nk-code-token-keyword: #0a0a0a;
+  --nk-code-token-parameter: #525252;
+  --nk-code-token-function: #262626;
+  --nk-code-token-string-expression: #525252;
+  --nk-code-token-punctuation: #737373;
+  --nk-code-token-link: #404040;
 }
 
 .dark {
@@ -643,6 +656,18 @@
   --border: #262626;
   --input: #262626;
   --ring: #ffffff;
+
+  --nk-code-foreground: #f5f5f5;
+  --nk-code-background: transparent;
+  --nk-code-token-constant: #d4d4d4;
+  --nk-code-token-string: #a3a3a3;
+  --nk-code-token-comment: #737373;
+  --nk-code-token-keyword: #fafafa;
+  --nk-code-token-parameter: #a3a3a3;
+  --nk-code-token-function: #e5e5e5;
+  --nk-code-token-string-expression: #a3a3a3;
+  --nk-code-token-punctuation: #8a8a8a;
+  --nk-code-token-link: #d4d4d4;
 }
 
 @theme inline {

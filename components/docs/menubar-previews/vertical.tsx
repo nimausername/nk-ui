@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Menubar,
@@ -17,14 +18,14 @@ import {
 const MenubarVerticalPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Vertical</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Vertical</h2>
+      <p className={docsType.body}>
         Pass{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           orientation=&quot;vertical&quot;
         </code>{" "}
         and stack the bar with{" "}
-        <code className="rounded bg-muted px-1 text-xs">flex-col</code> for a
+        <code className={docsType.inlineCode}>flex-col</code> for a
         side rail.
       </p>
       <ComponentPreview

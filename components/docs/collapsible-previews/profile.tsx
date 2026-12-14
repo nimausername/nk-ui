@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -14,8 +15,8 @@ import {
 const CollapsibleProfilePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Profile</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Profile</h2>
+      <p className={docsType.body}>
         Avatar and name as the trigger; email and last activity stay in the
         panel.
       </p>

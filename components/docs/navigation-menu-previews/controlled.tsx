@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 import { useState } from "react"
 
@@ -22,11 +23,11 @@ const NavigationMenuControlledPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Controlled</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Controlled</h2>
+      <p className={docsType.body}>
         Drive{" "}
-        <code className="rounded bg-muted px-1 text-xs">value</code> /{" "}
-        <code className="rounded bg-muted px-1 text-xs">onValueChange</code> when
+        <code className={docsType.inlineCode}>value</code> /{" "}
+        <code className={docsType.inlineCode}>onValueChange</code> when
         another control should open a panel.
       </p>
       <ComponentPreview

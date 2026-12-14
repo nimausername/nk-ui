@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -12,15 +13,15 @@ import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
  */
 const CopyFieldPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Pair with{" "}
-          <code className="rounded bg-muted px-1 text-xs">Field</code>. Default
+          <code className={docsType.inlineCode}>Field</code>. Default
           toast title is{" "}
-          <code className="rounded bg-muted px-1 text-xs">Copied</code> (requires{" "}
-          <code className="rounded bg-muted px-1 text-xs">Toaster</code>).
+          <code className={docsType.inlineCode}>Copied</code> (requires{" "}
+          <code className={docsType.inlineCode}>Toaster</code>).
         </p>
         <ComponentPreview
           code={`import { CopyField } from "@/components/ui/copy-field"
@@ -56,10 +57,10 @@ export function CopyFieldBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Without toast</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Without toast</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">
+          <code className={docsType.inlineCode}>
             successToastTitle=&#123;null&#125;
           </code>{" "}
           to keep only the checkmark feedback.
@@ -90,10 +91,10 @@ export function CopyFieldSilent() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Editable</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Editable</h2>
+        <p className={docsType.body}>
           Omit{" "}
-          <code className="rounded bg-muted px-1 text-xs">readOnly</code> to let
+          <code className={docsType.inlineCode}>readOnly</code> to let
           users edit, then copy the current value. The copy control stays
           disabled while the field is empty.
         </p>
@@ -123,10 +124,10 @@ export function CopyFieldEditable() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">API token</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>API token</h2>
+        <p className={docsType.body}>
           Use{" "}
-          <code className="rounded bg-muted px-1 text-xs">className</code> for
+          <code className={docsType.inlineCode}>className</code> for
           mono styling; customize toast copy for the domain.
         </p>
         <ComponentPreview
@@ -180,8 +181,8 @@ export function CopyFieldToken() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">onCopied</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>onCopied</h2>
+        <p className={docsType.body}>
           Hook analytics or side effects after a successful clipboard write.
         </p>
         <ComponentPreview
@@ -211,7 +212,7 @@ export function CopyFieldOnCopied() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           code={`import { CopyField } from "@/components/ui/copy-field"
 import { Field, FieldLabel } from "@/components/ui/field"

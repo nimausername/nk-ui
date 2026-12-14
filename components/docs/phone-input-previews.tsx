@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import type { PhoneField } from "phonefield"
 
@@ -29,9 +30,9 @@ const PhoneInputPreviews = () => {
   const [phoneRejected, setPhoneRejected] = useState(false)
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -86,15 +87,15 @@ export function PhoneInputBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
           <code className="rounded bg-muted px-1 text-xs tabular-nums">
             {ACCEPTED_PHONE_E164}
           </code>{" "}
           (US <span className="tabular-nums">415 555 2671</span>). Incomplete or other numbers +
           Check show the destructive ring and{" "}
-          <code className="rounded bg-muted px-1 text-xs">PhoneInputError</code>.
+          <code className={docsType.inlineCode}>PhoneInputError</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -211,7 +212,7 @@ export function PhoneInputValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">PhoneInputField helper</h2>
+        <h2 className={docsType.section}>PhoneInputField helper</h2>
         <ComponentPreview
           className="w-full"
           code={`import { PhoneInputField } from "@/components/ui/phone-input"
@@ -250,7 +251,7 @@ export function PhoneInputFieldDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Preferred countries</h2>
+        <h2 className={docsType.section}>Preferred countries</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -296,12 +297,12 @@ export function PhoneInputPreferred() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Controlled</h2>
+        <p className={docsType.body}>
           Read{" "}
-          <code className="rounded bg-muted px-1 text-xs">e164</code> and{" "}
-          <code className="rounded bg-muted px-1 text-xs">isValid</code> from{" "}
-          <code className="rounded bg-muted px-1 text-xs">onValueChange</code>.
+          <code className={docsType.inlineCode}>e164</code> and{" "}
+          <code className={docsType.inlineCode}>isValid</code> from{" "}
+          <code className={docsType.inlineCode}>onValueChange</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -369,7 +370,7 @@ export function PhoneInputControlled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { PhoneInputField } from "@/components/ui/phone-input"

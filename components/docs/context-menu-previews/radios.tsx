@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -21,14 +22,14 @@ const ContextMenuRadiosPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Radios</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Radios</h2>
+      <p className={docsType.body}>
         Pair{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           ContextMenuRadioGroup
         </code>{" "}
         with{" "}
-        <code className="rounded bg-muted px-1 text-xs">ContextMenuRadioItem</code>
+        <code className={docsType.inlineCode}>ContextMenuRadioItem</code>
         .
       </p>
       <ComponentPreview

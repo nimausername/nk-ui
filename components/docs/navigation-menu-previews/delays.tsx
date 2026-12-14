@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 import { useState } from "react"
 
@@ -24,11 +25,11 @@ const NavigationMenuDelaysPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Delays</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Delays</h2>
+      <p className={docsType.body}>
         Tune{" "}
-        <code className="rounded bg-muted px-1 text-xs">delay</code> /{" "}
-        <code className="rounded bg-muted px-1 text-xs">closeDelay</code> (ms).
+        <code className={docsType.inlineCode}>delay</code> /{" "}
+        <code className={docsType.inlineCode}>closeDelay</code> (ms).
         Defaults are 50 — slow mode makes hover intent obvious.
       </p>
       <ComponentPreview

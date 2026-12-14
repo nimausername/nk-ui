@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { GlyphFlux } from "@/components/ui/glyph-flux"
 
@@ -69,36 +70,36 @@ export function GlyphFluxCorona() {
  */
 const GlyphFluxPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">How it works</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
+        <h2 className={docsType.section}>How it works</h2>
+        <ul className="divide-y divide-border border-y border-border list-none space-y-0 ps-0 text-sm text-muted-foreground [&>li]:py-3">
           <li>
             Parent needs a real height — the canvas fills{" "}
-            <code className="rounded bg-muted px-1 text-xs">h-full w-full</code>
+            <code className={docsType.inlineCode}>h-full w-full</code>
           </li>
           <li>
             Move the pointer to scramble glyphs; click for{" "}
-            <code className="rounded bg-muted px-1 text-xs">wave</code> or{" "}
-            <code className="rounded bg-muted px-1 text-xs">burst</code>
+            <code className={docsType.inlineCode}>wave</code> or{" "}
+            <code className={docsType.inlineCode}>burst</code>
           </li>
           <li>
             Shapes:{" "}
-            <code className="rounded bg-muted px-1 text-xs">ridge</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">conduit</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">bloom</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">corona</code>
+            <code className={docsType.inlineCode}>ridge</code>,{" "}
+            <code className={docsType.inlineCode}>conduit</code>,{" "}
+            <code className={docsType.inlineCode}>bloom</code>,{" "}
+            <code className={docsType.inlineCode}>corona</code>
           </li>
           <li>
             WebGL cost: one instance per view; on mobile prefer{" "}
-            <code className="rounded bg-muted px-1 text-xs">glow={"{0}"}</code> and a
-            larger <code className="rounded bg-muted px-1 text-xs">cellSize</code>
+            <code className={docsType.inlineCode}>glow={"{0}"}</code> and a
+            larger <code className={docsType.inlineCode}>cellSize</code>
           </li>
         </ul>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Ridge (default)</h2>
+        <h2 className={docsType.section}>Ridge (default)</h2>
         <ComponentPreview
           code={ridgeCode}
           title="Ridge"
@@ -112,7 +113,7 @@ const GlyphFluxPreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Conduit</h2>
+        <h2 className={docsType.section}>Conduit</h2>
         <ComponentPreview
           code={conduitCode}
           title="Conduit"
@@ -134,7 +135,7 @@ const GlyphFluxPreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Corona · light mode</h2>
+        <h2 className={docsType.section}>Corona · light mode</h2>
         <ComponentPreview
           code={coronaCode}
           title="Corona light"

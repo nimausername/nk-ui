@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/input-otp
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`InputOTP\` — root (\`length\` required; \`value\` / \`onValueChange\`, \`mask\`, \`validationType\`, \`autoSubmit\`, …)
 - \`InputOTPSlot\` — one character cell

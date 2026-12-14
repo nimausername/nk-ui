@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -24,10 +25,10 @@ const MenubarCheckboxesPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Checkboxes</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Checkboxes</h2>
+      <p className={docsType.body}>
         Use{" "}
-        <code className="rounded bg-muted px-1 text-xs">MenubarCheckboxItem</code>{" "}
+        <code className={docsType.inlineCode}>MenubarCheckboxItem</code>{" "}
         for independent toggles — then plain rows for one-shot actions.
       </p>
       <ComponentPreview

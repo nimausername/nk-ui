@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -24,10 +25,10 @@ import {
  */
 const NumberFieldPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Quantity</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Quantity</h2>
+        <p className={docsType.body}>
           Step with the buttons or arrow keys — digits roll on a wheel with soft top/bottom fades.
         </p>
         <ComponentPreview
@@ -72,12 +73,12 @@ export function NumberFieldQuantity() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Currency format</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Currency format</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">format</code> (
-          <code className="rounded bg-muted px-1 text-xs">Intl.NumberFormatOptions</code>) on{" "}
-          <code className="rounded bg-muted px-1 text-xs">NumberField</code>.
+          <code className={docsType.inlineCode}>format</code> (
+          <code className={docsType.inlineCode}>Intl.NumberFormatOptions</code>) on{" "}
+          <code className={docsType.inlineCode}>NumberField</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -135,12 +136,12 @@ export function NumberFieldCurrency() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
           <code className="rounded bg-muted px-1 text-xs tabular-nums">12</code>. Any other
           quantity + Check shows the destructive ring and{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>.
+          <code className={docsType.inlineCode}>FieldError</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -243,8 +244,8 @@ export function NumberFieldValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Scrub label</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Scrub label</h2>
+        <p className={docsType.body}>
           Drag the scrub area horizontally to change the value (pointer lock where supported).
         </p>
         <ComponentPreview
@@ -289,7 +290,7 @@ export function NumberFieldScrub() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldLabel } from "@/components/ui/field"

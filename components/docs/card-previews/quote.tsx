@@ -3,6 +3,7 @@
 import { playwriteEngland } from "@/components/docs/card-previews/quote-font"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 import { cn } from "@/lib/utils"
 
 /**
@@ -11,11 +12,12 @@ import { cn } from "@/lib/utils"
 const CardQuotePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Quote</h2>
-      <p className="text-sm text-muted-foreground">
-        A short line and an attribution. The script face marks only the key
-        words — the rest stays in the UI font.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Quote</h2>
+        <p className={docsType.body}>
+          One line and an attribution. Script face on key words only.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import { Playwrite_GB_S } from "next/font/google"

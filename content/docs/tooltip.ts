@@ -36,7 +36,7 @@ export function Root({ children }: { children: React.ReactNode }) {
 
 Nest another provider to override \`delay\` / \`closeDelay\` for a subtree.
 
-## Composition model
+## Composition
 
 - \`TooltipProvider\` — shared delay / closeDelay / timeout for a subtree
 - \`Tooltip\` — root (open state / handlers / \`disabled\`)

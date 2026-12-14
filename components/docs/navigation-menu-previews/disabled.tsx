@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -19,11 +20,11 @@ import {
 const NavigationMenuDisabledPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Disabled trigger</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Disabled trigger</h2>
+      <p className={docsType.body}>
         Set{" "}
-        <code className="rounded bg-muted px-1 text-xs">disabled</code> on{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>disabled</code> on{" "}
+        <code className={docsType.inlineCode}>
           NavigationMenuTrigger
         </code>{" "}
         for unavailable sections.

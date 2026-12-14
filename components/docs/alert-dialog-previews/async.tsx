@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -39,10 +40,10 @@ const AlertDialogAsyncPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Async confirm</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Async confirm</h2>
+      <p className={docsType.body}>
         Use a loading Button (not{" "}
-        <code className="rounded bg-muted px-1 text-xs">AlertDialogAction</code>
+        <code className={docsType.inlineCode}>AlertDialogAction</code>
         ) when the confirm awaits a request.
       </p>
       <ComponentPreview

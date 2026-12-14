@@ -1,11 +1,13 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { format } from "date-fns"
 import { useState } from "react"
 import type { DateRange } from "react-day-picker"
 import { enUS, faIR } from "react-day-picker/locale"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Calendar } from "@/components/ui/calendar"
 
 type PreviewDirection = "ltr" | "rtl"
@@ -49,54 +51,59 @@ const calendarLocalization = (direction: PreviewDirection) => {
  */
 const CalendarPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Calendar</strong>:
-            month grid on{" "}
-            <code className="rounded bg-muted px-1 text-xs">react-day-picker</code>
-          </li>
-          <li>
-            Modes:{" "}
-            <code className="rounded bg-muted px-1 text-xs">single</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">multiple</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">range</code>
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1 text-xs">captionLayout</code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1 text-xs">showWeekNumber</code>{" "}
-            / disabled matchers
-          </li>
-          <li>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Calendar",
+            role: (
+              <>
+                Month grid on{" "}
+                <code className={docsType.inlineCode}>react-day-picker</code>.
+              </>
+            ),
+          },
+          {
+            part: "mode",
+            role: (
+              <>
+                <code className={docsType.inlineCode}>single</code> /{" "}
+                <code className={docsType.inlineCode}>multiple</code> /{" "}
+                <code className={docsType.inlineCode}>range</code>.
+              </>
+            ),
+          },
+          {
+            part: "Options",
+            role: (
+              <>
+                <code className={docsType.inlineCode}>captionLayout</code> /{" "}
+                <code className={docsType.inlineCode}>showWeekNumber</code> /
+                disabled matchers.
+              </>
+            ),
+          },
+        ]}
+        note={
+          <>
             RTL:{" "}
-            <code className="rounded bg-muted px-1 text-xs">dir</code> +{" "}
-            <code className="rounded bg-muted px-1 text-xs">{`locale={faIR}`}</code>{" "}
-            +{" "}
-            <code className="rounded bg-muted px-1 text-xs">
-              {`numerals="arabext"`}
-            </code>{" "}
-            + weekday formatter for{" "}
-            <code className="rounded bg-muted px-1 text-xs">یکشنبه</code> (not{" "}
-            <code className="rounded bg-muted px-1 text-xs">1ش</code>)
-          </li>
-          <li>
-            Date field chrome →{" "}
+            <code className={docsType.inlineCode}>dir</code> +{" "}
+            <code className={docsType.inlineCode}>{`locale={faIR}`}</code> +{" "}
+            <code className={docsType.inlineCode}>{`numerals="arabext"`}</code>{" "}
+            + weekday formatter. Date field chrome →{" "}
             <a
               href="/docs/composites/date-picker"
-              className="underline-offset-4 hover:underline"
+              className="underline underline-offset-4"
             >
               Date Picker
             </a>{" "}
-            (Popover + Calendar)
-          </li>
-        </ul>
-      </section>
+            (Popover + Calendar).
+          </>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Single date</h2>
+        <h2 className={docsType.section}>Single date</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -123,7 +130,7 @@ export function CalendarSingle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Date range</h2>
+        <h2 className={docsType.section}>Date range</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -154,7 +161,7 @@ export function CalendarRange() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Multiple dates</h2>
+        <h2 className={docsType.section}>Multiple dates</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -184,7 +191,7 @@ export function CalendarMultiple() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Month and year dropdown</h2>
+        <h2 className={docsType.section}>Month and year dropdown</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -210,7 +217,7 @@ export function CalendarDropdown() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Week numbers</h2>
+        <h2 className={docsType.section}>Week numbers</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -236,7 +243,7 @@ export function CalendarWeekNumbers() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled dates</h2>
+        <h2 className={docsType.section}>Disabled dates</h2>
         <ComponentPreview
           code={`"use client"
 

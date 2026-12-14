@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { spinnerCopy } from "@/components/docs/spinner-previews/shared"
 import { Spinner } from "@/components/ui/spinner"
@@ -10,8 +11,8 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerCenteredPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Centered</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Centered</h2>
+      <p className={docsType.body}>
         A quiet panel for a first load — large spinner, title, and a muted hint.
       </p>
       <ComponentPreview
@@ -39,7 +40,7 @@ export function SpinnerCentered() {
               <p className="text-sm font-medium">
                 {spinnerCopy(direction, "Setting things up", "در حال آماده‌سازی")}
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className={docsType.body}>
                 {spinnerCopy(
                   direction,
                   "This page will be ready in a moment.",

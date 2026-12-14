@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Spinner, type SpinnerIcon } from "@/components/ui/spinner"
 
@@ -18,11 +19,11 @@ const icons = [
 const SpinnerIconsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Icons</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Icons</h2>
+      <p className={docsType.body}>
         Pass{" "}
-        <code className="rounded bg-muted px-1 text-xs">icon</code>. Default is{" "}
-        <code className="rounded bg-muted px-1 text-xs">loader-2</code>.
+        <code className={docsType.inlineCode}>icon</code>. Default is{" "}
+        <code className={docsType.inlineCode}>loader-2</code>.
       </p>
       <ComponentPreview
         code={`import { Spinner } from "@/components/ui/spinner"

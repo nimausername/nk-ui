@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -23,32 +25,22 @@ import {
  */
 const SliderPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Slider</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">value</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">defaultValue</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">min</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">max</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">step</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">disabled</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">orientation</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">SliderControl</strong> →{" "}
-            <strong className="font-medium text-foreground">Track</strong> /{" "}
-            <strong className="font-medium text-foreground">Indicator</strong> /{" "}
-            <strong className="font-medium text-foreground">Thumb</strong>
-          </li>
-          <li>Range: pass an array value and two thumbs</li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          {
+            part: "Slider",
+            role: "value / defaultValue, min, max, step, disabled, orientation.",
+          },
+          {
+            part: "SliderControl",
+            role: "Track, Indicator, and Thumb.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -96,7 +88,7 @@ export function SliderBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Range</h2>
+        <h2 className={docsType.section}>Range</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -146,7 +138,7 @@ export function SliderRange() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Step &amp; bounds</h2>
+        <h2 className={docsType.section}>Step &amp; bounds</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -196,7 +188,7 @@ export function SliderStep() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -246,7 +238,7 @@ export function SliderDisabled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Vertical</h2>
+        <h2 className={docsType.section}>Vertical</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -298,7 +290,7 @@ export function SliderVertical() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useState } from "react"

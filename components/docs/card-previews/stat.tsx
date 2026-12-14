@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Stat card — one figure, a label, a quiet delta. Dashboard surface.
@@ -15,10 +16,12 @@ import {
 const CardStatPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Stat</h2>
-      <p className="text-sm text-muted-foreground">
-        One figure, a short label, and a delta under a hairline. No chart chrome.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Stat</h2>
+        <p className={docsType.body}>
+          One figure, a label, a quiet delta. No chart chrome.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

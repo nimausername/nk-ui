@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   ResizableHandle,
@@ -13,8 +14,8 @@ import {
 const ResizableNestedPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nested</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nested</h2>
+      <p className={docsType.body}>
         Put a group inside a panel when a layout needs both directions.
       </p>
       <ComponentPreview

@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 import { cn } from "@/lib/utils"
 
 /**
@@ -20,11 +21,12 @@ import { cn } from "@/lib/utils"
 const CardMediaHorizontalBlendPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Horizontal media blend</h2>
-      <p className="text-sm text-muted-foreground">
-        Mist stays in the start half (~42%) and fades into the content column —
-        soft seam, without washing under the copy.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Horizontal blend</h2>
+        <p className={docsType.body}>
+          Media in the start half, soft mask fade into the copy column.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,9 +18,9 @@ import { Textarea } from "@/components/ui/textarea"
  */
 const TextareaPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Textarea } from "@/components/ui/textarea"
@@ -47,7 +48,7 @@ export function TextareaBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -84,10 +85,10 @@ export function TextareaWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only bio text containing{" "}
-          <code className="rounded bg-muted px-1 text-xs">nk</code>. Anything else + Check shows
+          <code className={docsType.inlineCode}>nk</code>. Anything else + Check shows
           the error state.
         </p>
         <ComponentPreview
@@ -176,7 +177,7 @@ export function TextareaValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldLabel } from "@/components/ui/field"

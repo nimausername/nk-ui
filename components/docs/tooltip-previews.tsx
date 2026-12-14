@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Info, Plus, Save, Settings } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -16,9 +17,9 @@ import {
  */
 const TooltipPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -54,14 +55,14 @@ export function TooltipBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sides</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Sides</h2>
+        <p className={docsType.body}>
           Prefer{" "}
-          <code className="rounded bg-muted px-1 text-xs">inline-start</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">inline-end</code> for
+          <code className={docsType.inlineCode}>inline-start</code> /{" "}
+          <code className={docsType.inlineCode}>inline-end</code> for
           LTR/RTL. Physical{" "}
-          <code className="rounded bg-muted px-1 text-xs">left</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">right</code> stay fixed.
+          <code className={docsType.inlineCode}>left</code> /{" "}
+          <code className={docsType.inlineCode}>right</code> stay fixed.
         </p>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
@@ -151,7 +152,7 @@ export function TooltipSides() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Align</h2>
+        <h2 className={docsType.section}>Align</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -217,11 +218,11 @@ export function TooltipAlign() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Variants</h2>
-        <p className="text-sm text-muted-foreground">
-          <code className="rounded bg-muted px-1 text-xs">invert</code> (default)
+        <h2 className={docsType.section}>Variants</h2>
+        <p className={docsType.body}>
+          <code className={docsType.inlineCode}>invert</code> (default)
           flips foreground/background.{" "}
-          <code className="rounded bg-muted px-1 text-xs">outline</code> uses the
+          <code className={docsType.inlineCode}>outline</code> uses the
           popover surface.
         </p>
         <ComponentPreview
@@ -295,10 +296,10 @@ export function TooltipVariants() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Keyboard shortcut</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Keyboard shortcut</h2>
+        <p className={docsType.body}>
           Nest a{" "}
-          <code className="rounded bg-muted px-1 text-xs">
+          <code className={docsType.inlineCode}>
             {'<kbd data-slot="kbd">'}
           </code>{" "}
           for a shortcut chip.
@@ -347,7 +348,7 @@ export function TooltipShortcut() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Icon buttons</h2>
+        <h2 className={docsType.section}>Icon buttons</h2>
         <ComponentPreview
           code={`import { Info, Plus, Settings } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -434,11 +435,11 @@ export function TooltipIcons() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled trigger</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Disabled trigger</h2>
+        <p className={docsType.body}>
           Disabled buttons do not fire pointer events — wrap the trigger target
           in a{" "}
-          <code className="rounded bg-muted px-1 text-xs">span</code> so the
+          <code className={docsType.inlineCode}>span</code> so the
           tooltip still opens.
         </p>
         <ComponentPreview
@@ -484,10 +485,10 @@ export function TooltipDisabled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Delay</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Delay</h2>
+        <p className={docsType.body}>
           Nest a local{" "}
-          <code className="rounded bg-muted px-1 text-xs">TooltipProvider</code>{" "}
+          <code className={docsType.inlineCode}>TooltipProvider</code>{" "}
           to override open delay for a group.
         </p>
         <ComponentPreview
@@ -532,7 +533,7 @@ export function TooltipDelay() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Long copy</h2>
+        <h2 className={docsType.section}>Long copy</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {

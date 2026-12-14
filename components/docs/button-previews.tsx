@@ -1,9 +1,12 @@
 "use client"
 
 import { ArrowRight, Download, Plus, Trash2 } from "lucide-react"
+import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
+import { docsType } from "@/lib/docs-typography"
 import { cn } from "@/lib/utils"
 
 /**
@@ -11,34 +14,49 @@ import { cn } from "@/lib/utils"
  */
 const ButtonPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Button</strong> (
-            <code className="rounded bg-muted px-1 text-xs">@nk/button</code>):{" "}
-            <code className="rounded bg-muted px-1 text-xs">variant</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">size</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">loading</code>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">ProgressButton</strong> (
-            <code className="rounded bg-muted px-1 text-xs">@nk/progress-button</code>
-            ): composed download progress — see{" "}
-            <a href="/docs/composites/progress-button" className="underline underline-offset-4">
-              Composites → Progress Button
-            </a>
-          </li>
-          <li>
-            Icons / full width / pill: compose with children or{" "}
-            <code className="rounded bg-muted px-1 text-xs">className</code>
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Button",
+            role: (
+              <>
+                Core control —{" "}
+                <code className={docsType.inlineCode}>variant</code>,{" "}
+                <code className={docsType.inlineCode}>size</code>,{" "}
+                <code className={docsType.inlineCode}>loading</code>.
+              </>
+            ),
+          },
+          {
+            part: "ProgressButton",
+            role: (
+              <>
+                Download progress composite —{" "}
+                <Link
+                  href="/docs/composites/progress-button"
+                  className="underline underline-offset-4"
+                >
+                  Progress Button
+                </Link>
+                .
+              </>
+            ),
+          },
+        ]}
+        note={
+          <>
+            Icons, full width, and pill shapes compose via children or{" "}
+            <code className={docsType.inlineCode}>className</code>.
+          </>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Variants</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Variants</h2>
+          <p className={docsType.body}>Seven looks on one surface language.</p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 
@@ -107,7 +125,13 @@ export function ButtonVariants() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sizes</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Sizes</h2>
+          <p className={docsType.body}>
+            <code className={docsType.inlineCode}>sm</code>, default,{" "}
+            <code className={docsType.inlineCode}>lg</code>.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 
@@ -152,7 +176,12 @@ export function ButtonSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Icon buttons</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Icon buttons</h2>
+          <p className={docsType.body}>
+            Square hit targets — always set an accessible name.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Download, Plus, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -198,7 +227,10 @@ export function ButtonIcons() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With icons</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>With icons</h2>
+          <p className={docsType.body}>Lead or trail an icon beside the label.</p>
+        </div>
         <ComponentPreview
           code={`import { ArrowRight, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -247,11 +279,13 @@ export function ButtonWithIcons() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Loading</h2>
-        <p className="text-sm text-muted-foreground">
-          Use the <code className="rounded bg-muted px-1 text-xs">loading</code> prop on{" "}
-          <code className="rounded bg-muted px-1 text-xs">Button</code>.
-        </p>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Loading</h2>
+          <p className={docsType.body}>
+            Set <code className={docsType.inlineCode}>loading</code> — optional{" "}
+            <code className={docsType.inlineCode}>loadingLabel</code>.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 
@@ -291,7 +325,13 @@ export function ButtonLoading() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Full width &amp; pill</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Full width &amp; pill</h2>
+          <p className={docsType.body}>
+            Layout via <code className={docsType.inlineCode}>className</code> — not
+            extra variants.
+          </p>
+        </div>
         <ComponentPreview
           className="w-full"
           code={`import { Button } from "@/components/ui/button"
@@ -321,7 +361,13 @@ export function ButtonLayout() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <div className={docsType.sectionStack}>
+          <h2 className={docsType.section}>Disabled</h2>
+          <p className={docsType.body}>
+            Native <code className={docsType.inlineCode}>disabled</code> — works
+            across variants.
+          </p>
+        </div>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 

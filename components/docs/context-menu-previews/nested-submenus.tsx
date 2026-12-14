@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { File, Folder, Share2 } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -22,10 +23,10 @@ import {
 const ContextMenuNestedSubmenusPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nested submenus</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nested submenus</h2>
+      <p className={docsType.body}>
         Nest{" "}
-        <code className="rounded bg-muted px-1 text-xs">ContextMenuSub</code>{" "}
+        <code className={docsType.inlineCode}>ContextMenuSub</code>{" "}
         inside another SubContent for multi-level menus.
       </p>
       <ComponentPreview

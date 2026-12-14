@@ -24,7 +24,7 @@ pnpm dlx shadcn@latest add @nk/select
 
 This also installs [\`Brand Icons\`](/docs/components/brand-icons) (\`@nk/brand-icons\`) and \`lucide-react\`.
 
-## Composition model
+## Composition
 
 - \`Select\` — root (\`value\`, \`items\`, \`onValueChange\`, …)
 - \`SelectTrigger\` / \`SelectValue\`

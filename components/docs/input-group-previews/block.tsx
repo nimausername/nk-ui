@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   InputGroup,
@@ -14,8 +15,8 @@ import {
 const InputGroupBlockPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Under the text</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Under the text</h2>
+      <p className={docsType.body}>
         A longer field can keep its action on the row below the writing.
       </p>
       <ComponentPreview

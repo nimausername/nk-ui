@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/empty
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`Empty\` — centered shell (\`border\` draws a dashed outline)
 - \`EmptyHeader\` — media + title + description cluster

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -21,8 +22,8 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerEmptyPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Empty</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Empty</h2>
+      <p className={docsType.body}>
         Use the icon tile on{" "}
         <Link
           href="/docs/components/empty"

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 import { useState } from "react"
 
@@ -21,11 +22,11 @@ const NavigationMenuLinkOptionsPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Link options</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Link options</h2>
+      <p className={docsType.body}>
         Mark the current page with{" "}
-        <code className="rounded bg-muted px-1 text-xs">active</code>. Use{" "}
-        <code className="rounded bg-muted px-1 text-xs">closeOnClick</code> when
+        <code className={docsType.inlineCode}>active</code>. Use{" "}
+        <code className={docsType.inlineCode}>closeOnClick</code> when
         a link should dismiss the panel.
       </p>
       <ComponentPreview

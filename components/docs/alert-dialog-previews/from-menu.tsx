@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -29,10 +30,10 @@ const AlertDialogFromMenuPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Open from menu</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Open from menu</h2>
+      <p className={docsType.body}>
         Control the alert dialog and open it from a menu item{" "}
-        <code className="rounded bg-muted px-1 text-xs">onClick</code>.
+        <code className={docsType.inlineCode}>onClick</code>.
       </p>
       <ComponentPreview
       code={`import { useState } from "react"

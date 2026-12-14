@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   HoverCard,
   HoverCardContent,
@@ -48,15 +49,15 @@ const topics: readonly TopicPayload[] = [
 const HoverCardMultiTriggerPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Multiple triggers</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Multiple triggers</h2>
+      <p className={docsType.body}>
         Share one root with{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           createHoverCardHandle()
         </code>{" "}
         and render each trigger{" "}
-        <code className="rounded bg-muted px-1 text-xs">payload</code> inside{" "}
-        <code className="rounded bg-muted px-1 text-xs">HoverCardViewport</code>.
+        <code className={docsType.inlineCode}>payload</code> inside{" "}
+        <code className={docsType.inlineCode}>HoverCardViewport</code>.
       </p>
       <ComponentPreview
         code={`import {

@@ -7,10 +7,10 @@ import { componentItems } from "@/config/docs"
 export const componentsDocsTitle = "Components"
 
 export const componentsDocsDescription =
-  "Core installable primitives. Open a component for API notes, previews, and its shadcn add command. Composed multi-part pieces live under Composites."
+  "Installable primitives — open a page for install, composition, and live previews."
 
 /** Editorial last-updated date for the docs header (`YYYY-MM-DD`). */
-export const componentsDocsUpdatedAt = "2026-11-24"
+export const componentsDocsUpdatedAt = "2026-12-14"
 
 const componentListMarkdown = componentItems
   .map((item) => {

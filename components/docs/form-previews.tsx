@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,15 +17,15 @@ import { Input } from "@/components/ui/input"
  */
 const FormPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Submit validation</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Submit validation</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">Acme</code>. Press Check with any other
+          <code className={docsType.inlineCode}>Acme</code>. Press Check with any other
           value for Field failed chrome.{" "}
-          <code className="rounded bg-muted px-1 text-xs">Form</code> is required for{" "}
-          <code className="rounded bg-muted px-1 text-xs">validationMode=&quot;onSubmit&quot;</code>.
+          <code className={docsType.inlineCode}>Form</code> is required for{" "}
+          <code className={docsType.inlineCode}>validationMode=&quot;onSubmit&quot;</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -112,13 +113,13 @@ export function FormSubmitValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Form-level errors</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Form-level errors</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">errors</code> on{" "}
-          <code className="rounded bg-muted px-1 text-xs">Form</code> to show messages keyed by
+          <code className={docsType.inlineCode}>errors</code> on{" "}
+          <code className={docsType.inlineCode}>Form</code> to show messages keyed by
           field{" "}
-          <code className="rounded bg-muted px-1 text-xs">name</code> (e.g. server responses).
+          <code className={docsType.inlineCode}>name</code> (e.g. server responses).
         </p>
         <ComponentPreview
           className="w-full"

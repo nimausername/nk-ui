@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Edge-bleed cover media — mist + nk mark above header / content / footer.
@@ -18,10 +19,12 @@ import {
 const CardMediaCoverPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Media</h2>
-      <p className="text-sm text-muted-foreground">
-        Cover pairs the home mist palette with the nk mark and tagline.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Cover</h2>
+        <p className={docsType.body}>
+          Edge-bleed media above header, content, and footer.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

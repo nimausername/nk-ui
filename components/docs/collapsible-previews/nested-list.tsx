@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import { Copy, KeyRound, MoreHorizontal, Plus } from "lucide-react"
 
@@ -159,7 +160,7 @@ const CollapsibleNestedListDemo = ({
           <CardContent className="flex flex-col gap-1 border-t py-3">
             {keys.length === 0 ? (
               <div className="flex flex-col items-start gap-3 rounded-lg border border-dashed border-border px-3 py-6">
-                <p className="text-sm text-muted-foreground">
+                <p className={docsType.body}>
                   {isRtl
                     ? "هنوز کلیدی نیست. یکی بسازید تا SDK وصل شود."
                     : "No keys yet. Create one to connect your SDK."}
@@ -281,11 +282,11 @@ const CollapsibleNestedListDemo = ({
 const CollapsibleNestedListPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nested list</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nested list</h2>
+      <p className={docsType.body}>
         Credentials panel with env badges, copy, and revoke. Keep Add and row
         menus outside{" "}
-        <code className="rounded bg-muted px-1 text-xs">CollapsibleTrigger</code>{" "}
+        <code className={docsType.inlineCode}>CollapsibleTrigger</code>{" "}
         so they do not steal the toggle.
       </p>
       <ComponentPreview

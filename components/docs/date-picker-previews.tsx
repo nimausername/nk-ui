@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { addDays, format, startOfDay } from "date-fns"
 import { useState } from "react"
 import type { DateRange } from "react-day-picker"
@@ -72,42 +74,20 @@ const presetsFor = (direction: PreviewDirection) =>
  */
 const DatePickerPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">DatePicker</strong> /{" "}
-            <strong className="font-medium text-foreground">DateRangePicker</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">DatePickerInput</strong>{" "}
-            /{" "}
-            <strong className="font-medium text-foreground">DateTimePicker</strong>{" "}
-            /{" "}
-            <strong className="font-medium text-foreground">DatePickerNatural</strong>
-          </li>
-          <li>
-            Built on{" "}
-            <a
-              href="/docs/components/calendar"
-              className="underline-offset-4 hover:underline"
-            >
-              Calendar
-            </a>{" "}
-            +{" "}
-            <a
-              href="/docs/components/popover"
-              className="underline-offset-4 hover:underline"
-            >
-              Popover
-            </a>
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          { part: "DatePicker", role: "Single date selection." },
+          { part: "DateRangePicker", role: "Start and end dates." },
+          {
+            part: "DateTimePicker",
+            role: "Date plus time; DatePickerNatural for typed input.",
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Single date</h2>
+        <h2 className={docsType.section}>Single date</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -128,7 +108,7 @@ export function DatePickerSingle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Date range</h2>
+        <h2 className={docsType.section}>Date range</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -150,7 +130,7 @@ export function DatePickerRange() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Presets</h2>
+        <h2 className={docsType.section}>Presets</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -178,7 +158,7 @@ export function DatePickerPresets() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Date of birth</h2>
+        <h2 className={docsType.section}>Date of birth</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -204,7 +184,7 @@ export function DatePickerBirth() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Input</h2>
+        <h2 className={docsType.section}>Input</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -225,7 +205,7 @@ export function DatePickerWithInput() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Time</h2>
+        <h2 className={docsType.section}>Time</h2>
         <ComponentPreview
           code={`"use client"
 
@@ -246,10 +226,10 @@ export function DatePickerWithTime() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Natural language</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Natural language</h2>
+        <p className={docsType.body}>
           Parses phrases with{" "}
-          <code className="rounded bg-muted px-1 text-xs">chrono-node</code>{" "}
+          <code className={docsType.inlineCode}>chrono-node</code>{" "}
           (try “tomorrow” or “next Friday”).
         </p>
         <ComponentPreview
@@ -283,7 +263,7 @@ export function DatePickerNaturalDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           code={`import { Field, FieldLabel } from "@/components/ui/field"
 import { DatePicker } from "@/components/ui/date-picker"
@@ -302,12 +282,12 @@ export function DatePickerField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">{ACCEPTED_DATE}</code>
+          <code className={docsType.inlineCode}>{ACCEPTED_DATE}</code>
           . Anything else + Check shows the destructive ring and{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>.
+          <code className={docsType.inlineCode}>FieldError</code>.
         </p>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
@@ -487,7 +467,7 @@ const NaturalPreview = ({ direction }: DirectionProps) => {
         calendarLabel={direction === "rtl" ? "باز کردن تقویم" : "Open calendar"}
         renderPreview={(value) =>
           value ? (
-            <p className="text-sm text-muted-foreground">
+            <p className={docsType.body}>
               {direction === "rtl"
                 ? `پست شما در ${format(value, "PPP", { locale: faIR })} منتشر می‌شود.`
                 : `Your post will be published on ${format(value, "PPP")}.`}

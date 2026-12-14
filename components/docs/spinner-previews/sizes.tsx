@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -9,10 +10,10 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerSizesPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Sizes</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Sizes</h2>
+      <p className={docsType.body}>
         Default is{" "}
-        <code className="rounded bg-muted px-1 text-xs">size-4</code>. Override
+        <code className={docsType.inlineCode}>size-4</code>. Override
         with a Tailwind size class.
       </p>
       <ComponentPreview

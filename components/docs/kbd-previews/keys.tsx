@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ArrowUp, CornerDownLeft } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -10,12 +11,12 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
  */
 const KbdKeysPreview = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Key</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Key</h2>
+        <p className={docsType.body}>
           One{" "}
-          <code className="rounded bg-muted px-1 text-xs">Kbd</code> per key.
+          <code className={docsType.inlineCode}>Kbd</code> per key.
         </p>
         <ComponentPreview
           code={`import { Kbd } from "@/components/ui/kbd"
@@ -41,10 +42,10 @@ export function KbdKey() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Group</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Group</h2>
+        <p className={docsType.body}>
           A chord is a{" "}
-          <code className="rounded bg-muted px-1 text-xs">KbdGroup</code> of
+          <code className={docsType.inlineCode}>KbdGroup</code> of
           keys.
         </p>
         <ComponentPreview
@@ -93,8 +94,8 @@ export function KbdChord() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Icons</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Icons</h2>
+        <p className={docsType.body}>
           A key can hold an icon instead of a letter.
         </p>
         <ComponentPreview

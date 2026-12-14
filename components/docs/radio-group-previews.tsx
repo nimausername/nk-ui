@@ -1,6 +1,8 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -16,9 +18,38 @@ import { Radio, RadioGroup, RadioIndicator } from "@/components/ui/radio-group"
  */
 const RadioGroupPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "RadioGroup",
+            role: (
+              <>
+                Root —{" "}
+                <code className={docsType.inlineCode}>value</code> /{" "}
+                <code className={docsType.inlineCode}>defaultValue</code>,{" "}
+                <code className={docsType.inlineCode}>onValueChange</code>.
+              </>
+            ),
+          },
+          {
+            part: "Radio",
+            role: (
+              <>
+                One option —{" "}
+                <code className={docsType.inlineCode}>value</code> required.
+              </>
+            ),
+          },
+          {
+            part: "RadioIndicator",
+            role: "Selected mark.",
+          },
+        ]}
+      />
+
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Radio, RadioGroup, RadioIndicator } from "@/components/ui/radio-group"
@@ -74,7 +105,7 @@ export function RadioGroupBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -131,12 +162,12 @@ export function RadioGroupWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">pro</code>. Press Check with another
+          <code className={docsType.inlineCode}>pro</code>. Press Check with another
           plan for{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>.
+          <code className={docsType.inlineCode}>FieldError</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -228,7 +259,7 @@ export function RadioGroupFailed() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Radio, RadioGroup, RadioIndicator } from "@/components/ui/radio-group"

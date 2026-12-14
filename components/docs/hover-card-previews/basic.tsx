@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   HoverCard,
@@ -16,8 +17,8 @@ import {
 const HoverCardBasicPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Basic</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Basic</h2>
+      <p className={docsType.body}>
         Hover or focus the link. The card previews the destination without
         interrupting keyboard navigation.
       </p>

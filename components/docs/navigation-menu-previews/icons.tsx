@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   BookOpen,
   Boxes,
@@ -24,10 +25,10 @@ import {
 const NavigationMenuIconsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">With icons</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>With icons</h2>
+      <p className={docsType.body}>
         Leading icons inside{" "}
-        <code className="rounded bg-muted px-1 text-xs">NavigationMenuLink</code>
+        <code className={docsType.inlineCode}>NavigationMenuLink</code>
         .
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -27,10 +28,10 @@ const projectHandle = createAlertDialogHandle<ProjectPayload>()
 const AlertDialogMultiTriggerPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Multiple triggers + payload</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Multiple triggers + payload</h2>
+      <p className={docsType.body}>
         One root, several detached triggers — render copy from each trigger{" "}
-        <code className="rounded bg-muted px-1 text-xs">payload</code>.
+        <code className={docsType.inlineCode}>payload</code>.
       </p>
       <ComponentPreview
         code={`import {

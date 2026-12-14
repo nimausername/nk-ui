@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Check, ChevronsUpDown } from "lucide-react"
 import { useState } from "react"
 
@@ -33,11 +34,11 @@ const CommandInPopoverPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">In Popover</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>In Popover</h2>
+      <p className={docsType.body}>
         Compose Popover + Command for a searchable picker (combobox-style). For
         a dedicated select API, prefer{" "}
-        <code className="rounded bg-muted px-1 text-xs">Combobox</code>.
+        <code className={docsType.inlineCode}>Combobox</code>.
       </p>
       <ComponentPreview
         code={`"use client"

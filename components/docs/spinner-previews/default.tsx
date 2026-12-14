@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -9,8 +10,8 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerDefaultPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Default</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Default</h2>
+      <p className={docsType.body}>
         Announces “Loading”. Color follows the parent.
       </p>
       <ComponentPreview

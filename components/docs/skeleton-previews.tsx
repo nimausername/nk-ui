@@ -1,6 +1,8 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Skeleton } from "@/components/ui/skeleton"
 
 /**
@@ -8,21 +10,24 @@ import { Skeleton } from "@/components/ui/skeleton"
  */
 const SkeletonPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Skeleton</strong>: pulse
-            block — size / radius via{" "}
-            <code className="rounded bg-muted px-1 text-xs">className</code>
-          </li>
-          <li>Compose multiple Skeletons for cards, forms, and lists</li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Skeleton",
+            role: (
+              <>
+                Pulse block — size / radius via{" "}
+                <code className={docsType.inlineCode}>className</code>.
+              </>
+            ),
+          },
+        ]}
+        note="Compose multiple Skeletons for cards, forms, and lists."
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Skeleton } from "@/components/ui/skeleton"
@@ -36,7 +41,7 @@ export function SkeletonBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Text lines</h2>
+        <h2 className={docsType.section}>Text lines</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Skeleton } from "@/components/ui/skeleton"
@@ -60,7 +65,7 @@ export function SkeletonTextLines() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Card placeholder</h2>
+        <h2 className={docsType.section}>Card placeholder</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Skeleton } from "@/components/ui/skeleton"
@@ -88,7 +93,7 @@ export function SkeletonCard() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Form placeholder</h2>
+        <h2 className={docsType.section}>Form placeholder</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Skeleton } from "@/components/ui/skeleton"
@@ -124,7 +129,7 @@ export function SkeletonForm() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Table row</h2>
+        <h2 className={docsType.section}>Table row</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Skeleton } from "@/components/ui/skeleton"
@@ -156,7 +161,7 @@ export function SkeletonTableRow() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Media block</h2>
+        <h2 className={docsType.section}>Media block</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Skeleton } from "@/components/ui/skeleton"

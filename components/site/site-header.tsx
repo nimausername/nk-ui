@@ -46,13 +46,13 @@ const SiteHeader = ({ trailing }: SiteHeaderProps) => {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-b from-background via-background/70 to-transparent">
-      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 bg-gradient-to-b from-background via-background/80 to-transparent">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="inline-flex items-center" aria-label="nk home">
             <NkMark size="md" />
           </Link>
-          <nav className="hidden items-center gap-4 text-sm sm:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 text-sm sm:flex" aria-label="Primary">
             {headerNavItems.map((item) => {
               const isActive = isHeaderNavActive(pathname, item.href)
 
@@ -61,10 +61,10 @@ const SiteHeader = ({ trailing }: SiteHeaderProps) => {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "transition-colors",
+                    "rounded-md px-2.5 py-1.5 transition-colors",
                     isActive
-                      ? "font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-muted font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                   )}
                   aria-current={isActive ? "page" : undefined}
                 >

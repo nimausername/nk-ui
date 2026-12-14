@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -9,10 +10,10 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerColorsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Colors</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Colors</h2>
+      <p className={docsType.body}>
         Tint with text tokens. The icon uses{" "}
-        <code className="rounded bg-muted px-1 text-xs">currentColor</code>.
+        <code className={docsType.inlineCode}>currentColor</code>.
       </p>
       <ComponentPreview
         code={`import { Spinner } from "@/components/ui/spinner"

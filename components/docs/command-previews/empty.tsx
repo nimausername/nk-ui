@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { CommandEmptyIllustration } from "@/components/docs/command-previews/empty-illustration"
@@ -21,9 +22,9 @@ const CommandEmptyPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Empty</h2>
-      <p className="text-sm text-muted-foreground">
-        <code className="rounded bg-muted px-1 text-xs">CommandEmpty</code>{" "}
+      <h2 className={docsType.section}>Empty</h2>
+      <p className={docsType.body}>
+        <code className={docsType.inlineCode}>CommandEmpty</code>{" "}
         when nothing matches. Keep it light — an icon and one line of copy.
         Clear the search to see items again.
       </p>
@@ -85,7 +86,7 @@ export function CommandEmptyDemo() {
               <CommandList>
                 <CommandEmpty className="flex flex-col items-center justify-center gap-2 py-10">
                   <CommandEmptyIllustration />
-                  <p className="text-sm text-muted-foreground">
+                  <p className={docsType.body}>
                     {direction === "rtl"
                       ? "نتیجه‌ای پیدا نشد."
                       : "No results found."}

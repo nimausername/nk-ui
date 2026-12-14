@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/field
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`Field\` — root (\`name\`, \`disabled\`, \`validate\`, \`validationMode\`)
 - \`FieldLabel\` — accessible label (\`data-invalid\` / \`data-valid\` after validation)

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   ClipboardPaste,
   Copy,
@@ -25,10 +26,10 @@ import {
 const ContextMenuShortcutsPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Icons and shortcuts</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Icons and shortcuts</h2>
+      <p className={docsType.body}>
         Leading Lucide icons as children; trailing hints via{" "}
-        <code className="rounded bg-muted px-1 text-xs">ContextMenuShortcut</code>
+        <code className={docsType.inlineCode}>ContextMenuShortcut</code>
         .
       </p>
       <ComponentPreview

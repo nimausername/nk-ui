@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Home } from "lucide-react"
 import Link from "next/link"
 
@@ -19,9 +20,9 @@ import {
  */
 const BreadcrumbPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Default (chevron)</h2>
+        <h2 className={docsType.section}>Default (chevron)</h2>
         <ComponentPreview
           code={`import {
   Breadcrumb,
@@ -91,7 +92,7 @@ export function BreadcrumbDefault() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With leading icon</h2>
+        <h2 className={docsType.section}>With leading icon</h2>
         <ComponentPreview
           code={`import { Home } from "lucide-react"
 import {
@@ -159,7 +160,7 @@ export function BreadcrumbWithIcon() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Custom separator (slash)</h2>
+        <h2 className={docsType.section}>Custom separator (slash)</h2>
         <ComponentPreview
           code={`import Link from "next/link"
 import {
@@ -206,8 +207,8 @@ export function BreadcrumbSlash() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Collapsed (ellipsis)</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Collapsed (ellipsis)</h2>
+        <p className={docsType.body}>
           Compose ellipsis now; wire a dropdown later without changing the breadcrumb API.
         </p>
         <ComponentPreview

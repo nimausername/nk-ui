@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -11,8 +12,8 @@ import { spinnerCopy } from "@/components/docs/spinner-previews/shared"
 const SpinnerInlinePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Inline</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Inline</h2>
+      <p className={docsType.body}>
         Hide the icon from assistive tech when the words already name the wait.
       </p>
       <ComponentPreview

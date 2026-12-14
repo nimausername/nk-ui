@@ -130,6 +130,11 @@ export const componentItems: readonly DocsNavItem[] = [
       "Sliding items with previous and next — one slide, a row, a stack, a loop, a count, or dots.",
   },
   {
+    title: "Chart",
+    href: "/docs/components/chart",
+    description: "Area chart — a quiet grid, a line that draws in, and a fill that fades out.",
+  },
+  {
     title: "Checkbox",
     href: "/docs/components/checkbox",
     description: "Accessible checkbox with indeterminate support — pair with Field.",

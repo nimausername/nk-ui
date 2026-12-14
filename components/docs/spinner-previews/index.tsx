@@ -1,7 +1,9 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { SpinnerBadgesPreview } from "@/components/docs/spinner-previews/badges"
 import { SpinnerButtonsPreview } from "@/components/docs/spinner-previews/buttons"
 import { SpinnerCenteredPreview } from "@/components/docs/spinner-previews/centered"
@@ -13,7 +15,8 @@ import { SpinnerInlinePreview } from "@/components/docs/spinner-previews/inline"
 import { SpinnerInputPreview } from "@/components/docs/spinner-previews/input"
 import { SpinnerOverlayPreview } from "@/components/docs/spinner-previews/overlay"
 import { SpinnerSizesPreview } from "@/components/docs/spinner-previews/sizes"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Spinner docs examples — one category at a time so the page stays scannable.
@@ -22,24 +25,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const SpinnerPreviews = () => {
   return (
     <Tabs defaultValue="mark">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="mark">Mark</TabsTrigger>
-          <TabsTrigger value="compose">Compose</TabsTrigger>
-          <TabsTrigger value="surfaces">Surfaces</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="mark">Mark</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="compose">Compose</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="surfaces">Surfaces</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="mark" className="space-y-10">
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold">What lives where</h2>
-          <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-            <li>
-              <strong className="font-medium text-foreground">Spinner</strong>:
-              one mark. Glyph, size, and color are props or classes, not
-              variants.
-            </li>
-            <li>
+        <DocsComposition
+          items={[
+            {
+              part: "Spinner",
+              role: "One mark — glyph, size, and color are props or classes, not variants.",
+            },
+          ]}
+          note={
+            <>
               Known-shape placeholders belong on{" "}
               <Link
                 href="/docs/components/skeleton"
@@ -48,9 +49,9 @@ const SpinnerPreviews = () => {
                 Skeleton
               </Link>
               .
-            </li>
-          </ul>
-        </section>
+            </>
+          }
+        />
         <SpinnerDefaultPreview />
         <SpinnerIconsPreview />
         <SpinnerSizesPreview />
@@ -58,7 +59,7 @@ const SpinnerPreviews = () => {
       </TabsContent>
 
       <TabsContent value="compose" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           The same mark next to copy, inside buttons, badges, and a field.
         </p>
         <SpinnerInlinePreview />
@@ -68,7 +69,7 @@ const SpinnerPreviews = () => {
       </TabsContent>
 
       <TabsContent value="surfaces" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Empty, overlays, and a centered first-load panel.
         </p>
         <SpinnerEmptyPreview />

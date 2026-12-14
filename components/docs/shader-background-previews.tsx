@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -53,33 +54,33 @@ const ShaderBackgroundPreviews = () => {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">How it works</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
+        <h2 className={docsType.section}>How it works</h2>
+        <ul className="divide-y divide-border border-y border-border list-none space-y-0 ps-0 text-sm text-muted-foreground [&>li]:py-3">
           <li>
             Eight product atmospheres — not a clone of every Paper/beUI demo
           </li>
           <li>
             Parent needs a real size — the surface fills{" "}
-            <code className="rounded bg-muted px-1 text-xs">h-full w-full</code>
+            <code className={docsType.inlineCode}>h-full w-full</code>
           </li>
           <li>
-            <code className="rounded bg-muted px-1 text-xs">effect</code> defaults
-            to <code className="rounded bg-muted px-1 text-xs">mist</code>; override
+            <code className={docsType.inlineCode}>effect</code> defaults
+            to <code className={docsType.inlineCode}>mist</code>; override
             colors and speed when needed
           </li>
           <li>
-            <code className="rounded bg-muted px-1 text-xs">scrim</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">paused</code>, plus
+            <code className={docsType.inlineCode}>scrim</code> /{" "}
+            <code className={docsType.inlineCode}>paused</code>, plus
             auto-pause off-screen and under reduced motion
           </li>
         </ul>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Atmospheres</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Atmospheres</h2>
+        <p className={docsType.body}>
           Pick a chip to preview an atmosphere.
         </p>
         <div className="space-y-4">
@@ -120,7 +121,7 @@ const ShaderBackgroundPreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Mist</h2>
+        <h2 className={docsType.section}>Mist</h2>
         <ComponentPreview
           code={mistCode}
           title="Mist"
@@ -134,7 +135,7 @@ const ShaderBackgroundPreviews = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Signal · with scrim</h2>
+        <h2 className={docsType.section}>Signal · with scrim</h2>
         <ComponentPreview
           code={signalCode}
           title="Signal"

@@ -1,10 +1,7 @@
-import Link from "next/link"
-
 import { CalendarPreviews } from "@/components/docs/calendar-previews"
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { siteConfig } from "@/config/site"
 import {
   calendarDocsDescription,
@@ -18,31 +15,21 @@ import {
  */
 export default function CalendarDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/docs/components" className="underline-offset-4 hover:underline">
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {calendarDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={calendarDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={calendarDocsTitle}
+        description={calendarDocsDescription}
+        updatedAt={calendarDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={calendarDocsMarkdown}
               url={`${siteConfig.url}/docs/components/calendar`}
               markdownUrl="/docs/components/calendar.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">
-          {calendarDocsDescription}
-        </p>
-        <DocsLastUpdated date={calendarDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="calendar" />
 

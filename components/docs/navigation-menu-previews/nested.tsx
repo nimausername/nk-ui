@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -18,12 +19,12 @@ import {
 const NavigationMenuNestedPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Nested</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Nested</h2>
+      <p className={docsType.body}>
         Place another{" "}
-        <code className="rounded bg-muted px-1 text-xs">NavigationMenu</code>{" "}
+        <code className={docsType.inlineCode}>NavigationMenu</code>{" "}
         inside content for a secondary level — Base UI renders the nested root
-        as a <code className="rounded bg-muted px-1 text-xs">div</code>.
+        as a <code className={docsType.inlineCode}>div</code>.
       </p>
       <ComponentPreview
         code={`import Link from "next/link"

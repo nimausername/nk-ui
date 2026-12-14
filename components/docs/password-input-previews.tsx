@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -24,12 +25,12 @@ const PasswordInputPreviews = () => {
   const [visible, setVisible] = useState(false)
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Basic</h2>
+        <p className={docsType.body}>
           Browsers only mask the{" "}
-          <code className="rounded bg-muted px-1 text-xs">value</code>, not the placeholder —
+          <code className={docsType.inlineCode}>value</code>, not the placeholder —
           demos seed a value so the eye toggle is obvious.
         </p>
         <ComponentPreview
@@ -59,7 +60,7 @@ export function PasswordInputBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Field</h2>
+        <h2 className={docsType.section}>With Field</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -98,12 +99,12 @@ export function PasswordInputWithField() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Failed &amp; approved</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Failed &amp; approved</h2>
+        <p className={docsType.body}>
           Demo accepts only{" "}
-          <code className="rounded bg-muted px-1 text-xs">correct-horse-battery</code>. Anything
+          <code className={docsType.inlineCode}>correct-horse-battery</code>. Anything
           else + Check shows the destructive ring and{" "}
-          <code className="rounded bg-muted px-1 text-xs">FieldError</code>.
+          <code className={docsType.inlineCode}>FieldError</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -192,11 +193,11 @@ export function PasswordInputValidation() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled visibility</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Controlled visibility</h2>
+        <p className={docsType.body}>
           Drive the eye with{" "}
-          <code className="rounded bg-muted px-1 text-xs">visible</code> +{" "}
-          <code className="rounded bg-muted px-1 text-xs">onVisibleChange</code>.
+          <code className={docsType.inlineCode}>visible</code> +{" "}
+          <code className={docsType.inlineCode}>onVisibleChange</code>.
         </p>
         <ComponentPreview
           className="w-full"
@@ -250,7 +251,7 @@ export function PasswordInputControlled() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Field, FieldLabel } from "@/components/ui/field"

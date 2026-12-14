@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
@@ -10,8 +11,8 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd"
 const KbdButtonPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Button</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Button</h2>
+      <p className={docsType.body}>
         Place the chord after the label. It stays muted on the filled button.
       </p>
       <ComponentPreview

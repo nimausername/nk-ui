@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ContextMenuBasicPreview } from "@/components/docs/context-menu-previews/basic"
 import { ContextMenuCheckboxesPreview } from "@/components/docs/context-menu-previews/checkboxes"
 import { ContextMenuComplexPreview } from "@/components/docs/context-menu-previews/complex"
@@ -11,7 +12,8 @@ import { ContextMenuRadiosPreview } from "@/components/docs/context-menu-preview
 import { ContextMenuShortcutsPreview } from "@/components/docs/context-menu-previews/shortcuts"
 import { ContextMenuSubmenuPreview } from "@/components/docs/context-menu-previews/submenu"
 import { ContextMenuWithDropdownPreview } from "@/components/docs/context-menu-previews/with-dropdown"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Context Menu docs examples — one category at a time so the page stays scannable.
@@ -20,17 +22,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const ContextMenuPreviews = () => {
   return (
     <Tabs defaultValue="actions">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="actions">Actions</TabsTrigger>
-          <TabsTrigger value="selection">Selection</TabsTrigger>
-          <TabsTrigger value="nested">Nested</TabsTrigger>
-          <TabsTrigger value="patterns">Patterns</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="actions">Actions</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="selection">Selection</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="nested">Nested</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="patterns">Patterns</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="actions" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Everyday right-click menus — basic rows, icons, shortcuts, and links.
         </p>
         <ContextMenuBasicPreview />
@@ -39,7 +39,7 @@ const ContextMenuPreviews = () => {
       </TabsContent>
 
       <TabsContent value="selection" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Toggleable rows — checkboxes and radios.
         </p>
         <ContextMenuCheckboxesPreview />
@@ -47,7 +47,7 @@ const ContextMenuPreviews = () => {
       </TabsContent>
 
       <TabsContent value="nested" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Nested surfaces — submenus, multi-level nesting, and dense compositions.
         </p>
         <ContextMenuSubmenuPreview />
@@ -56,7 +56,7 @@ const ContextMenuPreviews = () => {
       </TabsContent>
 
       <TabsContent value="patterns" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Product surfaces — controlled open, card media, and paired Dropdown Menu.
         </p>
         <ContextMenuControlledPreview />

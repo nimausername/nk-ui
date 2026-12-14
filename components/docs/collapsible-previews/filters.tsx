@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ListFilter } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -53,8 +54,8 @@ const ownerItemsRtl = [
 const CollapsibleFiltersPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Filters</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Filters</h2>
+      <p className={docsType.body}>
         Production list UI: results + search always visible; advanced filters
         open in a panel under the trigger — not a Card and not a button full of
         labels.

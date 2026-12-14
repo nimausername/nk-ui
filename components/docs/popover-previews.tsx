@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -22,9 +23,9 @@ import {
  */
 const PopoverPreviews = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Basic</h2>
+        <h2 className={docsType.section}>Basic</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -77,7 +78,7 @@ export function PopoverBasic() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With fields</h2>
+        <h2 className={docsType.section}>With fields</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
@@ -133,14 +134,14 @@ export function PopoverForm() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sides</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Sides</h2>
+        <p className={docsType.body}>
           Prefer{" "}
-          <code className="rounded bg-muted px-1 text-xs">inline-start</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">inline-end</code> for
+          <code className={docsType.inlineCode}>inline-start</code> /{" "}
+          <code className={docsType.inlineCode}>inline-end</code> for
           LTR/RTL. Physical{" "}
-          <code className="rounded bg-muted px-1 text-xs">left</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">right</code> stay fixed.
+          <code className={docsType.inlineCode}>left</code> /{" "}
+          <code className={docsType.inlineCode}>right</code> stay fixed.
         </p>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
@@ -204,7 +205,7 @@ export function PopoverSides() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Align</h2>
+        <h2 className={docsType.section}>Align</h2>
         <ComponentPreview
           code={`import { Button } from "@/components/ui/button"
 import {
@@ -280,12 +281,12 @@ export function PopoverAlign() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Footer and close</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Footer and close</h2>
+        <p className={docsType.body}>
           Use{" "}
-          <code className="rounded bg-muted px-1 text-xs">PopoverFooter</code>{" "}
+          <code className={docsType.inlineCode}>PopoverFooter</code>{" "}
           for actions and{" "}
-          <code className="rounded bg-muted px-1 text-xs">PopoverClose</code> to
+          <code className={docsType.inlineCode}>PopoverClose</code> to
           dismiss from inside the surface.
         </p>
         <ComponentPreview
@@ -360,14 +361,14 @@ export function PopoverWithFooter() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Arrow</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Arrow</h2>
+        <p className={docsType.body}>
           Pass{" "}
-          <code className="rounded bg-muted px-1 text-xs">
+          <code className={docsType.inlineCode}>
             showArrow
           </code>{" "}
           on{" "}
-          <code className="rounded bg-muted px-1 text-xs">PopoverContent</code>{" "}
+          <code className={docsType.inlineCode}>PopoverContent</code>{" "}
           when the surface should point at the trigger (off by default).
         </p>
         <ComponentPreview
@@ -422,11 +423,11 @@ export function PopoverArrow() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Controlled</h2>
+        <p className={docsType.body}>
           Drive open state with{" "}
-          <code className="rounded bg-muted px-1 text-xs">open</code> /{" "}
-          <code className="rounded bg-muted px-1 text-xs">onOpenChange</code> when
+          <code className={docsType.inlineCode}>open</code> /{" "}
+          <code className={docsType.inlineCode}>onOpenChange</code> when
           another control should open or close the popover.
         </p>
         <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { MoreVertical } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -63,8 +64,8 @@ const SharedFileActions = ({
 const ContextMenuWithDropdownPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">With Dropdown Menu</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>With Dropdown Menu</h2>
+      <p className={docsType.body}>
         Context menus should supplement a primary control. Reuse the same actions
         in a visible Dropdown Menu overflow button.
       </p>

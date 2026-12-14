@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   ArrowRight,
   CalendarDays,
@@ -71,8 +72,8 @@ const destinations: readonly Destination[] = [
 const NavigationMenuImagePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Image</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Image</h2>
+      <p className={docsType.body}>
         Brand mist + nk mark beside icon destination rows — same atmosphere as
         Card media covers.
       </p>

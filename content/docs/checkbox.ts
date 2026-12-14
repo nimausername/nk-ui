@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/checkbox
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`Checkbox\` — root (\`checked\` / \`defaultChecked\`, \`indeterminate\`, \`name\`, …)
 - \`CheckboxIndicator\` — check / minus mark (stroke morph after the first toggle)

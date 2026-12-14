@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Bold, Italic, Underline } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -12,8 +13,8 @@ import { ButtonGroup } from "@/components/ui/button-group"
 const ButtonGroupBasicPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Row</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Row</h2>
+      <p className={docsType.body}>
         Direct children share one edge. Corners follow the writing direction.
       </p>
       <ComponentPreview

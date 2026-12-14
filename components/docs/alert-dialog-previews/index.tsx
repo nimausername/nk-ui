@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { AlertDialogAsyncPreview } from "@/components/docs/alert-dialog-previews/async"
 import { AlertDialogBasicPreview } from "@/components/docs/alert-dialog-previews/basic"
 import { AlertDialogControlledPreview } from "@/components/docs/alert-dialog-previews/controlled"
@@ -12,7 +13,8 @@ import { AlertDialogSmallPreview } from "@/components/docs/alert-dialog-previews
 import { AlertDialogTypeToConfirmPreview } from "@/components/docs/alert-dialog-previews/type-to-confirm"
 import { AlertDialogViewportShellPreview } from "@/components/docs/alert-dialog-previews/viewport-shell"
 import { AlertDialogWithIconPreview } from "@/components/docs/alert-dialog-previews/with-icon"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Alert Dialog docs examples — one category at a time so the page stays scannable.
@@ -21,16 +23,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const AlertDialogPreviews = () => {
   return (
     <Tabs defaultValue="confirm">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="confirm">Confirm</TabsTrigger>
-          <TabsTrigger value="patterns">Patterns</TabsTrigger>
-          <TabsTrigger value="advanced">Advanced</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="confirm">Confirm</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="patterns">Patterns</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="advanced">Advanced</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="confirm" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Everyday confirms — basic, small, destructive, and with icon.
         </p>
         <AlertDialogBasicPreview />
@@ -40,7 +40,7 @@ const AlertDialogPreviews = () => {
       </TabsContent>
 
       <TabsContent value="patterns" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Product flows — type-to-confirm, controlled open, menu, and async.
         </p>
         <AlertDialogTypeToConfirmPreview />
@@ -50,7 +50,7 @@ const AlertDialogPreviews = () => {
       </TabsContent>
 
       <TabsContent value="advanced" className="space-y-10">
-        <p className="text-sm text-muted-foreground">
+        <p className={docsType.body}>
           Base UI APIs — detached triggers, payloads, viewport shells, and
           nested dialogs.
         </p>

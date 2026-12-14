@@ -1,5 +1,7 @@
 "use client"
 
+import { DocsComposition } from "@/components/docs/docs-composition"
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -17,39 +19,23 @@ import {
  */
 const ProgressPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Progress</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">value</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">min</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">max</code> (
-            <code className="rounded bg-muted px-1 text-xs">null</code> = indeterminate)
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">ProgressLabel</strong> /{" "}
-            <strong className="font-medium text-foreground">ProgressValue</strong>
-          </li>
-          <li>
-            <strong className="font-medium text-foreground">ProgressTrack</strong> /{" "}
-            <strong className="font-medium text-foreground">ProgressIndicator</strong>
-          </li>
-          <li>
-            For download on a button, see{" "}
-            <a
-              href="/docs/composites/progress-button"
-              className="underline underline-offset-4"
-            >
-              Progress Button
-            </a>
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+            <DocsComposition
+        items={[
+          {
+            part: "Progress",
+            role: "value, min, max — null value is indeterminate.",
+          },
+          {
+            part: "ProgressTrack",
+            role: "With ProgressIndicator for the fill.",
+          },
+          { part: "ProgressLabel", role: "With ProgressValue for copy." },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Determinate</h2>
+        <h2 className={docsType.section}>Determinate</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -91,7 +77,7 @@ export function ProgressDeterminate() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Indeterminate</h2>
+        <h2 className={docsType.section}>Indeterminate</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -126,7 +112,7 @@ export function ProgressIndeterminate() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Complete</h2>
+        <h2 className={docsType.section}>Complete</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -166,7 +152,7 @@ export function ProgressComplete() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Track sizes</h2>
+        <h2 className={docsType.section}>Track sizes</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -218,7 +204,7 @@ export function ProgressTrackSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Custom max</h2>
+        <h2 className={docsType.section}>Custom max</h2>
         <ComponentPreview
           className="w-full"
           code={`import {
@@ -260,7 +246,7 @@ export function ProgressCustomMax() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Controlled</h2>
+        <h2 className={docsType.section}>Controlled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { useState } from "react"

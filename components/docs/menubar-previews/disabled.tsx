@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   Menubar,
@@ -15,11 +16,11 @@ import {
 const MenubarDisabledPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Disabled</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Disabled</h2>
+      <p className={docsType.body}>
         Set{" "}
-        <code className="rounded bg-muted px-1 text-xs">disabled</code> on{" "}
-        <code className="rounded bg-muted px-1 text-xs">Menubar</code> to lock
+        <code className={docsType.inlineCode}>disabled</code> on{" "}
+        <code className={docsType.inlineCode}>Menubar</code> to lock
         every menu — useful during saves or modal workflows.
       </p>
       <ComponentPreview

@@ -1,8 +1,11 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { Bold, Italic, Underline } from "lucide-react"
+import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { Toggle } from "@/components/ui/toggle"
 
 /**
@@ -10,32 +13,38 @@ import { Toggle } from "@/components/ui/toggle"
  */
 const TogglePreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">Toggle</strong>:{" "}
-            <code className="rounded bg-muted px-1 text-xs">variant</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">size</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">pressed</code> /{" "}
-            <code className="rounded bg-muted px-1 text-xs">defaultPressed</code>,{" "}
-            <code className="rounded bg-muted px-1 text-xs">disabled</code>
-          </li>
-          <li>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "Toggle",
+            role: (
+              <>
+                <code className={docsType.inlineCode}>variant</code>,{" "}
+                <code className={docsType.inlineCode}>size</code>,{" "}
+                <code className={docsType.inlineCode}>pressed</code> /{" "}
+                <code className={docsType.inlineCode}>defaultPressed</code>,{" "}
+                <code className={docsType.inlineCode}>disabled</code>.
+              </>
+            ),
+          },
+        ]}
+        note={
+          <>
             For grouped toggles, see{" "}
-            <a
+            <Link
               href="/docs/components/toggle-group"
               className="underline underline-offset-4"
             >
               Toggle Group
-            </a>
-          </li>
-        </ul>
-      </section>
+            </Link>
+            .
+          </>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Variants</h2>
+        <h2 className={docsType.section}>Variants</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Bold } from "lucide-react"
@@ -66,7 +75,7 @@ export function ToggleVariants() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Sizes</h2>
+        <h2 className={docsType.section}>Sizes</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Italic } from "lucide-react"
@@ -103,7 +112,7 @@ export function ToggleSizes() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With text</h2>
+        <h2 className={docsType.section}>With text</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Underline } from "lucide-react"
@@ -128,7 +137,7 @@ export function ToggleWithText() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Disabled</h2>
+        <h2 className={docsType.section}>Disabled</h2>
         <ComponentPreview
           className="w-full"
           code={`import { Bold } from "lucide-react"

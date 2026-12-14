@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { spinnerCopy } from "@/components/docs/spinner-previews/shared"
 import {
@@ -16,10 +17,10 @@ import { Spinner } from "@/components/ui/spinner"
  */
 const SpinnerOverlayPreview = () => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Card overlay</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Card overlay</h2>
+        <p className={docsType.body}>
           Cover a card while its numbers refresh. The spinner is the only
           control.
         </p>
@@ -77,8 +78,8 @@ export function SpinnerCardOverlay() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Overlay with caption</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Overlay with caption</h2>
+        <p className={docsType.body}>
           Same cover, with a short line under the spinner.
         </p>
         <ComponentPreview
@@ -122,7 +123,7 @@ export function SpinnerCaptionOverlay() {
               </CardContent>
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-background/70 backdrop-blur-[2px]">
                 <Spinner aria-hidden="true" />
-                <p className="text-sm text-muted-foreground">
+                <p className={docsType.body}>
                   {spinnerCopy(direction, "Refreshing data", "در حال به‌روزرسانی")}
                 </p>
               </div>

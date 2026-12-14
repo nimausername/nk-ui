@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -47,12 +48,12 @@ const TableSelectionPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Selection</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Selection</h2>
+      <p className={docsType.body}>
         Pair Checkbox +{" "}
-        <code className="rounded bg-muted px-1 text-xs">CheckboxIndicator</code>{" "}
+        <code className={docsType.inlineCode}>CheckboxIndicator</code>{" "}
         with{" "}
-        <code className="rounded bg-muted px-1 text-xs">
+        <code className={docsType.inlineCode}>
           data-state=&quot;selected&quot;
         </code>{" "}
         on the row for bulk actions.

@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Full-bleed background media — copy in a gradient blend band.
@@ -19,11 +20,12 @@ import {
 const CardMediaBackgroundPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Background media</h2>
-      <p className="text-sm text-muted-foreground">
-        Full-bleed media behind the card. Copy sits in a bottom band that fades
-        into the media with a gradient blend — no hard edge.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Background</h2>
+        <p className={docsType.body}>
+          Full-bleed media; copy in a bottom gradient band.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

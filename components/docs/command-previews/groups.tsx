@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import {
   Calculator,
   Calendar,
@@ -30,8 +31,8 @@ const CommandGroupsPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Groups and icons</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Groups and icons</h2>
+      <p className={docsType.body}>
         Icons, separators, and multiple headed groups.
       </p>
       <ComponentPreview

@@ -1,3 +1,4 @@
+import { docsType } from "@/lib/docs-typography"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
@@ -34,7 +35,7 @@ const DocsLastUpdated = ({ date, className }: DocsLastUpdatedProps) => {
 
   return (
     <p
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn(docsType.meta, className)}
       data-slot="docs-last-updated"
     >
       <a

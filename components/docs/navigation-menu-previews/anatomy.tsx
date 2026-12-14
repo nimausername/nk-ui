@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -14,13 +15,13 @@ import {
 } from "@/components/ui/navigation-menu"
 
 /**
- * Minimal anatomy — one panel plus a top-level Docs link.
+ * Basic example — one panel plus a top-level Docs link.
  */
 const NavigationMenuAnatomyPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Anatomy</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Basic</h2>
+      <p className={docsType.body}>
         Smallest useful bar — a triggered panel and a plain link styled like a
         trigger.
       </p>

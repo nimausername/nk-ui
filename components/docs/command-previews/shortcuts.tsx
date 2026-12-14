@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { TriggeredPalette } from "@/components/docs/command-previews/shared"
@@ -22,12 +23,12 @@ const CommandShortcutsPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Shortcuts</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Shortcuts</h2>
+      <p className={docsType.body}>
         Trailing keyboard hints with logical end alignment (
-        <code className="rounded bg-muted px-1 text-xs">CommandShortcut</code>
+        <code className={docsType.inlineCode}>CommandShortcut</code>
         ). Keys use{" "}
-        <code className="rounded bg-muted px-1 text-xs">Kbd</code>.
+        <code className={docsType.inlineCode}>Kbd</code>.
       </p>
       <ComponentPreview
         code={`"use client"

@@ -2,7 +2,8 @@
 
 import { InputGroupBlockPreview } from "@/components/docs/input-group-previews/block"
 import { InputGroupInlinePreview } from "@/components/docs/input-group-previews/inline"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { DocsCategoryTabsList, DocsCategoryTabsTrigger } from "@/components/docs/docs-category-tabs"
 
 /**
  * Input Group docs examples — addons beside the text, then a note with an action below.
@@ -10,12 +11,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 const InputGroupPreviews = () => {
   return (
     <Tabs defaultValue="inline">
-      <div className="sticky top-14 z-30 -mx-1 bg-background/80 py-2 backdrop-blur-md">
-        <TabsList>
-          <TabsTrigger value="inline">Inline</TabsTrigger>
-          <TabsTrigger value="block">Note</TabsTrigger>
-        </TabsList>
-      </div>
+      <DocsCategoryTabsList>
+          <DocsCategoryTabsTrigger value="inline">Inline</DocsCategoryTabsTrigger>
+          <DocsCategoryTabsTrigger value="block">Note</DocsCategoryTabsTrigger>
+        </DocsCategoryTabsList>
 
       <TabsContent value="inline" className="space-y-10">
         <InputGroupInlinePreview />

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 import { MousePointerClick } from "lucide-react"
 
@@ -21,11 +22,11 @@ const ContextMenuControlledPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Controlled</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Controlled</h2>
+      <p className={docsType.body}>
         Drive{" "}
-        <code className="rounded bg-muted px-1 text-xs">open</code> /{" "}
-        <code className="rounded bg-muted px-1 text-xs">onOpenChange</code> when
+        <code className={docsType.inlineCode}>open</code> /{" "}
+        <code className={docsType.inlineCode}>onOpenChange</code> when
         you need the menu from a secondary control as well.
       </p>
       <ComponentPreview

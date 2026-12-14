@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { useCarouselSelection } from "@/components/docs/carousel-previews/use-carousel-selection"
 import {
@@ -47,8 +48,8 @@ const CarouselCountDemo = ({ labels }: { readonly labels: readonly string[] }) =
 const CarouselCountPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Slide count</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Slide count</h2>
+      <p className={docsType.body}>
         Read the current slide from the carousel and show it underneath.
       </p>
       <ComponentPreview

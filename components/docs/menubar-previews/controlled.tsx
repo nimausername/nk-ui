@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -20,12 +21,12 @@ const MenubarControlledPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Controlled</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Controlled</h2>
+      <p className={docsType.body}>
         Drive{" "}
-        <code className="rounded bg-muted px-1 text-xs">open</code> /{" "}
-        <code className="rounded bg-muted px-1 text-xs">onOpenChange</code> on{" "}
-        <code className="rounded bg-muted px-1 text-xs">MenubarMenu</code> when a
+        <code className={docsType.inlineCode}>open</code> /{" "}
+        <code className={docsType.inlineCode}>onOpenChange</code> on{" "}
+        <code className={docsType.inlineCode}>MenubarMenu</code> when a
         secondary control should open the same menu.
       </p>
       <ComponentPreview

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ChevronDown } from "lucide-react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -35,8 +36,8 @@ const currencyItems = [
 const ButtonGroupComposePreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Compose</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Compose</h2>
+      <p className={docsType.body}>
         A label, a field, a split button, or two clusters with a gap.
       </p>
       <ComponentPreview

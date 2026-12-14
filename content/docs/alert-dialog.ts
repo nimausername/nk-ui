@@ -24,7 +24,7 @@ pnpm dlx shadcn@latest add @nk/alert-dialog
 
 Pulls \`@nk/button\` (and utils) as a registry dependency.
 
-## Composition model
+## Composition
 
 - \`AlertDialog\` — root (open state / handlers / \`handle\`; always modal, no outside-click dismiss)
 - \`AlertDialogTrigger\` — opens; compose with Button via \`render={<Button />}\`; pass \`handle\` / \`payload\` when detached

@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Horizontal media — media beside copy; stacks on small screens.
@@ -19,11 +20,12 @@ import {
 const CardMediaHorizontalPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Horizontal media</h2>
-      <p className="text-sm text-muted-foreground">
-        Media in a start column, copy and actions beside it. Stacks to a vertical
-        layout on small screens.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Horizontal</h2>
+        <p className={docsType.body}>
+          Media in a start column; stacks on small screens.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

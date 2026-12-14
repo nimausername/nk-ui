@@ -12,9 +12,9 @@ type DocsLayoutProps = {
  */
 export default function DocsLayout({ children }: DocsLayoutProps) {
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-1 gap-10 px-4 py-10 sm:px-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 gap-8 px-4 py-6 sm:gap-10 sm:px-6 sm:py-10 lg:gap-12">
       <DocsSidebar className="hidden md:block" />
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-0 flex-1 pb-16">{children}</div>
     </div>
   )
 }

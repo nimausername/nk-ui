@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -28,10 +29,10 @@ const MenubarRegistryStudioPreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Registry studio</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Registry studio</h2>
+      <p className={docsType.body}>
         Product pattern for nk — package menus, doc links via{" "}
-        <code className="rounded bg-muted px-1 text-xs">MenubarLinkItem</code>,
+        <code className={docsType.inlineCode}>MenubarLinkItem</code>,
         and publish toggles beside a live status chip.
       </p>
       <ComponentPreview

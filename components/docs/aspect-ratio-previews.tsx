@@ -1,6 +1,8 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import { CardBrandMistField } from "@/components/docs/card-previews/mist"
 import { NkMark } from "@/components/site/nk-mark"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -45,31 +47,40 @@ const AspectRatioMedia = ({
  */
 const AspectRatioPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">What lives where</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <strong className="font-medium text-foreground">AspectRatio</strong>:
-            relative frame with CSS{" "}
-            <code className="rounded bg-muted px-1 text-xs">aspect-ratio</code>
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1 text-xs">ratio</code>: width ÷
-            height — defaults to{" "}
-            <code className="rounded bg-muted px-1 text-xs">1</code>
-          </li>
-          <li>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "AspectRatio",
+            role: (
+              <>
+                Relative frame with CSS{" "}
+                <code className={docsType.inlineCode}>aspect-ratio</code>.
+              </>
+            ),
+          },
+          {
+            part: "ratio",
+            role: (
+              <>
+                Width ÷ height — defaults to{" "}
+                <code className={docsType.inlineCode}>1</code>.
+              </>
+            ),
+          },
+        ]}
+        note={
+          <>
             Media: absolute child with{" "}
-            <code className="rounded bg-muted px-1 text-xs">inset-0</code> +{" "}
-            <code className="rounded bg-muted px-1 text-xs">object-cover</code>
-          </li>
-        </ul>
-      </section>
+            <code className={docsType.inlineCode}>inset-0</code> +{" "}
+            <code className={docsType.inlineCode}>object-cover</code>.
+          </>
+        }
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">16:9</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>16:9</h2>
+        <p className={docsType.body}>
           Widescreen — video, hero stills, and dashboard charts.
         </p>
         <ComponentPreview
@@ -100,8 +111,8 @@ export function AspectRatioWidescreen() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">1:1</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>1:1</h2>
+        <p className={docsType.body}>
           Square — avatars at large size, product tiles, gallery thumbs.
         </p>
         <ComponentPreview
@@ -132,7 +143,7 @@ export function AspectRatioSquare() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">4:3</h2>
+        <h2 className={docsType.section}>4:3</h2>
         <ComponentPreview
           className="w-full"
           code={`import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -161,8 +172,8 @@ export function AspectRatioFourThree() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">9:16</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>9:16</h2>
+        <p className={docsType.body}>
           Portrait — stories, reels, and mobile capture.
         </p>
         <ComponentPreview
@@ -193,8 +204,8 @@ export function AspectRatioPortrait() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">In a Card</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>In a Card</h2>
+        <p className={docsType.body}>
           Media on top, copy below — keep the ratio on the image frame only.
         </p>
         <ComponentPreview

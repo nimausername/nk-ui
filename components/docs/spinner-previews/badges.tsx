@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import Link from "next/link"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -13,8 +14,8 @@ import { Spinner } from "@/components/ui/spinner"
 const SpinnerBadgesPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Badges</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Badges</h2>
+      <p className={docsType.body}>
         Drop a spinner into{" "}
         <Link
           href="/docs/components/badge"

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Publish Chart as `@nk/chart` (one area series — quiet grid, a line that draws in, a fill that fades out; the plot stays left to right)
+- Docs production pass: Quiet Docs chrome, `DocsArticleHeader` / `docsType`, `DocsComposition` across compound pages, Shiki code highlighting, Copy Page composition sync, docs page recipe rule
+
 ## 0.1.0
 
 - Publish Carousel as `@nk/carousel` (Embla slides — previous and next follow writing direction; one slide, a row, a stack, a loop, a pair, a slide count, or dots)

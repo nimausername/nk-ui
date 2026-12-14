@@ -1,8 +1,10 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import type { ReactNode } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
+import { DocsComposition } from "@/components/docs/docs-composition"
 import {
   ScrollArea,
   ScrollAreaContent,
@@ -127,35 +129,41 @@ const PreviewFrame = ({ children, className }: FrameProps) => {
  */
 const ScrollAreaPreviews = () => {
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Composition</h2>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-          <li>
-            <code className="rounded bg-muted px-1 text-xs">ScrollArea</code> —
-            root (height, border, radius)
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1 text-xs">ScrollAreaViewport</code>{" "}
-            — real scroller; optional{" "}
-            <code className="rounded bg-muted px-1 text-xs">scroll-fade</code>
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1 text-xs">ScrollAreaContent</code>{" "}
-            — content wrapper
-          </li>
-          <li>
-            <code className="rounded bg-muted px-1 text-xs">ScrollAreaScrollbar</code>{" "}
-            /{" "}
-            <code className="rounded bg-muted px-1 text-xs">ScrollAreaThumb</code>{" "}
-            — custom scrollbar
-          </li>
-        </ul>
-      </section>
+    <div className="space-y-12">
+      <DocsComposition
+        items={[
+          {
+            part: "ScrollArea",
+            role: "Root — height, border, radius.",
+          },
+          {
+            part: "ScrollAreaViewport",
+            role: (
+              <>
+                Real scroller — optional{" "}
+                <code className={docsType.inlineCode}>scroll-fade</code>.
+              </>
+            ),
+          },
+          {
+            part: "ScrollAreaContent",
+            role: "Content wrapper.",
+          },
+          {
+            part: "ScrollAreaScrollbar",
+            role: (
+              <>
+                Track with{" "}
+                <code className={docsType.inlineCode}>ScrollAreaThumb</code>.
+              </>
+            ),
+          },
+        ]}
+      />
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Vertical</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Vertical</h2>
+        <p className={docsType.body}>
           Give the root a fixed height so the viewport can overflow. Hover or
           scroll to reveal the thumb.
         </p>
@@ -201,10 +209,10 @@ export function ScrollAreaVertical() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Horizontal</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>Horizontal</h2>
+        <p className={docsType.body}>
           Use{" "}
-          <code className="rounded bg-muted px-1 text-xs">
+          <code className={docsType.inlineCode}>
             orientation=&quot;horizontal&quot;
           </code>{" "}
           on the scrollbar.
@@ -239,10 +247,10 @@ export function ScrollAreaVertical() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold">With Scroll Fade</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className={docsType.section}>With Scroll Fade</h2>
+        <p className={docsType.body}>
           Scroll Fade is a CSS effect (
-          <code className="rounded bg-muted px-1 text-xs">@nk/scroll-fade</code>
+          <code className={docsType.inlineCode}>@nk/scroll-fade</code>
           ). Put it on the viewport.
         </p>
         <ComponentPreview

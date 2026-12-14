@@ -22,19 +22,16 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/navigation-menu
 \`\`\`
 
-## Composition model
+## Composition
 
-\`\`\`text
-NavigationMenu
-├── NavigationMenuList
-│   ├── NavigationMenuItem
-│   │   ├── NavigationMenuTrigger
-│   │   └── NavigationMenuContent
-│   │       └── NavigationMenuLink
-│   └── NavigationMenuItem
-│       └── NavigationMenuLink   ← top-level link (use navigationMenuTriggerStyle)
-└── (shared Positioner / Popup / Viewport — mounted by NavigationMenu)
-\`\`\`
+- \`NavigationMenu\` — root; mounts one shared viewport for panel transitions
+- \`NavigationMenuList\` — horizontal list of top-level items
+- \`NavigationMenuItem\` — wraps a trigger/content pair or a top-level link
+- \`NavigationMenuTrigger\` — opens the associated content panel
+- \`NavigationMenuContent\` — panel body (links and nested layouts)
+- \`NavigationMenuLink\` — top-level or in-panel navigable link
+
+Same tree as shadcn Navigation Menu — list → item → trigger / content or a top-level link.
 
 ## Usage
 

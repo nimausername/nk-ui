@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   ResizableHandle,
@@ -13,8 +14,8 @@ import {
 const ResizableVerticalPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Stacked</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Stacked</h2>
+      <p className={docsType.body}>
         Set the group to vertical when one panel sits above the other.
       </p>
       <ComponentPreview

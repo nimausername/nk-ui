@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import { Button } from "@/components/ui/button"
 import {
@@ -27,8 +28,8 @@ import {
 const HoverCardInDialogPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Inside Dialog</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Inside Dialog</h2>
+      <p className={docsType.body}>
         Hover cards keep working over modal surfaces — open the dialog, then
         hover the link.
       </p>

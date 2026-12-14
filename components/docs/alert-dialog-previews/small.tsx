@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -20,12 +21,12 @@ import { Button } from "@/components/ui/button"
 const AlertDialogSmallPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Small size</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Small size</h2>
+      <p className={docsType.body}>
         Pass{" "}
-        <code className="rounded bg-muted px-1 text-xs">size=&quot;sm&quot;</code>{" "}
+        <code className={docsType.inlineCode}>size=&quot;sm&quot;</code>{" "}
         on{" "}
-        <code className="rounded bg-muted px-1 text-xs">AlertDialogContent</code>{" "}
+        <code className={docsType.inlineCode}>AlertDialogContent</code>{" "}
         for a tighter confirm.
       </p>
       <ComponentPreview

@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/number-field
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`NumberField\` — root (\`value\` / \`defaultValue\`, \`min\`, \`max\`, \`step\`, \`format\`, …)
 - \`NumberFieldGroup\` — bordered shell

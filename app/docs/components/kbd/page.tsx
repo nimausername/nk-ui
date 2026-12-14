@@ -1,10 +1,7 @@
-import Link from "next/link"
-
 import { ComponentInstall } from "@/components/docs/component-install"
 import { DocsCopyPage } from "@/components/docs/docs-copy-page"
-import { DocsPageHeader } from "@/components/docs/docs-page-header"
+import { DocsArticleHeader } from "@/components/docs/docs-article-header"
 import { KbdPreviews } from "@/components/docs/kbd-previews"
-import { DocsLastUpdated } from "@/components/shared/docs-last-updated"
 import { siteConfig } from "@/config/site"
 import {
   kbdDocsDescription,
@@ -18,32 +15,21 @@ import {
  */
 export default function KbdDocsPage() {
   return (
-    <article className="space-y-10">
-      <header className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          <Link
-            href="/docs/components"
-            className="underline-offset-4 hover:underline"
-          >
-            Components
-          </Link>
-          <span aria-hidden="true"> / </span>
-          {kbdDocsTitle}
-        </p>
-        <DocsPageHeader
-          title={kbdDocsTitle}
-          actions={
-            <DocsCopyPage
+    <article className="space-y-12">
+      <DocsArticleHeader
+        breadcrumb={{ label: "Components", href: "/docs/components" }}
+        title={kbdDocsTitle}
+        description={kbdDocsDescription}
+        updatedAt={kbdDocsUpdatedAt}
+        actions={
+          <DocsCopyPage
               page={kbdDocsMarkdown}
               url={`${siteConfig.url}/docs/components/kbd`}
               markdownUrl="/docs/components/kbd.md"
               className="shrink-0"
             />
-          }
-        />
-        <p className="text-muted-foreground text-pretty">{kbdDocsDescription}</p>
-        <DocsLastUpdated date={kbdDocsUpdatedAt} />
-      </header>
+        }
+      />
 
       <ComponentInstall name="kbd" />
 

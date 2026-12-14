@@ -1,19 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 import type { ComponentType, SVGProps } from "react"
 
 import { NextjsIcon, ReactIcon, ViteIcon } from "@/components/docs/framework-icons"
 import { DocsRailSidebar } from "@/components/docs/docs-rail-sidebar"
 import { NkMark } from "@/components/site/nk-mark"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import {
   componentItems,
   compositeItems,
@@ -53,28 +45,11 @@ const compositeNavItems = [
 ] as const
 
 /**
- * Active docs section label for the sidebar breadcrumb.
- */
-const getDocsSection = (pathname: string) => {
-  if (pathname.startsWith("/docs/composites")) {
-    return { label: "Composites", href: "/docs/composites" }
-  }
-
-  if (pathname.startsWith("/docs/components")) {
-    return { label: "Components", href: "/docs/components" }
-  }
-
-  return { label: "Docs", href: "/docs" }
-}
-
-/**
  * Docs-site sidebar. Uses the internal `DocsRailSidebar` fork — not the
  * publishable `@nk/rail-sidebar` composite.
+ * Page-level crumbs live on the article; the rail stays navigation-only.
  */
 const DocsSidebar = ({ className }: DocsSidebarProps) => {
-  const pathname = usePathname()
-  const section = getDocsSection(pathname)
-
   const guideItems = docsGuideItems.map((item) => {
     if (item.href !== "/docs/installation") {
       return { label: item.title, href: item.href }
@@ -96,30 +71,20 @@ const DocsSidebar = ({ className }: DocsSidebarProps) => {
   })
 
   return (
-    <aside className={cn("w-full shrink-0 space-y-8 md:w-56", className)}>
-      <Breadcrumb>
-        <BreadcrumbList className="gap-1.5 sm:gap-1.5">
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild className="rounded-sm hover:opacity-80">
-              <Link href="/" aria-label="nk home" className="inline-flex">
-                <NkMark size="sm" />
-              </Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator className="text-muted-foreground">/</BreadcrumbSeparator>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/docs">nk</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator className="text-muted-foreground">/</BreadcrumbSeparator>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild className="font-medium text-foreground">
-              <Link href={section.href}>{section.label}</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+    <aside
+      className={cn(
+        "sticky top-16 z-30 h-[calc(100dvh-4rem)] w-56 shrink-0 space-y-8 self-start overflow-y-auto overscroll-contain pb-10 no-scrollbar scroll-fade",
+        className
+      )}
+    >
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-opacity hover:opacity-80"
+        aria-label="nk home"
+      >
+        <NkMark size="sm" />
+        <span>nk</span>
+      </Link>
 
       <DocsRailSidebar label="Getting started" items={guideItems} />
       <DocsRailSidebar

@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { ComponentPreview } from "@/components/docs/component-preview"
 import {
   AlertDialog,
@@ -20,7 +21,7 @@ import { Button } from "@/components/ui/button"
 const AlertDialogBasicPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Basic confirm</h2>
+      <h2 className={docsType.section}>Basic confirm</h2>
       <ComponentPreview
         code={`import {
       AlertDialog,

@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { docsType } from "@/lib/docs-typography"
 
 /**
  * Inset media — padded rounded frame inside the card, content below.
@@ -19,11 +20,12 @@ import {
 const CardMediaInsetPreview = () => {
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Inset media</h2>
-      <p className="text-sm text-muted-foreground">
-        Keep card padding. Media sits in a rounded inset frame — not edge-bleed
-        — with title, description, and actions below.
-      </p>
+      <div className={docsType.sectionStack}>
+        <h2 className={docsType.section}>Inset</h2>
+        <p className={docsType.body}>
+          Padded rounded frame inside the card — not edge-bleed.
+        </p>
+      </div>
       <ComponentPreview
         className="w-full"
         code={`import {

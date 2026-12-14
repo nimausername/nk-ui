@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { LogOut, Trash2 } from "lucide-react"
 import { useState } from "react"
 
@@ -22,8 +23,8 @@ const CommandDestructivePreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Destructive</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Destructive</h2>
+      <p className={docsType.body}>
         Style a dangerous action with destructive text tokens.
       </p>
       <ComponentPreview

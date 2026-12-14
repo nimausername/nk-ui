@@ -22,7 +22,7 @@ Requires the general [@nk registry setup](/docs/installation) once. Then:
 pnpm dlx shadcn@latest add @nk/switch
 \`\`\`
 
-## Composition model
+## Composition
 
 - \`Switch\` — root (\`checked\` / \`defaultChecked\`, \`name\`, …)
 - \`SwitchThumb\` — sliding thumb with mid-travel stretch morph (RTL-aware)

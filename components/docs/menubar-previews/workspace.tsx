@@ -1,5 +1,6 @@
 "use client"
 
+import { docsType } from "@/lib/docs-typography"
 import { useState } from "react"
 
 import { ComponentPreview } from "@/components/docs/component-preview"
@@ -31,8 +32,8 @@ const MenubarWorkspacePreview = () => {
 
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Workspace</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className={docsType.section}>Workspace</h2>
+      <p className={docsType.body}>
         End-to-end composition for a design workspace — shortcuts, a Share
         flyout, canvas toggles, and an active workspace radio group.
       </p>
